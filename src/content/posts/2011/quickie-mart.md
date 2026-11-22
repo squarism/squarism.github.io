@@ -5,6 +5,7 @@ date: 2011-12-18T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 ![](/uploads/2011/12/quickie_mart.png "quickie_mart")

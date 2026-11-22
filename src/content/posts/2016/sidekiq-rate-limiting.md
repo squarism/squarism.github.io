@@ -4,6 +4,7 @@ date: 2016-02-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![birds_on_a_wire](/uploads/2016/birds.png)

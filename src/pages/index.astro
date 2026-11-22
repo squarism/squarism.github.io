@@ -1,202 +1,134 @@
 ---
-// home. design ref: claude design screen 4a. hero + recent list in the main
-// column, devlog / til / links in a sidebar that stacks below on small
-// screens.
+// home. design ref: claude design canvas "squarism site refresh", board
+// Bake A1. the decaying map, then the log, series, and the old posts that
+// still hold up. no sidebar; the about line sits at the bottom. every post
+// as squares lives on /posts.
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Author from "@/components/Author.astro";
-import type { FeedItem, FeedKind } from "@/types/content";
+import HomeMap from "@/components/home/HomeMap.astro";
+import type { FeedKind } from "@/types/content";
 import { getFeed } from "@/lib/feed";
-import { getHeroPost, getPostUrl } from "@/lib/posts";
-import { getFeatures, getFeatureUrl, getHeroFeature } from "@/lib/features";
-import { getHeroExcerpt } from "@/utils/excerpt";
+import { getPosts, getPostUrl } from "@/lib/posts";
+import { getFeatures } from "@/lib/features";
+import { buildMap, getHoldsUp, getSeries } from "@/lib/home";
 
-const RECENT_LIMIT = 10;
-const SIDEBAR_LIMIT = 3;
-const FEATURES_LIMIT = 4;
+const LOG_LIMIT = 6;
+const LOG_KINDS: FeedKind[] = ["til", "devlog", "link"];
 
-const [feed, heroPost, features, heroFeature] = await Promise.all([
-  getFeed(),
-  getHeroPost(),
-  getFeatures(),
-  getHeroFeature(),
-]);
+const [posts, features, feed] = await Promise.all([getPosts(), getFeatures(), getFeed()]);
 
-const ofKind = (kind: FeedKind, limit: number): FeedItem[] =>
-  feed.filter(item => item.kind === kind).slice(0, limit);
+const map = buildMap(posts, features);
+const series = getSeries(posts);
+const holdsUp = getHoldsUp(posts);
+const log = feed.filter(item => LOG_KINDS.includes(item.kind)).slice(0, LOG_LIMIT);
 
-// the hero feature is shown big above the list, so keep it out of the list
-const listedFeatures = features
-  .filter(f => f.id !== heroFeature?.id)
-  .slice(0, FEATURES_LIMIT);
-
-// same for the hero post
-const heroUrl = heroPost ? getPostUrl(heroPost) : null;
-const recent = feed
-  .filter(item => item.kind === "post" && item.url !== heroUrl)
-  .slice(0, RECENT_LIMIT);
-
-interface SidebarSection {
-  title: string;
-  href: string;
-  items: FeedItem[];
-}
-
-const sidebar: SidebarSection[] = [
-  { title: "devlog", href: "/devlog/", items: ofKind("devlog", SIDEBAR_LIMIT) },
-  { title: "til", href: "/til/", items: ofKind("til", SIDEBAR_LIMIT) },
-  { title: "links", href: "/links/", items: ofKind("link", SIDEBAR_LIMIT) },
-];
-
-const fmtDay = (d: Date) =>
-  d.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-const fmtIso = (d: Date) => d.toISOString().slice(0, 10);
+const fmtDay = (d: Date) => d.toISOString().slice(0, 10);
+const isExternal = (url: string) => /^https?:/.test(url);
 ---
 
 <Layout>
   <Header />
 
   <main id="main-content" class="home">
-    <div class="home-main">
-      {
-        heroFeature && (
-          <section class="hero">
-            <div class="hero-meta">
-              <span class="hero-flag">
-                <i aria-hidden="true" />
-                feature
-              </span>
-              <span class="sep" aria-hidden="true">
-                /
-              </span>
-              <time datetime={heroFeature.data.date.toISOString()}>
-                {fmtIso(heroFeature.data.date)}
-              </time>
-              {heroFeature.data.tags.map(tag => (
-                <>
-                  <span class="sep" aria-hidden="true">
-                    /
-                  </span>
-                  <span>#{tag}</span>
-                </>
-              ))}
-            </div>
-            <h2 class="hero-title">
-              <a href={getFeatureUrl(heroFeature)}>{heroFeature.data.title}</a>
-            </h2>
-            <p class="hero-excerpt">{heroFeature.data.description}</p>
-          </section>
-        )
-      }
+    <section class="board">
+      <HomeMap tiles={map.tiles} />
+    </section>
 
-      {
-        listedFeatures.length > 0 && (
-          <section class="features-block">
-            <div class="list-head">
-              <span>features</span>
-              <a href="/features/">all features →</a>
-            </div>
-            <ul class="feature-list">
-              {listedFeatures.map(feature => (
-                <li>
-                  <time datetime={feature.data.date.toISOString()}>
-                    {fmtDay(feature.data.date)}
-                  </time>
-                  <div class="feature-row">
-                    <a href={getFeatureUrl(feature)}>{feature.data.title}</a>
-                    {feature.data.tags[0] && (
-                      <span class="tag">#{feature.data.tags[0]}</span>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-
-      {
-        heroPost && (
-          <section class="hero">
-            <div class="hero-meta">
-              <span class="hero-flag">
-                <i aria-hidden="true" />
-                featured
-              </span>
-              <span class="sep" aria-hidden="true">
-                /
-              </span>
-              <time datetime={heroPost.data.date.toISOString()}>
-                {fmtIso(heroPost.data.date)}
-              </time>
-              {heroPost.data.tags.map(tag => (
-                <>
-                  <span class="sep" aria-hidden="true">
-                    /
-                  </span>
-                  <span>#{tag}</span>
-                </>
-              ))}
-            </div>
-            <h1 class="hero-title">
-              <a href={getPostUrl(heroPost)}>{heroPost.data.title}</a>
-            </h1>
-            <p class="hero-excerpt">{getHeroExcerpt(heroPost)}</p>
-          </section>
-        )
-      }
-
-      <section class="recent">
-        <div class="list-head">
-          <span>posts</span>
-          <a href="/posts/">full index →</a>
+    <div class="lower">
+      <section class="log">
+        <div class="sec-head">
+          <span class="sec-title">
+            <h2>Log</h2>
+            <span class="sec-sub">
+              <a href="/devlog/">devlog</a>, <a href="/til/">til</a>, <a href="/links/">links</a>
+            </span>
+          </span>
         </div>
-        <ul class="recent-list">
-          {
-            recent.map(post => (
-              <li>
-                <time datetime={post.date.toISOString()}>
-                  {fmtDay(post.date)}
-                </time>
-                <a href={post.url}>{post.title}</a>
-              </li>
-            ))
-          }
-        </ul>
+        {
+          log.length === 0 ? (
+            <p class="empty">nothing logged yet</p>
+          ) : (
+            <div class="log-grid">
+              {log.map(item => (
+                <a
+                  class="log-item"
+                  href={item.url}
+                  {...(isExternal(item.url) && { rel: "noopener noreferrer" })}
+                >
+                  <span class="log-meta">
+                    <span class="log-kind">{item.kind}</span>
+                    <time datetime={item.date.toISOString()}>{fmtDay(item.date)}</time>
+                  </span>
+                  <span class="log-text">{item.title}</span>
+                </a>
+              ))}
+            </div>
+          )
+        }
       </section>
+
+      {
+        series.length > 0 && (
+          <section class="series">
+            <div class="sec-head">
+              <span class="sec-title">
+                <h2>Series</h2>
+              </span>
+            </div>
+            {series.map(s => (
+              <a class="series-item" href={getPostUrl(s.parts[0])}>
+                <span class="series-row">
+                  <span class="series-name">{s.name}</span>
+                  <span class="series-count">{s.parts.length} parts</span>
+                </span>
+                <span class="series-parts" aria-hidden="true">
+                  {s.parts.map(() => (
+                    <i />
+                  ))}
+                </span>
+              </a>
+            ))}
+          </section>
+        )
+      }
     </div>
 
-    <aside class="home-side">
-      <Author />
-      {
-        sidebar.map(section => (
-          <section class="side-section">
-            <h2 class="side-title">
-              <a href={section.href}>{section.title}</a>
-            </h2>
-            {section.items.length === 0 ? (
-              <p class="side-empty">nothing yet</p>
-            ) : (
-              <ul class="side-list">
-                {section.items.map(item => (
-                  <li>
-                    <time datetime={item.date.toISOString()}>
-                      {fmtDay(item.date)}
-                    </time>
-                    <a href={item.url}>{item.title}</a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))
-      }
-    </aside>
+    {
+      holdsUp.length > 0 && (
+        <section class="holds-up">
+          <div class="sec-head">
+            <span class="sec-title">
+              <h2>Still holds up</h2>
+              <span class="sec-sub">older posts I keep pointing people to</span>
+            </span>
+            <a class="sec-link" href="/posts/">
+              all {posts.length} posts →
+            </a>
+          </div>
+          <div class="holds-grid">
+            {holdsUp.map(post => (
+              <a class="holds-item" href={getPostUrl(post)}>
+                <span class="holds-title">{post.data.title}</span>
+                <span class="holds-year">{post.data.date.getUTCFullYear()}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="about">
+      <p>
+        Chris Dillon. I build small simulations and tools to see how systems actually
+        behave. <a href="/about/">More about me</a>
+      </p>
+      <span class="about-links">
+        <a href="https://github.com/squarism" rel="noopener noreferrer">github</a>
+        <a href="https://hachyderm.io/@squarism" rel="me noopener noreferrer">mastodon</a>
+        <a href="/rss.xml">rss</a>
+      </span>
+    </section>
   </main>
 
   <Footer />
@@ -206,14 +138,10 @@ const fmtIso = (d: Date) => d.toISOString().slice(0, 10);
   .home {
     width: 100%;
     box-sizing: border-box;
-    padding: 64px var(--header-pad-x) 80px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 64px;
-    align-items: start;
+    padding: 24px var(--header-pad-x) 64px;
   }
 
-  /* the global section rule centres and shrinks flex/grid children */
+  /* the global section rule centres and shrinks sections */
   .home section {
     width: 100%;
     max-width: none;
@@ -221,249 +149,197 @@ const fmtIso = (d: Date) => d.toISOString().slice(0, 10);
     padding: 0;
   }
 
-  .home-main {
-    min-width: 0;
-  }
-
-  /* ----- features block: same list as posts, first tag beside the title ----- */
-  .home .features-block {
-    margin-bottom: 40px;
-  }
-  .feature-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .feature-list li {
-    display: grid;
-    grid-template-columns: 86px minmax(0, 1fr);
+  /* ----- section heads ----- */
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: baseline;
-    gap: 16px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    padding-bottom: 10px;
   }
-  .feature-list time {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .feature-row {
+  .sec-title {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px 14px;
+    gap: 12px;
   }
-  .feature-list a {
-    font-size: 20px;
-    font-weight: 500;
+  .sec-title h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
     letter-spacing: -0.015em;
     color: var(--fg);
-    border-bottom: 0;
-    text-wrap: pretty;
   }
-  .feature-list a:hover {
+  .sec-sub {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .sec-sub a,
+  .sec-link {
+    color: var(--muted);
+    border-bottom: 0;
+  }
+  .sec-link {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .sec-sub a:hover,
+  .sec-link:hover {
     color: var(--accent-text);
   }
-  .tag {
+  .empty {
+    margin: 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--muted);
   }
 
-  /* ----- hero ----- */
-  .home .hero {
-    padding-bottom: 40px;
-    margin-bottom: 40px;
-    border-bottom: 1px solid var(--border);
-  }
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.02em;
-    color: var(--muted);
-  }
-  .hero-flag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .hero-flag i {
-    width: 7px;
-    height: 7px;
-    background: var(--accent);
-  }
-  .hero-meta .sep {
-    color: var(--faint);
-  }
-  .hero-title {
-    margin: 0 0 20px;
-    font-size: 48px;
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    text-wrap: pretty;
-  }
-  .hero-title a {
-    color: var(--fg);
-    border-bottom: 0;
-  }
-  .hero-title a:hover {
-    color: var(--accent-text);
-  }
-  .hero-excerpt {
-    margin: 0;
-    max-width: 62ch;
-    font-size: 19px;
-    line-height: 1.55;
-    color: var(--body);
-    text-wrap: pretty;
-  }
-
-  /* ----- list heads, shared by features and posts ----- */
-  .list-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.02em;
-    color: var(--muted);
-  }
-  .list-head a {
-    color: var(--muted);
-  }
-  .list-head a:hover {
-    color: var(--accent-text);
-  }
-
-  /* ----- recent posts ----- */
-  .recent-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .recent-list li {
+  /* ----- log + series ----- */
+  .lower {
     display: grid;
-    grid-template-columns: 86px minmax(0, 1fr);
-    align-items: baseline;
-    gap: 16px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 32px 56px;
+    margin-top: 64px;
   }
-  .recent-list time {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
-    white-space: nowrap;
+  .log-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    column-gap: 40px;
   }
-  .recent-list a {
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    color: var(--fg);
-    border-bottom: 0;
-    text-wrap: pretty;
-  }
-  .recent-list a:hover {
-    color: var(--accent-text);
-  }
-
-  /* ----- sidebar ----- */
-  .home-side {
-    display: flex;
-    flex-direction: column;
-    gap: 44px;
-    min-width: 0;
-  }
-  .side-title {
-    margin: 0 0 12px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .side-title a {
-    color: var(--muted);
-    border-bottom: 0;
-  }
-  .side-title a:hover {
-    color: var(--accent-text);
-  }
-  .side-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--border);
-  }
-  .side-list li {
+  .log-item,
+  .series-item {
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding: 14px 0;
-    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+    color: var(--fg);
   }
-  .side-list time {
+  .log-meta {
+    display: flex;
+    justify-content: space-between;
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--muted);
   }
-  .side-list a {
-    font-size: 16px;
-    line-height: 1.35;
-    color: var(--body);
-    border-bottom: 0;
-    text-wrap: pretty;
-  }
-  .side-list a:hover {
+  .log-kind {
     color: var(--accent-text);
   }
-  .side-empty {
-    margin: 0;
+  .log-text {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--body);
+  }
+  .log-item:hover .log-text,
+  .series-item:hover .series-name {
+    color: var(--accent-text);
+  }
+
+  .series-item {
+    gap: 10px;
+  }
+  .series-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .series-name {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .series-count {
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--muted);
+  }
+  .series-parts {
+    display: flex;
+    gap: 6px;
+  }
+  .series-parts i {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+  }
+
+  /* ----- still holds up ----- */
+  .home .holds-up {
+    margin-top: 56px;
+  }
+  .holds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: 56px;
+  }
+  .holds-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+    color: var(--fg);
+  }
+  .holds-title {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .holds-year {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .holds-item:hover .holds-title {
+    color: var(--accent-text);
+  }
+
+  /* ----- about ----- */
+  .home .about {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .about p {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .about p a {
+    color: var(--fg);
+  }
+  .about-links {
+    display: flex;
+    gap: 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .about-links a {
+    color: var(--muted);
+    border-bottom: 0;
+  }
+  .about-links a:hover {
+    color: var(--accent-text);
   }
 
   @media (max-width: 900px) {
-    .home {
+    .lower {
       grid-template-columns: minmax(0, 1fr);
-      gap: 48px;
-      padding: 40px 20px 56px;
     }
-    .home-side {
-      padding-top: 40px;
-      border-top: 1px solid var(--border);
-    }
-    .hero-title {
-      font-size: 34px;
-    }
-    .hero-excerpt {
-      font-size: 17px;
-    }
-    .feature-list li {
-      grid-template-columns: 1fr;
-      gap: 4px;
-      padding: 14px 0;
-    }
-    .feature-list a {
-      font-size: 18px;
-    }
-    .recent-list li {
-      grid-template-columns: 1fr;
-      gap: 4px;
-      padding: 14px 0;
-    }
-    .recent-list a {
-      font-size: 18px;
+  }
+  @media (max-width: 720px) {
+    .home {
+      padding: 16px 16px 48px;
     }
   }
 </style>

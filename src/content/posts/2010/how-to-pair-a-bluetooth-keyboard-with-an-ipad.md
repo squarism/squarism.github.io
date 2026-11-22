@@ -5,6 +5,7 @@ date: 2010-04-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2010/04/Bluetooth_Keyboard_and_iPad.png "Bluetooth_Keyboard_and_iPad")

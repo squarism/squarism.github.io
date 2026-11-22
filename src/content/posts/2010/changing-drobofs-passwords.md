@@ -5,6 +5,7 @@ date: 2010-05-24T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 First off, this DroboFS is awesome. However some of the apps are a little thin on the docs and there were a few things I had to figure out.

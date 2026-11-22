@@ -5,6 +5,7 @@ date: 2010-03-08T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 I ran into a problem that kept me busy over the weekend.  It seems that rmagick (which is requires for [the awesome sparklines project](http://nubyonrails.com/pages/sparklines) will compile and run on Snow Leopard, however it has a critical bug when trying to use it.  The script/server process will crash with a "Trace/BPT trap" error.  The logs won't say anything and the hell if anything is going to appear on the browser.  WTF.

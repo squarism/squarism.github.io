@@ -5,6 +5,7 @@ date: 2003-04-20T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Throw this into your /etc/bashrc for all users to pick up this more interesting bash prompt.  If you just want to test it out on a single user's profile, add to ~/.bashrc (at the end is good).

@@ -5,6 +5,7 @@ date: 2003-03-19T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 **Update and Reflection.** The original version of this post was a 2,700 word step by step guide with every config file and command. Almost none of it applies to anything made after 2003, so it has been compressed to what I did and why. The specific versions were RedHat 7.2, kernel 2.2.19, ipvs 1.0.8, and ipchains.

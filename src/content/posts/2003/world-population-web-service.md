@@ -5,6 +5,7 @@ date: 2003-10-17T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Found [this ](http://www.abundanttech.com/webservices/population/population.asmx/getWorldPopulation)and I'm sure it's old news to anyone who's used soap.

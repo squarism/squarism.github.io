@@ -5,6 +5,7 @@ date: 2011-03-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 This isn't like Perl vs Ruby: FIGHT!  This is more like walking vs running: COMPARE!.  They will both get you there, just in different times and sweat amounts.  :)

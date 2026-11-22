@@ -5,6 +5,7 @@ date: 2012-09-13T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 A common metaphor for a computer is that it's a giant calculator. It's easy to imagine a larger and larger machine. Pictures of a small desk calculator evolving into a slightly larger version, morphing into something the size of a breadbox with more buttons, changing into something the size of a refrigerator and finally we nod our heads and say "it's a calculator but bigger". That's why it's so powerful! It's a huge calculator! But it's not.

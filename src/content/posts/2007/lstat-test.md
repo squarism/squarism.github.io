@@ -5,6 +5,7 @@ date: 2007-04-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Following an interview question that was extremely hard I went to `man lstat` and tried to code up a test just based on system documentation.  It was not entirely successful, however after a tip-off from an online resource I came up with this.

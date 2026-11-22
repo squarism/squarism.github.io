@@ -5,6 +5,7 @@ date: 2010-12-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2010/12/cucumber_green.png "cucumber_green")

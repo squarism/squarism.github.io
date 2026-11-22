@@ -5,6 +5,7 @@ date: 2010-05-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2010/05/iphone_portal_expiration.png "iphone_portal_expiration")

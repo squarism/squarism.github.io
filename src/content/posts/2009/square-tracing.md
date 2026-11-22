@@ -5,6 +5,7 @@ date: 2009-03-11T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![square_trace](/uploads/2009/03/square_trace.png "square_trace")

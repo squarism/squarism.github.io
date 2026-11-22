@@ -5,6 +5,7 @@ date: 2015-07-08T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 I gave a lightning talk at pdxruby recently.

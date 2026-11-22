@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "Your one percent experiment is one of dozens I'm in, and it's exhausting."
+kind: essay
 ---
 
 There's this popup thing happening.  I'm not sure it's because [I really don't care about GDPR cookies](https://addons.mozilla.org/en-US/firefox/addon/i-dont-care-about-cookies/) is making me exhausted.  I think there's this business optimization thing that I want to talk about.

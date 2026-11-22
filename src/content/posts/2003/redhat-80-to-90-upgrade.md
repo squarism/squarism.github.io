@@ -5,6 +5,7 @@ date: 2003-05-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 I started this install log because I thought upgrading to 9.0 would be a serious pain in the neck. It turns out it went **very smoothly** and there's not much to say here.

@@ -5,6 +5,9 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "A post about dying communities."
+kind: essay
+question: "What happens to a community that stops getting new input?"
+pull: "Without input, things stew and ferment."
 ---
 
 I went to a talk by [Susan Bonds](https://en.wikipedia.org/wiki/42_Entertainment) who worked on projects like I Love Bees, a Christopher Nolan project and a [Trent Reznor](https://en.wikipedia.org/wiki/Trent_Reznor) augmented reality project.  I was fortunate enough to be the only one who knew who Trent Reznor was at the talk so when we went to lunch I got to sit across from her at the lunch table and everyone just listened to us talk.  It was a strange experience.  This was a long time ago but I want to talk about a very particular thing which has stayed with me.

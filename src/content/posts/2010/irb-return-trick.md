@@ -5,6 +5,7 @@ date: 2010-07-09T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Irb, like ruby and many other languages, returns things to the left.  When you say:

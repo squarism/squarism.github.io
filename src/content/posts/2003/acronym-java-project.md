@@ -5,6 +5,7 @@ date: 2003-02-17T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 **Update.** This post is a summary of eight posts written between February and November 2003. The originals were a running dev log with a lot of code pasted in, most of it not worth reading now. They have been compressed into this one and unpublished.

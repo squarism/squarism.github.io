@@ -5,6 +5,7 @@ date: 2012-08-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 I found myself in a situation where coffeescript was complaining that Object has no method foo when it clearly did.  What is going on?  Why is it so hard to call a class method from within a class?

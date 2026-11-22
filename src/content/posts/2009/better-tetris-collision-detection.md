@@ -5,6 +5,7 @@ date: 2009-07-09T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![deadgrid](/uploads/2009/07/deadgrid.png "deadgrid")

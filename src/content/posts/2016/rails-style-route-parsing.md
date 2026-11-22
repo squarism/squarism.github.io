@@ -4,6 +4,7 @@ date: 2016-01-20T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 At one point a while back, I had a config file outside a rails app

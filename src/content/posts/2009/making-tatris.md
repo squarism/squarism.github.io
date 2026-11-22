@@ -5,6 +5,7 @@ date: 2009-06-22T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![tatris_03](/uploads/2009/04/tatris_03.png)

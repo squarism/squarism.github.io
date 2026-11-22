@@ -5,6 +5,8 @@ date: 2010-11-13T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
+holdsUp: true
 ---
 
 Let's say you're trying to be nice to your wife/girlfriend/whoever and want to get the coffee in the morning before they wake up.  So you set out to get a cup of coffee.

@@ -5,6 +5,7 @@ date: 2005-06-22T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 I've updated Gnome 2.8 to 2.10 on two other boxes.  The third box (which may have had lots of unstable packages on it) is complaining.  When I `emerge gnome`, gnome-games fails with:

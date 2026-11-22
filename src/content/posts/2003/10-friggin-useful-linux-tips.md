@@ -5,6 +5,7 @@ date: 2003-04-09T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 A friggin run through 10 really friggin useful friggin Linux tips.

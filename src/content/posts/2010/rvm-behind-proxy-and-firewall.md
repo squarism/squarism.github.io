@@ -5,6 +5,7 @@ date: 2010-11-05T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Firefox worked, gem install worked, elinks worked and even curl worked.  So why isn't [RVM](http://rvm.beginrescueend.com/) able to update?

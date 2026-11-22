@@ -5,6 +5,7 @@ date: 2003-09-24T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 An example of mirroring the root disks with DiskSuite on Solaris 9.  Step by step instructions on how to mirror 2 internal root disks with the bundled version of DS.

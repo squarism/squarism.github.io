@@ -1,0 +1,933 @@
+---
+// /posts: one square per post and feature, a row per year, grouped into eras.
+// hovering or focusing a square previews it in the pane; clicking pins the
+// preview, and a second click opens the post. the search dims every square
+// that doesn't match. every title is also hidden text inside its square, so
+// the browser's own find (⌘F) lands on squares too.
+import type { Era } from "@/lib/eras";
+import { eraRange, noteParts } from "@/lib/eras";
+import { KIND_LABEL, type Square } from "@/lib/home";
+import FeatureArt from "@/components/home/FeatureArt.astro";
+
+export interface Props {
+  eras: Era[];
+}
+
+const { eras } = Astro.props;
+const squares = eras.flatMap(e => e.years.flatMap(y => y.squares));
+const features = squares.filter(s => s.kind === "feature");
+const total = `${squares.length - features.length} posts · ${features.length} features`;
+
+// the folder name in /features/<id>/ is the art id
+const artId = (url: string) => url.split("/").filter(Boolean).at(-1) ?? "";
+const arts = features.map(s => artId(s.url));
+
+// everything the pane shows, plus the text search looks through
+const pane = (s: Square) => ({
+  kind: s.kind,
+  meta: `${KIND_LABEL[s.kind]} · ${s.year}${s.holdsUp ? " · still holds up" : ""}`,
+  title: s.title,
+  url: s.url,
+  question: s.question,
+  pull: s.pull,
+  excerpt: s.excerpt,
+  inside: s.inside,
+  art: s.kind === "feature" ? artId(s.url) : "",
+  cta: s.kind === "feature" ? "Open the sim →" : "Read it →",
+  stats: s.kind === "feature" ? "runs in the page" : `~${s.minutes} min read`,
+  find: [s.title, s.question, s.pull, s.excerpt].join(" "),
+});
+const data = squares.map(pane);
+
+// in dev, a post missing its question or excerpt shows where it would go
+const placeholders = import.meta.env.DEV;
+let index = 0;
+---
+
+<main id="main-content" class="post-index">
+  <header class="top">
+    <h1 class="heading">
+      Posts <span class="count" data-count data-total={total}>{total}</span>
+    </h1>
+    <div class="search">
+      <label for="post-search">search titles and excerpts</label>
+      <input
+        id="post-search"
+        type="search"
+        placeholder="docker, rust, testing…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <p class="hint">
+        or press <kbd>⌘F</kbd> / <kbd>Ctrl F</kbd>: every title is on this page
+      </p>
+    </div>
+    <ul class="legend" aria-label="Kinds of post">
+      {
+        Object.entries(KIND_LABEL).map(([kind, label]) => (
+          <li>
+            <i class:list={["swatch", `kind-${kind}`]} />
+            {label}
+          </li>
+        ))
+      }
+      <li><i class="swatch kind-essay holds" />still holds up</li>
+    </ul>
+  </header>
+
+  <div class="browse">
+    <div class="eras">
+      {
+        eras.map((era, e) => (
+          <section class="era">
+            <div class="era-head">
+              <button
+                type="button"
+                class="era-toggle"
+                aria-expanded="true"
+                aria-controls={`era-${e}`}
+                aria-label={`Show or hide ${era.name}`}
+              />
+              <span class="era-title">
+                <button type="button" class="era-name" aria-expanded="false" aria-controls={`era-note-${e}`}>
+                  {era.name}
+                </button>
+                <span class="era-range">{eraRange(era)}</span>
+                <p class="era-note" id={`era-note-${e}`} hidden>
+                  {noteParts(era.note).map(part => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}
+                </p>
+              </span>
+            </div>
+            <div class="era-years" id={`era-${e}`}>
+              {era.years.map(({ year, squares: row }) => (
+                <div class:list={["year", { empty: row.length === 0 }]}>
+                  <span class="year-label">{year}</span>
+                  {row.length ? (
+                    <span class="year-squares">
+                      {row.map(s => (
+                        <a
+                          href={s.url}
+                          class:list={["sq", `kind-${s.kind}`, { holds: s.holdsUp }]}
+                          data-i={index++}
+                          aria-label={s.title}
+                        >
+                          <span class="sq-title">{s.title}</span>
+                        </a>
+                      ))}
+                    </span>
+                  ) : (
+                    <span class="year-none">no posts</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <aside
+      class="pane"
+      aria-live="polite"
+      aria-label="Preview"
+      data-open="false"
+      data-pinned="false"
+      data-placeholders={placeholders ? "true" : undefined}
+    >
+      <button type="button" class="pane-close" aria-label="Close preview">×</button>
+      <span class="pane-meta" data-slot="meta"></span>
+      <h2 class="pane-title" data-slot="title"></h2>
+      <p class="pane-question" data-slot="question" data-placeholder="[the question this post answers]"></p>
+      <div class="pane-art" data-slot="art" hidden>
+        {
+          arts.map(id => (
+            <span data-art={id} hidden>
+              <FeatureArt id={id} />
+            </span>
+          ))
+        }
+      </div>
+      <p class="pane-pull" data-slot="pull"></p>
+      <p
+        class="pane-excerpt"
+        data-slot="excerpt"
+        data-placeholder="[excerpt: one or two sentences, written or drafted from the post]"
+      >
+      </p>
+      <div class="pane-inside" data-slot="inside-wrap" hidden>
+        <span class="pane-label">inside</span>
+        <ul data-slot="inside"></ul>
+      </div>
+      <div class="pane-foot">
+        <a class="pane-cta" data-slot="cta" href="/posts/"></a>
+        <span class="pane-stats" data-slot="stats"></span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script type="application/json" id="post-index-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import { navigate } from "astro:transitions/client";
+  import { matchesQuery } from "@/lib/search";
+
+  interface PaneData {
+    kind: string;
+    meta: string;
+    title: string;
+    url: string;
+    question: string;
+    pull: string;
+    excerpt: string;
+    inside: string[];
+    art: string;
+    cta: string;
+    stats: string;
+    find: string;
+  }
+
+  interface Preview {
+    show(sq: HTMLElement, pin?: boolean): void;
+    close(): void;
+    pinned(): boolean;
+    current(): HTMLElement | null;
+  }
+
+  function fill(pane: HTMLElement, d: PaneData) {
+    const slot = (name: string) => pane.querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
+    const text = (name: string, value: string) => {
+      const el = slot(name);
+      const hint = el.dataset.placeholder ?? "";
+      const stub = !value && !!hint && pane.dataset.placeholders === "true";
+      el.textContent = value || (stub ? hint : "");
+      el.classList.toggle("placeholder", stub);
+      el.hidden = !value && !stub;
+    };
+    pane.className = `pane kind-${d.kind}`;
+    slot("meta").textContent = d.meta;
+    slot("title").textContent = d.title;
+    text("question", d.question);
+    text("pull", d.pull ? `“${d.pull}”` : "");
+    text("excerpt", d.excerpt);
+    slot("inside-wrap").hidden = d.inside.length === 0;
+    slot("inside").replaceChildren(
+      ...d.inside.map(h => Object.assign(document.createElement("li"), { textContent: h }))
+    );
+    slot("art").hidden = !d.art;
+    pane.querySelectorAll<HTMLElement>("[data-art]").forEach(el => {
+      el.hidden = el.dataset.art !== d.art;
+    });
+    const cta = slot("cta") as HTMLAnchorElement;
+    cta.href = d.url;
+    cta.textContent = d.cta;
+    slot("stats").textContent = d.stats;
+  }
+
+  function createPreview(pane: HTMLElement, data: PaneData[]): Preview {
+    let current: HTMLElement | null = null;
+    const pinned = () => pane.dataset.pinned === "true";
+    return {
+      pinned,
+      current: () => current,
+      show(sq, pin = false) {
+        pane.dataset.open = "true";
+        pane.dataset.pinned = String(pin);
+        if (sq === current) return;
+        current?.classList.remove("on");
+        sq.classList.add("on");
+        current = sq;
+        fill(pane, data[Number(sq.dataset.i)]);
+      },
+      close() {
+        current?.classList.remove("on");
+        current = null;
+        pane.dataset.open = "false";
+        pane.dataset.pinned = "false";
+      },
+    };
+  }
+
+  // hover and focus preview unless something is pinned. a plain click pins;
+  // clicking the pinned square again follows its link
+  function initSquares(root: HTMLElement, preview: Preview) {
+    root.querySelectorAll<HTMLElement>(".sq").forEach(sq => {
+      const peek = () => {
+        if (!preview.pinned()) preview.show(sq);
+      };
+      // a tap fakes hover and focus too; on a phone the sheet would open
+      // over the square before the click lands, so only a real mouse or the
+      // keyboard peeks
+      sq.addEventListener("pointerenter", e => e.pointerType === "mouse" && peek());
+      sq.addEventListener("focus", () => sq.matches(":focus-visible") && peek());
+      sq.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (sq === preview.current() && preview.pinned()) return;
+        e.preventDefault();
+        preview.show(sq, true);
+      });
+    });
+  }
+
+  // an unpinned preview goes when you leave over the top or bottom of the
+  // squares and pane, or click somewhere else. a pinned one waits for × or Esc
+  function initDismiss(root: HTMLElement, preview: Preview, signal: AbortSignal) {
+    const browse = root.querySelector<HTMLElement>(".browse")!;
+    const search = root.querySelector<HTMLElement>(".search")!;
+    browse.addEventListener("pointerleave", e => {
+      if (e.pointerType !== "mouse" || preview.pinned()) return;
+      const box = browse.getBoundingClientRect();
+      if (e.clientY <= box.top || e.clientY >= box.bottom) preview.close();
+    });
+    browse.addEventListener("focusout", e => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !browse.contains(next) && !preview.pinned()) preview.close();
+    });
+    root.querySelector(".pane-close")!.addEventListener("click", () => preview.close());
+    document.addEventListener(
+      "pointerdown",
+      e => {
+        const target = e.target as Node;
+        if (preview.pinned() || browse.contains(target) || search.contains(target)) return;
+        preview.close();
+      },
+      { signal }
+    );
+    document.addEventListener(
+      "keydown",
+      e => {
+        if (e.key === "Escape") preview.close();
+      },
+      { signal }
+    );
+  }
+
+  // the query lives in ?q= so a search can be linked to
+  function initSearch(root: HTMLElement, data: PaneData[], preview: Preview) {
+    const input = root.querySelector<HTMLInputElement>("#post-search")!;
+    const count = root.querySelector<HTMLElement>("[data-count]")!;
+    const squares = [...root.querySelectorAll<HTMLElement>(".sq")];
+    let hits: HTMLElement[] = [];
+
+    const run = () => {
+      const query = input.value.trim();
+      root.dataset.searching = String(!!query);
+      hits = squares.filter(sq => {
+        const hit = !!query && matchesQuery(data[Number(sq.dataset.i)].find, query);
+        sq.classList.toggle("match", hit);
+        return hit;
+      });
+      count.textContent = query ? `${hits.length} of ${squares.length} match` : count.dataset.total!;
+      if (!preview.pinned()) {
+        if (hits[0]) preview.show(hits[0]);
+        else preview.close();
+      }
+      const url = new URL(location.href);
+      if (query) url.searchParams.set("q", query);
+      else url.searchParams.delete("q");
+      history.replaceState(history.state, "", url);
+    };
+
+    input.addEventListener("input", run);
+    input.addEventListener("keydown", e => {
+      const shown = preview.current() as HTMLAnchorElement | null;
+      if (e.key === "Enter" && shown && hits.includes(shown)) navigate(shown.href);
+    });
+    input.value = new URL(location.href).searchParams.get("q") ?? "";
+    if (input.value) run();
+  }
+
+  // the browser's find (⌘F) matches the titles hidden in the squares. where
+  // the browser supports hidden="until-found" it tells us which square it
+  // landed on, so that square lights up and previews. elsewhere the titles
+  // stay as invisible text: find still scrolls to them, just without the
+  // preview
+  function initFind(root: HTMLElement, preview: Preview) {
+    if (!("onbeforematch" in document.body)) return;
+    let shown: HTMLElement | null = null;
+    root.querySelectorAll<HTMLElement>(".sq-title").forEach(title => {
+      title.setAttribute("hidden", "until-found");
+      title.addEventListener("beforematch", () => {
+        // the browser unhides the match; hide the last one again so a later
+        // find on the same square still reports it
+        if (shown && shown !== title) shown.setAttribute("hidden", "until-found");
+        shown = title;
+        const sq = title.closest<HTMLElement>(".sq");
+        if (sq && !preview.pinned()) preview.show(sq);
+      });
+    });
+  }
+
+  // the dash folds an era away; the era's name opens its note
+  function initEras(root: HTMLElement, signal: AbortSignal) {
+    root.querySelectorAll<HTMLButtonElement>(".era-toggle").forEach(toggle => {
+      toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(open));
+        document.getElementById(toggle.getAttribute("aria-controls")!)!.hidden = !open;
+      });
+    });
+
+    const names = [...root.querySelectorAll<HTMLButtonElement>(".era-name")];
+    const note = (name: HTMLButtonElement) =>
+      document.getElementById(name.getAttribute("aria-controls")!)!;
+    const setOpen = (name: HTMLButtonElement, open: boolean) => {
+      name.setAttribute("aria-expanded", String(open));
+      note(name).hidden = !open;
+    };
+    names.forEach(name =>
+      name.addEventListener("click", () => {
+        const open = name.getAttribute("aria-expanded") !== "true";
+        names.forEach(other => setOpen(other, other === name && open));
+      })
+    );
+    const closeAll = () => names.forEach(name => setOpen(name, false));
+    document.addEventListener(
+      "pointerdown",
+      e => {
+        const target = e.target as Node;
+        if (!names.some(n => n.contains(target) || note(n).contains(target))) closeAll();
+      },
+      { signal }
+    );
+    document.addEventListener("keydown", e => e.key === "Escape" && closeAll(), { signal });
+  }
+
+  // listeners on document outlive a client-side navigation, so each page
+  // load drops the previous set
+  let teardown: AbortController | null = null;
+
+  function initPostIndex() {
+    teardown?.abort();
+    const root = document.querySelector<HTMLElement>(".post-index");
+    const json = document.getElementById("post-index-data");
+    if (!root || !json) return;
+    teardown = new AbortController();
+    const { signal } = teardown;
+    const data: PaneData[] = JSON.parse(json.textContent ?? "[]");
+    const preview = createPreview(root.querySelector<HTMLElement>(".pane")!, data);
+    initSquares(root, preview);
+    initDismiss(root, preview, signal);
+    initSearch(root, data, preview);
+    initFind(root, preview);
+    initEras(root, signal);
+  }
+
+  document.addEventListener("astro:page-load", initPostIndex);
+</script>
+
+<style>
+  .post-index {
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px var(--header-pad-x) 72px;
+    box-sizing: border-box;
+  }
+
+  /* title, count and legend on the left; search on the right */
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 560px);
+    gap: 28px 48px;
+    align-items: end;
+  }
+  .heading {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+  .count {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .search {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .search label,
+  .hint {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .search input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px 20px;
+    font: inherit;
+    font-size: 18px;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+  }
+  .search input::placeholder {
+    color: var(--muted);
+  }
+  .search input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+  }
+  kbd {
+    padding: 1px 7px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border: 1px solid var(--border-strong);
+  }
+
+  .legend {
+    grid-column: 1 / -1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--body);
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .swatch {
+    --ink: var(--kind-notes);
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    background: var(--ink);
+  }
+  .swatch.kind-argument {
+    background: var(--kind-essay);
+    border: 2px solid var(--kind-argument);
+    box-shadow: inset 0 0 0 2px var(--bg);
+  }
+  .swatch.holds {
+    border: 2px solid var(--fg);
+    box-shadow: inset 0 0 0 2px var(--bg);
+  }
+
+  /* squares on the left, the pane in a column of its own on the right so
+     opening it never reflows the squares */
+  .browse {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 38%);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .eras {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    min-width: 0;
+  }
+
+  /* the dash sits over a line running down the era's years; year labels hang
+     off it and the squares start where the era's name does */
+  .era {
+    --rail: 140px;
+    /* the site's section rule centres and narrows; eras run full width */
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .era-head {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .era-toggle {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--era);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    line-height: 1;
+  }
+  .era-toggle::before {
+    content: "—";
+  }
+  .era-toggle[aria-expanded="false"]::before {
+    content: "+";
+  }
+  .era-title {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .era-name {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px dotted var(--era);
+    font-family: var(--font-mono);
+    font-size: 17px;
+    color: var(--era);
+    cursor: pointer;
+  }
+  .era-toggle:focus-visible,
+  .era-name:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+  .era-range {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .era-note {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    z-index: 5;
+    width: min(460px, 80vw);
+    margin: 0;
+    padding: 18px 22px;
+    box-sizing: border-box;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--era);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+  .era-note a {
+    color: var(--fg);
+    border-bottom: 1px solid var(--accent);
+  }
+  .era-note a:hover {
+    color: var(--accent-text);
+  }
+  .era-note[hidden] {
+    display: none;
+  }
+
+  .era-years {
+    margin-left: 10px;
+    padding-left: 30px;
+    border-left: 1px solid var(--era);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .era-years[hidden] {
+    display: none;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: calc(var(--rail) - 41px) minmax(0, 1fr);
+    align-items: start;
+  }
+  .year-label {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--body);
+  }
+  .year.empty .year-label,
+  .year-none {
+    color: var(--faint);
+  }
+  .year-none {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 22px;
+  }
+  .year-squares {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  /* the title is in the square for the browser's find, but never seen */
+  .sq {
+    --ink: var(--kind-notes);
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--ink);
+    border: 0;
+    color: transparent;
+    font-size: 10px;
+    line-height: 22px;
+    white-space: nowrap;
+    transition: opacity 0.15s ease;
+  }
+  /* until-found only hides a block; inline content would stay findable but
+     never fire beforematch */
+  .sq-title {
+    display: block;
+  }
+  /* arguments are essays with a coral frame: the frame, a ring of page
+     colour, essay gray inside */
+  .sq.kind-argument {
+    background: var(--kind-essay);
+    border: 3px solid var(--kind-argument);
+    box-shadow: inset 0 0 0 2px var(--bg);
+  }
+  /* a frame in ink with a ring of page colour inside it, so it shows on
+     every fill, ink-coloured "building things" squares included */
+  .sq.holds {
+    border: 3px solid var(--fg);
+    box-shadow: inset 0 0 0 2px var(--bg);
+  }
+  /* an argument that holds up: the holds-up frame, then the coral one */
+  .sq.holds.kind-argument {
+    box-shadow:
+      inset 0 0 0 2px var(--bg),
+      inset 0 0 0 4px var(--kind-argument);
+  }
+  /* rings go on the outline so they never replace the holds-up frame */
+  .sq.on,
+  .sq:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .post-index[data-searching="true"] .sq:not(.match) {
+    opacity: 0.15;
+  }
+  .post-index[data-searching="true"] .sq.match:not(.on) {
+    outline: 1px solid var(--muted);
+    outline-offset: 2px;
+  }
+
+  .kind-feature { --ink: var(--kind-feature); }
+  .kind-series { --ink: var(--kind-series); }
+  .kind-build { --ink: var(--kind-build); }
+  .kind-essay { --ink: var(--kind-essay); }
+  .kind-argument { --ink: var(--kind-argument); }
+  .kind-notes { --ink: var(--kind-notes); }
+  .kind-fix { --ink: var(--kind-fix); }
+
+  /* nothing at all shows until a square is pointed at */
+  .pane {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px 44px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .pane[data-open="false"] {
+    visibility: hidden;
+  }
+  .pane.kind-feature {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 10%, var(--surface)) 0,
+      var(--surface) 220px
+    );
+  }
+  .pane [hidden] {
+    display: none;
+  }
+  .pane-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .pane-close:hover {
+    color: var(--fg);
+  }
+  .pane:not([data-pinned="true"]) .pane-close {
+    display: none;
+  }
+  .pane-meta {
+    align-self: flex-start;
+    padding-top: 12px;
+    border-top: 4px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .pane.kind-feature .pane-meta {
+    color: var(--accent-text);
+  }
+  .pane-title {
+    margin: 0;
+    padding-right: 48px;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    text-wrap: pretty;
+  }
+  .pane-question {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--fg);
+  }
+  .pane-art > span {
+    display: block;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .pane-pull {
+    margin: 0;
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.35;
+    color: var(--fg);
+  }
+  .pane-excerpt {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  /* dev only: where a missing question or excerpt would go */
+  .pane .placeholder {
+    padding: 14px 20px;
+    border: 1px dashed var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .pane-inside {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pane-label {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .pane-inside ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pane-inside :global(li) {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    font-size: 19px;
+    color: var(--body);
+  }
+  .pane-inside :global(li)::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: none;
+    background: var(--accent);
+  }
+  .pane-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin-top: 4px;
+  }
+  .pane-cta {
+    padding: 14px 24px;
+    border: 1px solid var(--accent);
+    font-family: var(--font-mono);
+    font-size: 17px;
+    color: var(--fg);
+  }
+  .pane-cta:hover {
+    color: var(--accent-text);
+  }
+  .pane-stats {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* narrow screens: search under the title, and the pane rises from the
+     bottom of the screen instead of taking a column */
+  @media (max-width: 960px) {
+    .post-index {
+      padding: 32px 16px 56px;
+    }
+    .top,
+    .browse {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .heading {
+      font-size: 38px;
+    }
+    .era {
+      --rail: 92px;
+    }
+    .era-years {
+      padding-left: 14px;
+    }
+    .year {
+      grid-template-columns: calc(var(--rail) - 25px) minmax(0, 1fr);
+    }
+    .sq {
+      width: 18px;
+      height: 18px;
+    }
+    .year-squares {
+      gap: 4px;
+    }
+    .pane {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: var(--z-dropdown);
+      top: auto;
+      max-height: 70vh;
+      padding: 28px 20px 24px;
+      border-width: 1px 0 0;
+    }
+    .pane[data-open="false"] {
+      display: none;
+    }
+    .pane-title {
+      font-size: 28px;
+    }
+    .pane-close {
+      top: 16px;
+      right: 16px;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "Stop tricking Git into doing stuff it wasn't made for."
+kind: essay
 ---
 
 ## Tricking Git is Tricking Yourself

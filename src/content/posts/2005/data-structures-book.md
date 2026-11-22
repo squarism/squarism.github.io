@@ -5,6 +5,7 @@ date: 2005-09-19T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 On a slashdot thread I was discussing whether I should roll my own data structure or try to use one of the many, many Sun data structures.

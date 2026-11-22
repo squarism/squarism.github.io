@@ -5,6 +5,7 @@ date: 2009-04-26T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Car idle:

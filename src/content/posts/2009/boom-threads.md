@@ -5,6 +5,7 @@ date: 2009-03-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![boomthreads_sshot](/uploads/2009/03/boomthreads_sshot.png "boomthreads_sshot")

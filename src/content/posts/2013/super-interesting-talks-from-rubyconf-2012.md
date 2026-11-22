@@ -5,6 +5,7 @@ date: 2013-05-28T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 Trying to summarize someone's 30-60minute talk is really hard. So apologies go out to anyone I'm trying to paraphrase here. I took it upon myself to watch every single video from [RubyConf 2012](http://www.confreaks.com/events/rubyconf2012?sort=post) which started airing in November. It's May now. There's a lot of content there and you can't just slurp it down and expect to process it all. So I thought I'd leave little breadcrumbs to myself noting which things were super interesting to me.

@@ -4,6 +4,7 @@ date: 2017-02-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 So let's say I have some CLI I want to exist ...

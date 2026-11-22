@@ -5,6 +5,7 @@ date: 2012-10-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 This is a bit of shooting fish in a barrel but I really wanted to see if for myself.  After using SVN for many years, I knew Git was fast.  Funny enough, I didn't know SVN was slow until I saw Git was fast.  Hah.

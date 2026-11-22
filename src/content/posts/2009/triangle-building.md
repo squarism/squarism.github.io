@@ -5,6 +5,7 @@ date: 2009-04-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![triangle_building_1](/uploads/2009/04/triangle_building_1.jpg "triangle_building_1")

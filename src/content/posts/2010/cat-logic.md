@@ -5,6 +5,7 @@ date: 2010-01-23T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Charles Petzold's book [Code](http://www.amazon.com/Code-Language-Computer-Hardware-Software/dp/0735611319) is an awesome read. I'm reading it again actually. It's so elegant and simple. Walks you through history and experiments in a style I find _extremely_ invoking. I wanted to build a logic switch but I don't want to blow anything up so I tried [this java applet](http://www.falstad.com/circuit/) at falstad.com and it works pretty well. I tried qucs but it's way too complicate for me and doesn't include an LED.

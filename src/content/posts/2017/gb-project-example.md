@@ -4,6 +4,7 @@ date: 2017-05-23T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![machinery](/uploads/2017/machinery.jpg)

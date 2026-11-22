@@ -4,6 +4,7 @@ date: 2016-11-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 ![trench outside](/uploads/2016/trench_outside.png)

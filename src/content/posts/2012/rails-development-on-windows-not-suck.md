@@ -5,6 +5,7 @@ date: 2012-09-22T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 One of these strategies will probably work for you.

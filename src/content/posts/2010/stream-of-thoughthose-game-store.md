@@ -4,6 +4,7 @@ date: 2010-08-27T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![](/uploads/2010/08/game_store_2.png "game_store_2")

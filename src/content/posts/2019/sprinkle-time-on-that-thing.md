@@ -4,6 +4,7 @@ date: 2019-06-04T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 Take any decision, question, concept, idea, team, project or plan and sprinkle the concept of time on it.

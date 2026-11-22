@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "You never finish being secure, and any topic can be spun into a security one."
+kind: essay
 ---
 
 <img alt="Photo by Vikas Gurjar (unsplash.com/@vikasgurjar) on Unsplash" style="width: 100%; margin: auto;" src="/uploads/2021/security.jpg" />  

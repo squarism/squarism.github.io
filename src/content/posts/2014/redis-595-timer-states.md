@@ -5,6 +5,7 @@ date: 2014-09-24T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 I wanted to learn about how a 595 timer chip works.  I'm a code dude.  So when I see this integrated chip and all its pins, it's scary.  I'm sure an EE major is giggling right now but that's just [Impostor Syndrome](http://en.wikipedia.org/wiki/Impostor_syndrome).  For no reason beyond this, I wanted to visualize and grok a 595 timer's state at any given point by having it's pins mapped to Redis key/value pairs.

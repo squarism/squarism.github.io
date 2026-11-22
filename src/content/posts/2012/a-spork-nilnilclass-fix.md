@@ -5,6 +5,7 @@ date: 2012-03-09T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2012/03/wtf_is_going_on.png "wtf_is_going_on")

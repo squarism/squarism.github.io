@@ -5,6 +5,7 @@ date: 2010-02-20T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 I put together the arduino protoshield from sparkfun. Excellent instructions at [atomicsalad](http://www.atomicsalad.com/archive/2010/02/02/tutorial_sparkfun_protoshield_for_arduino_assembly_updated.php). Even though it's a standard through-hole kit, atomicsalad's instructions were nice to follow along.

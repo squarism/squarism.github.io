@@ -5,6 +5,7 @@ date: 2004-12-13T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Over a weekend I had the fun task of rebuilding two Sun Cluster hosts as standalone servers (Sun Cluster wasn't great for us).  I rebuilt one box and noticed after encapsulation that is complained about the ufs log on /.  It was weird but didn't cause any problems.

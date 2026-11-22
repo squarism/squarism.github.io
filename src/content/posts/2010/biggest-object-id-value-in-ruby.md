@@ -5,6 +5,7 @@ date: 2010-12-21T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 0 = 1, 1 = 3, 2 = 5, 100 = 201.  What is going on?  Ruby has object_ids on objects but they are shorter on small integers.  Fire up irb and follow along:

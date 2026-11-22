@@ -5,6 +5,7 @@ date: 2011-02-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2011/02/PoweredMongoDBbeige50.png "PoweredMongoDBbeige50")

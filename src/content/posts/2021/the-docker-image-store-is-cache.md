@@ -5,6 +5,9 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "Dealing with cache invalidation is hard, thinking of Docker this way helps frame why there are few answers."
+kind: essay
+question: "When is it safe to delete a Docker image?"
+pull: "docker images are a cache like any other cache."
 ---
 
 When you type `docker images` you get a list of docker images on your system. The image itself is basically a tar file with a content hash. It's cryptographically guaranteed (like git) to be the content you want because of this hash. You have a local image store because it's much faster to load content locally than over the internet. So, in this way, docker images are a cache like any other cache.

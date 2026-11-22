@@ -5,6 +5,7 @@ date: 2004-11-04T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 /tmp is writable for the apache user.  Someone exploited some bad code and uploaded an IRC bot on Aug 09.  It's not running now and we did a test to see if ./mech could be run.  It didn't start.

@@ -5,6 +5,7 @@ date: 2004-12-14T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 emerge world updates every package you have to the latest version that's available via source.  Read on for a screendump of tastiness.

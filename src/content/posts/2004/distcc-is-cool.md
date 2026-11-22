@@ -5,6 +5,7 @@ date: 2004-11-18T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 [Distcc](http://distcc.samba.org/) is a distributed C/C++ compiler.  You can easily use a bunch of machines' power to compile stuff.  The setup isn't bad at all.  It's just a non-root network service.

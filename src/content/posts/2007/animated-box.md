@@ -5,6 +5,7 @@ date: 2007-04-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 I'm very, very early on in the effort of this graphics/game test. But essentially I wanted to write down where I'm at with Xcode, OpenGL and learning C++.

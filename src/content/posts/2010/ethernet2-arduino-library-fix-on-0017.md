@@ -5,6 +5,7 @@ date: 2010-02-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![arduino_0017](/uploads/2010/02/arduino_0017.png "arduino_0017")

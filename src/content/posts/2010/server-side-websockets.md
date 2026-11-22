@@ -5,6 +5,7 @@ date: 2010-12-13T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 For some reason I started researching server side websockets with a python module for apache. I thought, "oh this would be cool to create a reverse proxy or a socket to a port that's not accessible through a firewall". You could just have an apache module create a path back to some service.

@@ -32,13 +32,6 @@ export async function getPosts(): Promise<Post[]> {
   return sortPosts(posts.filter(p => isPublished(p)));
 }
 
-// the named hero post from config, or null when unset or not found
-export async function getHeroPost(): Promise<Post | null> {
-  if (!SITE.heroPost) return null;
-  const posts = await getPosts();
-  return posts.find(p => p.id === SITE.heroPost || p.id.endsWith(SITE.heroPost)) ?? null;
-}
-
 // first image in a body (markdown or html img), for list thumbnails
 export function getFirstImage(body: string | undefined): string | null {
   const text = body ?? "";

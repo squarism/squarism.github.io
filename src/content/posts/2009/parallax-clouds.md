@@ -5,6 +5,7 @@ date: 2009-05-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![paraclouds](/uploads/2009/05/paraclouds.png "paraclouds")

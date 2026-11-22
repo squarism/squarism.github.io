@@ -5,6 +5,7 @@ date: 2011-04-08T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Git changed the way I code singularly because of how branching works.  Hopefully you have at least tried branching out in Git.  Even if you have, you might still be doing the old SVN ways of never merging.  If you do merge, chances are you've had a conflict.  I have had only really bad experience with conflicts when something is majorly wrong with my repo.  For the most part, Git does everything automatically and is really smart about it.

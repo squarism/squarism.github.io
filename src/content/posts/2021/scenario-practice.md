@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "How do I get production experience if no one lets me do production?"
+kind: essay
 ---
 
 > _Update after 5 years ..._ <br />

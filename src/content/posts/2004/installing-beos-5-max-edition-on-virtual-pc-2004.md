@@ -5,6 +5,7 @@ date: 2004-01-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 _Logging what I'm doing._

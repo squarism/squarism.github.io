@@ -15,6 +15,17 @@
   --accent: #b8923f;          /* accent: pixel squares, link underlines, hover */
   --accent-text: #e2bf6c;     /* accent when used as text colour */
   --code-bg: #1a1a1a;        /* for code and pre */
+  --era: #a48ad8;            /* era names on /posts */
+
+  /* what a post is, on the home map and squares. brightest = the kinds that
+     age best; fixes + how-tos sit nearest the page so they recede */
+  --kind-feature: var(--accent);
+  --kind-series: #8fb3c9;
+  --kind-build: #e7e7e7;
+  --kind-essay: #9a9a9a;
+  --kind-argument: #e07a5f;  /* coral, drawn as an inset box */
+  --kind-notes: #555555;
+  --kind-fix: #2e2e2e;
 
   /* legacy aliases still referenced around the site */
   --divider: var(--border);
@@ -25,6 +36,7 @@
   /* typography */
   --font-sans: "Instrument Sans", Helvetica, Arial, system-ui, sans-serif;
   --font-serif: var(--font-sans);
+  --font-quote: "IBM Plex Serif", Georgia, serif;  /* pull quotes only */
   --font-mono: "JetBrains Mono", Menlo, Monaco, "Courier New", monospace;
 
   --text-xs: 0.75rem;
@@ -91,6 +103,13 @@
   --faint: #bbbbbb;
   --accent-text: #777;
   --code-bg: --alpha(var(--color-zinc-700) / 5%);  /* for code and pre */
+  --kind-series: #4d7c99;
+  --kind-build: #181818;
+  --kind-essay: #6e6e6e;
+  --kind-argument: #e07a5f;
+  --kind-notes: #a6a6a6;
+  --kind-fix: #d2d2d2;
+  --era: #6a4fb0;
 }
 
 :root[data-theme="dark"] {

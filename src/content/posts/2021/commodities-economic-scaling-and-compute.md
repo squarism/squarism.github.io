@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "Talking about second order effects."
+kind: essay
 ---
 
 <img alt="Photo by Andre Medvedev on Unsplash" style="width: 100%; margin: auto;" src="/uploads/2021/engine.jpg" />

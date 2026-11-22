@@ -5,6 +5,7 @@ date: 2011-03-27T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 *This post isn't specific to Ruby 1.9, I just want to differentiate this a little bit from other examples out there.*

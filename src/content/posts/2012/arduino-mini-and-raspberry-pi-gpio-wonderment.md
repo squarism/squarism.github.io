@@ -5,6 +5,7 @@ date: 2012-09-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 A group of us were wondering about this new Arduino Mini I got. How is it powered? This turned into a question about the Raspberry Pi and how it compares. The Pi runs Linux but you have the GPIO pins. Are they /dev devices? Is it something else? How do you write serial to /dev/pin/1? We left the questions on the table.

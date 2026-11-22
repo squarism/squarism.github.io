@@ -5,6 +5,7 @@ date: 2012-09-09T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 I used to use RVM with gemsets and loved it.  Wayne's work is amazing and way beyond any shell-fu I know.  I was super impressed as I started and used it for at least a year on my main dev box.

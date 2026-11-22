@@ -5,6 +5,7 @@ date: 2014-11-14T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 One of the most confusing parts of starting Go was learning the project

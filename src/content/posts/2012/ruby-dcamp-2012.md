@@ -5,6 +5,7 @@ date: 2012-10-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 ![rubydcamp_2012](/uploads/2012/10/rubydcamp_2012.jpg)

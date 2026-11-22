@@ -5,6 +5,7 @@ date: 2007-01-21T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 Going through the Oreilly book _Practical C++ Programming_, which may be an arguable title, and I'm just trying to go through all of the examples and save them somewhere so I know where I left off the next time I'm feeling recklessly productive.

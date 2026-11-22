@@ -5,6 +5,7 @@ date: 2013-02-16T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 I was playing around with the falcon p385 patch to see if it's any faster than some of the more recent MRI rubies.

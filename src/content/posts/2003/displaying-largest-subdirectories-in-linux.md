@@ -5,6 +5,7 @@ date: 2003-03-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 A quick script that can be triggered to email administrators (ie: using nagios) the largest subdirectories from a parent directory.  Can also simply print the results to STDOUT.

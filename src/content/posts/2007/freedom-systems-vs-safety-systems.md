@@ -5,6 +5,7 @@ date: 2007-04-23T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 [Code Craft had an extremely intuitive post](http://codecraft.info/index.php/archives/20/) about Freedom Languages vs Safety Languages.  He covered what is popular vs what is fringe, where the party-lines are drawn and (imo) almost made an analogy for safety within the USA.

@@ -5,6 +5,7 @@ date: 2009-07-18T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Started a side project on rails, many guides on how to upgrade a Mac. Every OS has it's weirdness. Ubuntu wants to control ruby and the gems. OSX has an older version included. Macports sometimes doesn't add the PATH. It was all really muddy.

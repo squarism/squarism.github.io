@@ -5,6 +5,7 @@ date: 2008-03-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 I just finished a book called [Linked](http://www.amazon.com/Linked-Everything-Connected-Else-Means/dp/0452284392/ref=pd_bbs_1?ie=UTF8&s=books&sr=8-1). It's a book about network theory and covers a wide variety of topics very quickly. It's not incredibly long but I found it very interesting just because of speculation I've done over the years.

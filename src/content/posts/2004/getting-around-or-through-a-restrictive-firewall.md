@@ -5,6 +5,7 @@ date: 2004-10-29T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 If you have a SSH account someplace outside of your locked down network, try [safe passage](http://www.vastrange.com/).

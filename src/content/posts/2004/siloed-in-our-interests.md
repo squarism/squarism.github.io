@@ -5,6 +5,7 @@ date: 2004-03-21T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 More and more people are getting on the web. More and more people are gaining experience with computers. We have not seen yet what people with 30 years of experience with the web are like. No one has 30 years of experience with the web. There are no retired, 62 year old web designers out there. The amount of experienced web professionals is lacking compared to the amount of experienced doctors or other long-standing professions.

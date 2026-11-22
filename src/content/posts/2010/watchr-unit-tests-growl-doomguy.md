@@ -5,6 +5,7 @@ date: 2010-05-23T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2010/05/doomguy_passed.jpg "doomguy_passed")

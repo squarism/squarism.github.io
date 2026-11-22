@@ -5,6 +5,7 @@ date: 2010-09-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![](/uploads/2010/09/factory_alphabet.png "factory_alphabet")

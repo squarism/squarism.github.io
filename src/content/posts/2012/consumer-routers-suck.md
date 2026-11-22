@@ -5,6 +5,7 @@ date: 2012-02-20T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 __Update__: _(2015) The Pfsense Official Hardware firewall/router has been fantastic.

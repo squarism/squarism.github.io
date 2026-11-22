@@ -5,6 +5,7 @@ date: 2014-12-18T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Ruby's if statement returns the return value when matched. If it falls through, it returns nil.

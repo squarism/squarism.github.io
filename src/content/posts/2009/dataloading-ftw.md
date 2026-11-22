@@ -5,6 +5,7 @@ date: 2009-11-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Man.  I need to finish this ruby project I started.  I've had this RSS loader running on a box since 7/10/2009 and:

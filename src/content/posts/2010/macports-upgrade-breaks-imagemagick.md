@@ -5,6 +5,7 @@ date: 2010-12-16T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 A blind upgrade of all macports packages broke my ruby project because it uses imagemagick.

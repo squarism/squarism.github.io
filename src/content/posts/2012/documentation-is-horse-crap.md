@@ -5,7 +5,10 @@ date: 2012-09-11T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
+
+_this post is old and a rant ..._
 
 > "We need to write down how it works, what we are doing and all the little tricks so that if you get hit by a bus someone else knows what's going on." <br />
 > "So how do you keep the documentation in sync with what's really going on?" <br />

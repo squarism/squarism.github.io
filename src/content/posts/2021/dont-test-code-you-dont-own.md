@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "How to mock I/O and stuff that isn't yours."
+kind: essay
 ---
 
 ## The Concept

@@ -5,6 +5,7 @@ date: 2011-11-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 We're going to play with method_missing and less so, monkey patching.  All of this code is designed to work in one source file or irb session.  It will run procedurally from beginning to end.  So you can copy it in pieces into a single .rb file or follow along in irb.  No need to break it out into separate files or restart irb.

@@ -4,6 +4,8 @@ date: 2017-04-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
+holdsUp: true
 ---
 
 ![pensieve from harry potter](/uploads/2017/pensieve.jpg)

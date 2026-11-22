@@ -5,6 +5,7 @@ date: 2003-03-04T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 In a world of multiple systems, a person wants to avoid unnecessary logins.  I ran into the problem of setting up a web application where I didn't want to create an new set of usernames and passwords for people.  A single sign on (SSO) environment was not available, so I investigated authenticating Apache against an Active Directory domain.

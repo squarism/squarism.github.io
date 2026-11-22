@@ -5,6 +5,9 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "Give objects a draw method, even in a CLI and good things happen."
+kind: build
+question: "How do you keep CLI output from tangling with logic?"
+pull: "Things that draw themselves end up being very clean objects."
 ---
 
 <img alt="Photo by Sebastian Svenson (unsplash.com/@sebastiansvenson) on Unsplash" style="width: 100%; margin: auto;" src="/uploads/2021/discs.jpg" />  

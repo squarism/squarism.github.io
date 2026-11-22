@@ -5,6 +5,7 @@ date: 2014-05-19T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 On a [Ruby Rogues podcast about Passion](http://rubyrogues.com/144-rr-passion/), Avdi continued to enlighten and entertain me with his insights. I've really been enjoying his speaking style and voice lately through tapas and talks. If he reads this, I hope he understands I don't disagree with what he is saying; I thought he would enjoy a related story.

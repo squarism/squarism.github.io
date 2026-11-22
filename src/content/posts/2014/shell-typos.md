@@ -5,6 +5,7 @@ date: 2014-12-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Let's create a list of our most common typos on the shell. First, let's

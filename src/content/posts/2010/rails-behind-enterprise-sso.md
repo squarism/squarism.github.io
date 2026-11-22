@@ -5,6 +5,7 @@ date: 2010-11-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 This is a quick write-up without a lot of detail.  We hacked together a quick rails app to do provisioning in the style of OIM behind an OAM SSO webgate.  The complete guide and detail would be tens of pages so I'll just give a quick overview for the strategy.

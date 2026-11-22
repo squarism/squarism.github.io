@@ -5,6 +5,7 @@ date: 2011-12-04T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![](/uploads/2011/11/Don-Cheadle-Captain-Planet.jpg "Don-Cheadle-Captain-Planet")

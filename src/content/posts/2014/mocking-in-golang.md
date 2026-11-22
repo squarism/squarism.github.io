@@ -5,6 +5,7 @@ date: 2014-11-28T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 This was originally a stackoverflow but it got down voted and suggested it be a blog post.  Ok!  Here's my toy program. I had it separated into package files but I figured that would be harder for you guys to run it yourself. Please bear with me while I step through this.

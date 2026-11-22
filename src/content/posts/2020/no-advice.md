@@ -4,6 +4,7 @@ date: 2020-03-31T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 My new year's resolution was not to do advice for one fiscal quarter. That ends tomorrow. I thought I'd share what I've learned and what happened generally.

@@ -5,6 +5,7 @@ date: 2013-06-16T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 CSV is awful.  CSV isn't well formed.  It isn't hard to use because it's bloated and slow.  CSV is hard to use because it's just a dumb data format.  However, sometimes all you have is stupid data and _who cares, let's do this thing and blot out the memories_.

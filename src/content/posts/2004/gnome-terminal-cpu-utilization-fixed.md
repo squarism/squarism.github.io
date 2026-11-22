@@ -5,6 +5,7 @@ date: 2004-10-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 All of a sudden, gnome-terminal on Fedora core 2 was acting really strange.  It was slow to open, slow to type, slow to close.  Found a [bug doc](http://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=87779) on redhat's site although it was an older distro.

@@ -5,6 +5,7 @@ date: 2003-04-21T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 The following build.xml file has a few targets that make compiling a project much simplier.  Read on for more details.

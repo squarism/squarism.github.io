@@ -5,6 +5,7 @@ date: 2004-03-17T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 I had a flaky network problem where high loads (fast downloads from tux.org or sun.com) would cause a hang or complete drop of all network connections on the box.  Originally, I had plugged in two CAT5 cables hoping that it would be one of the gbit ethernet ports but that had no effect.

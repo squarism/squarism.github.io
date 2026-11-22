@@ -5,6 +5,9 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "Most developers don't test random number generators."
+kind: build
+question: "How do you test code that is supposed to be random?"
+pull: "I barely understand evaluations and certainly have not designed one."
 ---
 
 Let's say we had a program that interacts with something that is random. This could be a pseudorandom number generator (PRNG) we can sort of control or it could be something out of our control. Let's step through three examples, where the last one is random but wildly different.

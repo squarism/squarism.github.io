@@ -5,6 +5,7 @@ date: 2014-09-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 > This is all about Slop 3 (ruby 1.9 era). Slop 4 has changed the API.

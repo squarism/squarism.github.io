@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 aliases: ["testing-is-a-spectrum"]
+kind: essay
 ---
 
 I'm reading the n-th article where someone mentions TDD (test-driven

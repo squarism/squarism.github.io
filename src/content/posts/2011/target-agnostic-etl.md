@@ -5,6 +5,7 @@ date: 2011-02-23T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 _This is a question [I posted to stackoverflow](http://stackoverflow.com/questions/5097867/is-avoiding-the-t-in-etl-possible).  It's something I've been wondering about for a while.  The polling nature of ETL has always bugged me but now it seems like the parsing bit of it is annoying too._

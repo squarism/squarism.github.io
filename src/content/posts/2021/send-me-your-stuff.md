@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "Answering a big question a big response ends the conversation. Offer a conversation instead."
+kind: essay
 ---
 
 ```text

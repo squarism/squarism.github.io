@@ -1,6 +1,5 @@
 import { getCollection } from "astro:content";
 import type { Feature } from "@/types/content";
-import { SITE } from "@/config";
 
 export function getFeatureUrl(feature: { id: string }): string {
   return `/features/${feature.id}/`;
@@ -18,11 +17,4 @@ export async function getFeatures(): Promise<Feature[]> {
       if (ao !== bo) return ao - bo;
       return b.data.date.getTime() - a.data.date.getTime();
     });
-}
-
-// the named hero feature from config, or null when unset or not found
-export async function getHeroFeature(): Promise<Feature | null> {
-  if (!SITE.heroFeature) return null;
-  const features = await getFeatures();
-  return features.find(f => f.id === SITE.heroFeature) ?? null;
 }

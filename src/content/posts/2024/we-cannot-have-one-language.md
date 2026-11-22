@@ -3,6 +3,7 @@ title: "We Cannot Have One Language"
 date: 2024-07-01T00:00:00.000Z
 author: "SQUARISM"
 draft: true
+kind: notes
 tags: ["blog"]
 ---
 

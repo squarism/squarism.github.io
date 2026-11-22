@@ -5,6 +5,7 @@ date: 2011-12-05T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Sam Stephenson [has a pretty looking bash prompt](https://github.com/sstephenson/rbenv) screenshotted in his rbenv project's README.  All you have to do is:

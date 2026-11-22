@@ -5,6 +5,7 @@ date: 2010-12-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 ![](/uploads/2010/12/sshot_1.png "HollywoodSecurity")

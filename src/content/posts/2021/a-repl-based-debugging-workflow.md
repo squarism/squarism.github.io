@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "My favorite workflow for dropping into a REPL shell with state already set up."
+kind: fix
 ---
 
 Let's say we have this code that isn't working.

@@ -4,6 +4,7 @@ date: 2016-04-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ## Slop 4

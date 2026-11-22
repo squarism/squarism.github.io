@@ -5,6 +5,7 @@ date: 2009-06-21T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![elevator_sim_2](/uploads/2009/06/elevator_sim_2.png "elevator_sim_2")

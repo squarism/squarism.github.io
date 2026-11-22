@@ -5,6 +5,7 @@ date: 2013-02-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 As I've [previously talked about](/posts/hash-of-hashes-and-captain-planet/), _Hashes of Hashes_ are weird to work with. In the previous post about Captain Planet, I showed how to select, filter and manipulate 2D hashes and arrays but ultimately concluded that a hash of hashes is both weird and unnecessary (most of the time).

@@ -5,6 +5,7 @@ date: 2011-11-17T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Some examples of rspec2 output formats.  If you are using Guard and Spork to speed up your test suite, you pass --format blah in the Guardfile.  For example:

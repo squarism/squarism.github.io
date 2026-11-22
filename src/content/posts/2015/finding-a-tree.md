@@ -5,6 +5,7 @@ date: 2015-05-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 When I moved to Portland, I saw this tree on I-5 outside the city. It

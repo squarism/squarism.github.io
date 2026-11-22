@@ -5,6 +5,8 @@ date: 2009-08-11T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
+holdsUp: true
 ---
 
 A wiki is constantly edited. Unlike a document which can have revisions and snapshots in time, a wiki may or may not ever be correct. But hold on. What is so magical about a revision stamped out? A book isn't naturally correct. Information has nothing to do with correctness.

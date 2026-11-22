@@ -5,6 +5,7 @@ date: 2003-04-13T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 Played around with [Opera 7.1](http://www.opera.com/graphics/docs/screenshots/opera-7-linux.png).  Very nice rendering, but a little buggy.  Horrible mail client.  Uninstalled all older versions of Mozilla on my workstation and went with [Mozilla 1.4a](http://www.mozillazine.org/screenshots/).  Was an adventure.

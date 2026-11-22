@@ -5,6 +5,7 @@ date: 2013-05-04T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 ## The Spike

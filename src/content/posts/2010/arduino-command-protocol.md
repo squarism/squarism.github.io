@@ -5,6 +5,7 @@ date: 2010-02-28T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 **UPDATE:** Use [CmdMessenger](http://arduino.cc/playground/Code/CmdMessenger) instead of Messenger.

@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "State causes problems and it's not the database's fault."
+kind: essay
 ---
 
 Stop me if you've heard this one before ...

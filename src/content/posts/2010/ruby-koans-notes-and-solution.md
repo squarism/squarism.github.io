@@ -5,6 +5,7 @@ date: 2010-12-27T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![](/uploads/2010/12/rubykoans.png "rubykoans")Just finished EdgeCase UK's rubykoans test/project.  It's a test driven development style learning session that you should really check out even if you're only partial curious in what ruby is.  If you've got some ruby experience under your belt, you should go through the exercise too because it's good practice, reference and you'll probably learn something new.

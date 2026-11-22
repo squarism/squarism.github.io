@@ -5,6 +5,7 @@ date: 2011-09-09T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 I got to thinking (that's another story) about the old Technics set that I had when I was a kid and how useful it would be if I could tear down and build things without having to hacksaw stuff (i.e. like with the [Microrax](http://www.microrax.com/) stuff). We had major flooding recently (after an earthquake and a hurricane) and the closed roads funneled me to a toy store. Was this a sign? I'm not sure. All I know is I have a Mindstorms kit now. :)

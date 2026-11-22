@@ -5,6 +5,8 @@ date: 2010-07-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
+holdsUp: true
 ---
 
 As a follow-up to my [previous post](/posts/dearth-patterns/) where I psuedo-whined about common knowledge gaps in technology projects, I thought I'd try to contribute a solution to the problem.  I'll list out each of the areas that I previously posted about; the areas I think people are behind on.  It's knowledge debt.  When you don't spend the time to catch up, you're in knowledge debt.

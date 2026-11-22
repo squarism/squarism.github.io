@@ -5,6 +5,7 @@ date: 2007-08-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 When I typed port, portmirror or anything related to darwinports (macports), I got a strange error with no google hits.

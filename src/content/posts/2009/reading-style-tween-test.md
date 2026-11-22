@@ -5,6 +5,7 @@ date: 2009-04-18T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ![tweentest](/uploads/2009/04/tweentest.png "tweentest")

@@ -5,6 +5,7 @@ date: 2012-02-21T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2012/02/ruby_defaults.png "ruby_defaults")

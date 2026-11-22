@@ -1,0 +1,93 @@
+---
+// a small line drawing of each feature's sim, for big map tiles and the
+// preview pane. keyed by the feature's folder name; unknown ids draw nothing.
+export interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const rows = [84, 102, 120, 138];
+const quads = [20, 90, 160, 230];
+const disks = [26, 61, 96, 131, 166, 201, 236, 271];
+---
+
+{
+  id === "downtime" && (
+    <svg class="art" viewBox="0 0 320 200" role="img" aria-label="Schematic of the Downtime sim: users sending requests to web-01">
+      <rect class="line" x="96" y="22" width="128" height="36" />
+      <text class="ink" x="108" y="45" font-size="12">users</text>
+      <circle class="ink" cx="210" cy="40" r="3.5" />
+      <line class="line" x1="160" y1="58" x2="160" y2="118" stroke-width="2" stroke-dasharray="6 6" />
+      <rect class="line" x="86" y="118" width="148" height="58" />
+      <text class="ink" x="98" y="139" font-size="12">web-01</text>
+      <text class="dim" x="222" y="139" text-anchor="end" font-size="10">v1.0.0</text>
+      {[98, 131, 164].map(x => <rect class="ink" x={x} y="152" width="28" height="8" />)}
+      <rect class="low" x="197" y="152" width="28" height="8" />
+    </svg>
+  )
+}
+{
+  id === "database-migration" && (
+    <svg class="art" viewBox="0 0 320 200" role="img" aria-label="Schematic of the Database Migration sim: a name column split into first and last">
+      <rect class="line" x="20" y="40" width="116" height="120" />
+      <text class="dim" x="30" y="60" font-size="11">id</text>
+      <text class="ink" x="62" y="60" font-size="11">name</text>
+      <line class="line" x1="20" y1="70" x2="136" y2="70" />
+      {rows.map(y => <rect class="low" x="30" y={y} width="18" height="6" />)}
+      {rows.map(y => <rect class="ink" x="62" y={y} width="62" height="6" />)}
+      <line class="line" x1="146" y1="100" x2="172" y2="100" stroke-width="2" />
+      <path class="line" d="M166 94 L174 100 L166 106" stroke-width="2" />
+      <rect class="line" x="184" y="40" width="116" height="120" />
+      <text class="dim" x="194" y="60" font-size="11">id</text>
+      <text class="ink" x="220" y="60" font-size="11">first</text>
+      <text class="ink" x="260" y="60" font-size="11">last</text>
+      <line class="line" x1="184" y1="70" x2="300" y2="70" />
+      {rows.map(y => <rect class="low" x="194" y={y} width="16" height="6" />)}
+      {rows.map(y => <rect class="ink" x="220" y={y} width="32" height="6" />)}
+      {rows.map(y => <rect class="ink" x="260" y={y} width="30" height="6" />)}
+    </svg>
+  )
+}
+{
+  id === "raid" && (
+    <svg class="art" viewBox="0 0 320 200" role="img" aria-label="Schematic of the RAID sim: eight disks as 1+0 and as 0+1">
+      <text class="ink" x="20" y="30" font-size="11">1+0</text>
+      {quads.map(x => <rect class="group" x={x} y="40" width="65" height="44" />)}
+      {disks.map((x, i) => <rect class={i % 2 ? "line" : "disk"} x={x} y="46" width="25" height="32" />)}
+      <text class="ink" x="20" y="114" font-size="11">0+1</text>
+      {[20, 160].map(x => <rect class="group" x={x} y="124" width="135" height="44" />)}
+      {disks.map((x, i) => <rect class={i < 4 ? "disk" : "line"} x={x} y="130" width="25" height="32" />)}
+    </svg>
+  )
+}
+
+<style>
+  .art {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    font-family: var(--font-mono);
+  }
+  .ink {
+    fill: var(--kind-feature);
+  }
+  .dim {
+    fill: var(--muted);
+  }
+  .low {
+    fill: color-mix(in srgb, var(--kind-feature) 28%, var(--bg));
+  }
+  .line {
+    fill: none;
+    stroke: var(--kind-feature);
+  }
+  .disk {
+    fill: var(--kind-feature);
+    stroke: var(--kind-feature);
+  }
+  .group {
+    fill: none;
+    stroke: var(--muted);
+    stroke-dasharray: 3 3;
+  }
+</style>

@@ -5,6 +5,7 @@ date: 2010-02-11T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 **Update:** as many have commented, my testing with /dev/zero might be skewing the results.  I'll be adding a random DVD iso test soon.  I have a newborn so give me a sec.  I'll even add the NFS test.  :)

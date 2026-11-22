@@ -5,6 +5,7 @@ date: 2004-10-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 _This is a repost for formatting._

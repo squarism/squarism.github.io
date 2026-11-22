@@ -5,6 +5,7 @@ date: 2011-01-30T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 I found a ruby bug, reported it and it got fixed.  I'm posting this because I thought the whole process was pretty cool.  I very rarely find bugs but it's always fun feeling like you're giving back to the community you've lurked in for a long time.

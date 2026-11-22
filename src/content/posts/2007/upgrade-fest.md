@@ -5,6 +5,7 @@ date: 2007-04-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 Following an [upgrade guide](http://www.gentoo.org/doc/en/gcc-upgrading.xml) on gentoo's lovely doc site. GCC was majorly out of date (3.3 to 4.1.1) and hopefully you can still read this after all is said and done.

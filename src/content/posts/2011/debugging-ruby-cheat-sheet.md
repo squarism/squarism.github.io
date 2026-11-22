@@ -5,6 +5,7 @@ date: 2011-02-15T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2011/02/debugging_ruby_cheat_sheet.png "debugging_ruby_cheat_sheet")

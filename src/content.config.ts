@@ -24,6 +24,15 @@ const posts = defineCollection({
       timezone: z.string().optional(),
       // old urls for this post, see src/lib/redirects.ts
       aliases: z.array(z.string()).default([]),
+      // home page map. kind colours the square; question and pull fill the
+      // preview and big tiles. see src/lib/home-map.ts for the decay rule
+      kind: z.enum(["build", "essay", "argument", "notes", "fix"]).default("notes"),
+      series: z.string().optional(),
+      holdsUp: z.boolean().default(false),
+      question: z.string().optional(),
+      pull: z.string().optional(),
+      weight: z.number().positive().optional(),
+      pinned: z.boolean().default(false),
     }),
 });
 
@@ -117,6 +126,11 @@ const features = defineCollection({
       // lower numbers list first; features without one follow, newest first
       order: z.number().int().optional(),
       draft: z.boolean().optional(),
+      // home page map, same meaning as on posts
+      question: z.string().optional(),
+      pull: z.string().optional(),
+      weight: z.number().positive().optional(),
+      pinned: z.boolean().default(false),
     }),
 });
 

@@ -4,6 +4,7 @@ date: 2016-03-15T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Thoughtbot [has an excellent and much desired article](https://robots.thoughtbot.com/tdd-your-dockerfiles-with-rspec-and-serverspec) on getting Docker + Rspec + Serverspec wired up but I couldn't find anything about images generated from Packer. Packer generates its own images and so we can't just `build_from_dir(.)`. Our images are already built at that point. We're using Packer to run Chef and other things beyond what vanilla Docker can do.

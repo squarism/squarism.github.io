@@ -5,6 +5,7 @@ date: 2005-08-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 I'm sure you have seen something like this when you have connected to a ssh host.

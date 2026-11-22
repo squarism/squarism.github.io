@@ -5,6 +5,7 @@ date: 2005-11-15T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 I ran into a weird error with Thunderbird. When I would reply to all in an email, some people were CC'd. When I hit send, I got a relay error. I restarted courier-imap and did all sorts of stuff and eventually decided to update all my mail software on my gentoo server.

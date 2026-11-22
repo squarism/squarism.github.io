@@ -5,6 +5,7 @@ date: 2012-09-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 In which I try to learn capistrano for the first time. Pushed a simple Rails 3 app to a mac dev box running rbenv, zsh, nginx and passenger. It's **LONG** and edited only for length. So strap in and observe a completely blind learning session.

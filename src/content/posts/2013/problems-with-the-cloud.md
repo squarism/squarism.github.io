@@ -4,6 +4,7 @@ date: 2013-08-27T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
 ---
 
 I've been thinking about the problems with The Cloud outside it being a raging buzzword. It really comes down to _Control and Connectivity_. That's the problem but allow me to elaborate.

@@ -5,6 +5,7 @@ date: 2004-11-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ```bash

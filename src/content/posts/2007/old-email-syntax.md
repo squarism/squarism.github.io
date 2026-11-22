@@ -5,6 +5,7 @@ date: 2007-01-04T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 I ran into [a 1994 post from Jeff Liebermann](http://www.42inc.com/~estephen/humor/support.txt), very funny, very interesting read because he's ranting about computer support.  It has historical significance because he's talking about the early days of the net and PCs.  He's talking about 2400 baud modems, 3.5 floppy drives, losing the CMOS disk geometry on an IDE drive and all this 1990 tech.  But right at the end he had something that sent me off on a trail.

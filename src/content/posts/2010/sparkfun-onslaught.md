@@ -5,6 +5,7 @@ date: 2010-01-07T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 ![simon_sparkfun](/uploads/2010/01/simon_sparkfun.jpg "simon_sparkfun")

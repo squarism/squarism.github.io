@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "First comes the thing, then the information about the thing."
+kind: essay
 ---
 
 <img alt="brewery" style="width: 100%; margin: auto;" src="/uploads/2021/brewery.jpg" />

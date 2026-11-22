@@ -5,6 +5,7 @@ date: 2015-05-26T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 Started a new gig about three weeks ago. Sad to leave the old team and

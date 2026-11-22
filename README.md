@@ -32,7 +32,6 @@ The `posts` collection is the unified source for blog, TIL, devlog, and bookmark
 - **No rounded corners** - Clean, flat design throughout
 - **Consistent links** - Global link styles with hover states
 - **Year-based organization** - Posts grouped by year instead of pagination
-- **Hero post system** - Configurable hero article via `SITE.heroPost`
 
 ### Navigation
 - Removed Archives (redundant with Posts)
@@ -168,16 +167,10 @@ draft: false
 ---
 ```
 
-### Hero Post Configuration
-Homepage hero article set in `src/config.ts`:
-```typescript
-heroPost: "slug-name", // matches a post id/filename in /posts
-```
-
 ## Configuration
 
 Key settings in `src/config.ts`:
-- `heroPost` - Hero article id for homepage
+- `ERAS` - how /posts groups its years into eras
 - Theme and site metadata
 
 ## License

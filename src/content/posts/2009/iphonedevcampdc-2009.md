@@ -5,6 +5,7 @@ date: 2009-08-11T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 ![iphonedevdc](/uploads/2009/08/iphonedevdc.jpg "iphonedevdc")

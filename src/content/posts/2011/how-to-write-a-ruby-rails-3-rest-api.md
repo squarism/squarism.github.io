@@ -5,6 +5,7 @@ date: 2011-04-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 ### Background

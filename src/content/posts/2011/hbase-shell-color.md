@@ -5,6 +5,7 @@ date: 2011-12-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 ![](/uploads/2011/11/hbase_color.png "hbase_color")

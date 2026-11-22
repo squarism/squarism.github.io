@@ -1,3 +1,5 @@
+import type { EraSpan } from "@/lib/eras";
+
 export const SITE = {
   website: "https://squarism.com/",
   author: "@squarism",
@@ -17,13 +19,31 @@ export const SITE = {
   dir: "ltr",
   lang: "en",
   timezone: "America/Los_Angeles",
-
-  // hero post: matches a post id/filename in src/content/posts
-  heroPost: "a-network-in-rust-part-1",
-
-  // hero feature: a folder name in src/content/features. "" for none
-  heroFeature: "downtime",
 } as const;
 
 // posts live at BLOG_PATH/YYYY/slug.md; the year folder never appears in the URL
 export const BLOG_PATH = "src/content/posts";
+
+// /posts groups its years into eras, newest first. an era covers from..to,
+// both years included. leave `from` off the oldest era and `to` off the newest
+// so they stretch to the first and last post. the note opens from the era's
+// name; write a link in it as [text](/url). every year with posts must fall in
+// some era, or the build fails
+export const ERAS: readonly EraSpan[] = [
+  {
+    name: "An AI era",
+    from: 2025,
+    note: "Not the first AI era, but something has changed. [More here](/posts/an-ai-era/)",
+  },
+  {
+    name: "Essays",
+    from: 2016,
+    to: 2024,
+    note: "Fewer, longer posts: arguments about how software gets built and run.",
+  },
+  {
+    name: "Tutorials and Early Learning",
+    to: 2015,
+    note: "Lots of short dated posts: how-tos, fixes and notes from running systems at work.",
+  },
+];

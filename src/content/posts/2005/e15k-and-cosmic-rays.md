@@ -5,6 +5,7 @@ date: 2005-08-16T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 No joke. Here's a snippet out of an E15k manual.

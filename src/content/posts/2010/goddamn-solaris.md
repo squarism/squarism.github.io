@@ -5,6 +5,7 @@ date: 2010-03-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: argument
 ---
 
 ![sun_expensive](/uploads/2010/03/sun_expensive.png "sun_expensive")

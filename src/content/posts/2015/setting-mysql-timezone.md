@@ -5,6 +5,7 @@ date: 2015-11-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 I couldn't find this information anywhere so I'm writing it. If you installed mysql (and I mean MariaDB) through homebrew

@@ -5,6 +5,8 @@ date: 2010-05-31T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: essay
+holdsUp: true
 ---
 
 There seems to be a lack of understanding and experience in the same areas from project to project, company to company and sector to sector.  It's nothing specific to any one company.  I've seen this in small .com companies to large contractors.  It's very odd to me.  Even if everyone can't know everything, it seems certain things are never taught or learned.

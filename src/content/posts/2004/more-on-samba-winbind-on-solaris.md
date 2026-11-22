@@ -5,6 +5,7 @@ date: 2004-10-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Here's how you can get the samba home directories to be created on the fly:

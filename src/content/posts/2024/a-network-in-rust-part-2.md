@@ -5,9 +5,11 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 excerpt: "Modeling IP addresses, subnet math, ARP and Ethernet frames on the way to a working interface."
+kind: build
+series: "A Network in Rust"
+question: "What actually happens when box1 pings box2?"
+pull: "These are the networking layers stacked, like envelopes containing envelopes."
 ---
-
-<img alt="Abstract Networking" style="width: 100%; margin: auto;" src="/uploads/2024/networking_abstract.jpg" />
 
 This post is part 2 of a series.  We are learning networking by building it.
 

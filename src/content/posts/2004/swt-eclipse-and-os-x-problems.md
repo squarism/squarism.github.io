@@ -5,6 +5,7 @@ date: 2004-01-17T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: fix
 ---
 
 Following a hello world tutorial, I got stuck on this error:

@@ -5,6 +5,7 @@ date: 2010-04-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: notes
 ---
 
 ![](/uploads/2010/04/dokuwiki_april_fools_2010.png "dokuwiki_april_fools_2010")

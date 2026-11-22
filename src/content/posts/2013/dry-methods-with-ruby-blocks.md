@@ -5,6 +5,7 @@ date: 2013-09-13T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 Let's do something terrible by hand. First, here's our data. It comes from a database.

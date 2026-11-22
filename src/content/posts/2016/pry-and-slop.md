@@ -4,6 +4,7 @@ date: 2016-04-19T00:00:00.000Z
 author: "SQUARISM"
 draft: false
 tags: ["blog"]
+kind: build
 ---
 
 If you are working on a gem that uses slop itself (your gem uses slop) then
