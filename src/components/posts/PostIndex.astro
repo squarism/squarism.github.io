@@ -787,11 +787,18 @@ let index = 0;
     line-height: 1.35;
     color: var(--fg);
   }
+  /* posts with no hand-written excerpt fall back to the whole lead above
+     <!-- more -->, which can run for paragraphs; four lines is a preview */
   .pane-excerpt {
     margin: 0;
     font-size: 19px;
     line-height: 1.6;
     color: var(--body);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
   }
   /* dev only: where a missing excerpt would go */
   .pane .placeholder {
