@@ -1,9 +1,8 @@
 ---
 // /posts: one square per post and feature, a row per year, grouped into eras.
 // hovering or focusing a square previews it in the pane; clicking pins the
-// preview, and a second click opens the post. the search dims every square
-// that doesn't match. every title is also hidden text inside its square, so
-// the browser's own find (⌘F) lands on squares too.
+// preview, and a second click opens the post. every title is also hidden text
+// inside its square, so the browser's own find (⌘F) is the search.
 import type { Era } from "@/lib/eras";
 import { eraRange, noteParts } from "@/lib/eras";
 import { KIND_LABEL, type Square } from "@/lib/home";
@@ -22,7 +21,7 @@ const total = `${squares.length - features.length} posts · ${features.length} f
 const artId = (url: string) => url.split("/").filter(Boolean).at(-1) ?? "";
 const arts = features.map(s => artId(s.url));
 
-// everything the pane shows, plus the text search looks through
+// everything the pane shows
 const pane = (s: Square) => ({
   kind: s.kind,
   meta: `${KIND_LABEL[s.kind]} · ${s.year}${s.holdsUp ? " · still holds up" : ""}`,
@@ -35,11 +34,10 @@ const pane = (s: Square) => ({
   art: s.kind === "feature" ? artId(s.url) : "",
   cta: s.kind === "feature" ? "Open the sim →" : "Read it →",
   stats: s.kind === "feature" ? "runs in the page" : `~${s.minutes} min read`,
-  find: [s.title, s.question, s.pull, s.excerpt].join(" "),
 });
 const data = squares.map(pane);
 
-// in dev, a post missing its question or excerpt shows where it would go
+// in dev, a post missing its excerpt shows where it would go
 const placeholders = import.meta.env.DEV;
 let index = 0;
 ---
@@ -47,21 +45,12 @@ let index = 0;
 <main id="main-content" class="post-index">
   <header class="top">
     <h1 class="heading">
-      Posts <span class="count" data-count data-total={total}>{total}</span>
+      Posts
+      <!-- <span class="count" data-count data-total={total}>{total}</span> -->
     </h1>
-    <div class="search">
-      <label for="post-search">search titles and excerpts</label>
-      <input
-        id="post-search"
-        type="search"
-        placeholder="docker, rust, testing…"
-        autocomplete="off"
-        spellcheck="false"
-      />
-      <p class="hint">
-        or press <kbd>⌘F</kbd> / <kbd>Ctrl F</kbd>: every title is on this page
-      </p>
-    </div>
+    <p class="hint">
+      press <kbd>⌘F</kbd> / <kbd>Ctrl F</kbd>: every title is on this page
+    </p>
     <ul class="legend" aria-label="Kinds of post">
       {
         Object.entries(KIND_LABEL).map(([kind, label]) => (
@@ -71,7 +60,7 @@ let index = 0;
           </li>
         ))
       }
-      <li><i class="swatch kind-essay holds" />still holds up</li>
+      <li><i class="swatch kind-essay holds"></i>still holds up</li>
     </ul>
   </header>
 
@@ -89,12 +78,19 @@ let index = 0;
                 aria-label={`Show or hide ${era.name}`}
               />
               <span class="era-title">
-                <button type="button" class="era-name" aria-expanded="false" aria-controls={`era-note-${e}`}>
+                <button
+                  type="button"
+                  class="era-name"
+                  aria-expanded="false"
+                  aria-controls={`era-note-${e}`}
+                >
                   {era.name}
                 </button>
                 <span class="era-range">{eraRange(era)}</span>
                 <p class="era-note" id={`era-note-${e}`} hidden>
-                  {noteParts(era.note).map(part => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}
+                  {noteParts(era.note).map(part =>
+                    part.href ? <a href={part.href}>{part.text}</a> : part.text
+                  )}
                 </p>
               </span>
             </div>
@@ -107,7 +103,11 @@ let index = 0;
                       {row.map(s => (
                         <a
                           href={s.url}
-                          class:list={["sq", `kind-${s.kind}`, { holds: s.holdsUp }]}
+                          class:list={[
+                            "sq",
+                            `kind-${s.kind}`,
+                            { holds: s.holdsUp },
+                          ]}
                           data-i={index++}
                           aria-label={s.title}
                         >
@@ -134,10 +134,12 @@ let index = 0;
       data-pinned="false"
       data-placeholders={placeholders ? "true" : undefined}
     >
-      <button type="button" class="pane-close" aria-label="Close preview">×</button>
+      <button type="button" class="pane-close" aria-label="Close preview"
+        >×</button
+      >
       <span class="pane-meta" data-slot="meta"></span>
       <h2 class="pane-title" data-slot="title"></h2>
-      <p class="pane-question" data-slot="question" data-placeholder="[the question this post answers]"></p>
+      <p class="pane-question" data-slot="question"></p>
       <div class="pane-art" data-slot="art" hidden>
         {
           arts.map(id => (
@@ -166,11 +168,13 @@ let index = 0;
   </div>
 </main>
 
-<script type="application/json" id="post-index-data" set:html={JSON.stringify(data)} />
+<script
+  type="application/json"
+  id="post-index-data"
+  set:html={JSON.stringify(data)}
+/>
 
 <script>
-  import { navigate } from "astro:transitions/client";
-  import { matchesQuery } from "@/lib/search";
 
   interface PaneData {
     kind: string;
@@ -184,7 +188,6 @@ let index = 0;
     art: string;
     cta: string;
     stats: string;
-    find: string;
   }
 
   interface Preview {
@@ -195,7 +198,8 @@ let index = 0;
   }
 
   function fill(pane: HTMLElement, d: PaneData) {
-    const slot = (name: string) => pane.querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
+    const slot = (name: string) =>
+      pane.querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
     const text = (name: string, value: string) => {
       const el = slot(name);
       const hint = el.dataset.placeholder ?? "";
@@ -212,7 +216,9 @@ let index = 0;
     text("excerpt", d.excerpt);
     slot("inside-wrap").hidden = d.inside.length === 0;
     slot("inside").replaceChildren(
-      ...d.inside.map(h => Object.assign(document.createElement("li"), { textContent: h }))
+      ...d.inside.map(h =>
+        Object.assign(document.createElement("li"), { textContent: h })
+      )
     );
     slot("art").hidden = !d.art;
     pane.querySelectorAll<HTMLElement>("[data-art]").forEach(el => {
@@ -258,8 +264,14 @@ let index = 0;
       // a tap fakes hover and focus too; on a phone the sheet would open
       // over the square before the click lands, so only a real mouse or the
       // keyboard peeks
-      sq.addEventListener("pointerenter", e => e.pointerType === "mouse" && peek());
-      sq.addEventListener("focus", () => sq.matches(":focus-visible") && peek());
+      sq.addEventListener(
+        "pointerenter",
+        e => e.pointerType === "mouse" && peek()
+      );
+      sq.addEventListener(
+        "focus",
+        () => sq.matches(":focus-visible") && peek()
+      );
       sq.addEventListener("click", e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         if (sq === preview.current() && preview.pinned()) return;
@@ -271,9 +283,12 @@ let index = 0;
 
   // an unpinned preview goes when you leave over the top or bottom of the
   // squares and pane, or click somewhere else. a pinned one waits for × or Esc
-  function initDismiss(root: HTMLElement, preview: Preview, signal: AbortSignal) {
+  function initDismiss(
+    root: HTMLElement,
+    preview: Preview,
+    signal: AbortSignal
+  ) {
     const browse = root.querySelector<HTMLElement>(".browse")!;
-    const search = root.querySelector<HTMLElement>(".search")!;
     browse.addEventListener("pointerleave", e => {
       if (e.pointerType !== "mouse" || preview.pinned()) return;
       const box = browse.getBoundingClientRect();
@@ -283,12 +298,14 @@ let index = 0;
       const next = e.relatedTarget as Node | null;
       if (next && !browse.contains(next) && !preview.pinned()) preview.close();
     });
-    root.querySelector(".pane-close")!.addEventListener("click", () => preview.close());
+    root
+      .querySelector(".pane-close")!
+      .addEventListener("click", () => preview.close());
     document.addEventListener(
       "pointerdown",
       e => {
         const target = e.target as Node;
-        if (preview.pinned() || browse.contains(target) || search.contains(target)) return;
+        if (preview.pinned() || browse.contains(target)) return;
         preview.close();
       },
       { signal }
@@ -300,41 +317,6 @@ let index = 0;
       },
       { signal }
     );
-  }
-
-  // the query lives in ?q= so a search can be linked to
-  function initSearch(root: HTMLElement, data: PaneData[], preview: Preview) {
-    const input = root.querySelector<HTMLInputElement>("#post-search")!;
-    const count = root.querySelector<HTMLElement>("[data-count]")!;
-    const squares = [...root.querySelectorAll<HTMLElement>(".sq")];
-    let hits: HTMLElement[] = [];
-
-    const run = () => {
-      const query = input.value.trim();
-      root.dataset.searching = String(!!query);
-      hits = squares.filter(sq => {
-        const hit = !!query && matchesQuery(data[Number(sq.dataset.i)].find, query);
-        sq.classList.toggle("match", hit);
-        return hit;
-      });
-      count.textContent = query ? `${hits.length} of ${squares.length} match` : count.dataset.total!;
-      if (!preview.pinned()) {
-        if (hits[0]) preview.show(hits[0]);
-        else preview.close();
-      }
-      const url = new URL(location.href);
-      if (query) url.searchParams.set("q", query);
-      else url.searchParams.delete("q");
-      history.replaceState(history.state, "", url);
-    };
-
-    input.addEventListener("input", run);
-    input.addEventListener("keydown", e => {
-      const shown = preview.current() as HTMLAnchorElement | null;
-      if (e.key === "Enter" && shown && hits.includes(shown)) navigate(shown.href);
-    });
-    input.value = new URL(location.href).searchParams.get("q") ?? "";
-    if (input.value) run();
   }
 
   // the browser's find (⌘F) matches the titles hidden in the squares. where
@@ -350,7 +332,8 @@ let index = 0;
       title.addEventListener("beforematch", () => {
         // the browser unhides the match; hide the last one again so a later
         // find on the same square still reports it
-        if (shown && shown !== title) shown.setAttribute("hidden", "until-found");
+        if (shown && shown !== title)
+          shown.setAttribute("hidden", "until-found");
         shown = title;
         const sq = title.closest<HTMLElement>(".sq");
         if (sq && !preview.pinned()) preview.show(sq);
@@ -364,7 +347,8 @@ let index = 0;
       toggle.addEventListener("click", () => {
         const open = toggle.getAttribute("aria-expanded") !== "true";
         toggle.setAttribute("aria-expanded", String(open));
-        document.getElementById(toggle.getAttribute("aria-controls")!)!.hidden = !open;
+        document.getElementById(toggle.getAttribute("aria-controls")!)!.hidden =
+          !open;
       });
     });
 
@@ -386,11 +370,16 @@ let index = 0;
       "pointerdown",
       e => {
         const target = e.target as Node;
-        if (!names.some(n => n.contains(target) || note(n).contains(target))) closeAll();
+        if (!names.some(n => n.contains(target) || note(n).contains(target)))
+          closeAll();
       },
       { signal }
     );
-    document.addEventListener("keydown", e => e.key === "Escape" && closeAll(), { signal });
+    document.addEventListener(
+      "keydown",
+      e => e.key === "Escape" && closeAll(),
+      { signal }
+    );
   }
 
   // listeners on document outlive a client-side navigation, so each page
@@ -405,10 +394,12 @@ let index = 0;
     teardown = new AbortController();
     const { signal } = teardown;
     const data: PaneData[] = JSON.parse(json.textContent ?? "[]");
-    const preview = createPreview(root.querySelector<HTMLElement>(".pane")!, data);
+    const preview = createPreview(
+      root.querySelector<HTMLElement>(".pane")!,
+      data
+    );
     initSquares(root, preview);
     initDismiss(root, preview, signal);
-    initSearch(root, data, preview);
     initFind(root, preview);
     initEras(root, signal);
   }
@@ -424,7 +415,7 @@ let index = 0;
     box-sizing: border-box;
   }
 
-  /* title, count and legend on the left; search on the right */
+  /* title and legend on the left; the find hint on the right */
   .top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(300px, 560px);
@@ -451,35 +442,11 @@ let index = 0;
     color: var(--muted);
   }
 
-  .search {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .search label,
   .hint {
     margin: 0;
     font-family: var(--font-mono);
     font-size: 14px;
     color: var(--muted);
-  }
-  .search input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 16px 20px;
-    font: inherit;
-    font-size: 18px;
-    color: var(--fg);
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 0;
-  }
-  .search input::placeholder {
-    color: var(--muted);
-  }
-  .search input:focus-visible {
-    outline: none;
-    border-color: var(--accent);
   }
   kbd {
     padding: 1px 7px;
@@ -708,21 +675,28 @@ let index = 0;
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
-  .post-index[data-searching="true"] .sq:not(.match) {
-    opacity: 0.15;
-  }
-  .post-index[data-searching="true"] .sq.match:not(.on) {
-    outline: 1px solid var(--muted);
-    outline-offset: 2px;
-  }
 
-  .kind-feature { --ink: var(--kind-feature); }
-  .kind-series { --ink: var(--kind-series); }
-  .kind-build { --ink: var(--kind-build); }
-  .kind-essay { --ink: var(--kind-essay); }
-  .kind-argument { --ink: var(--kind-argument); }
-  .kind-notes { --ink: var(--kind-notes); }
-  .kind-fix { --ink: var(--kind-fix); }
+  .kind-feature {
+    --ink: var(--kind-feature);
+  }
+  .kind-series {
+    --ink: var(--kind-series);
+  }
+  .kind-build {
+    --ink: var(--kind-build);
+  }
+  .kind-essay {
+    --ink: var(--kind-essay);
+  }
+  .kind-argument {
+    --ink: var(--kind-argument);
+  }
+  .kind-notes {
+    --ink: var(--kind-notes);
+  }
+  .kind-fix {
+    --ink: var(--kind-fix);
+  }
 
   /* nothing at all shows until a square is pointed at */
   .pane {
@@ -817,7 +791,7 @@ let index = 0;
     line-height: 1.6;
     color: var(--body);
   }
-  /* dev only: where a missing question or excerpt would go */
+  /* dev only: where a missing excerpt would go */
   .pane .placeholder {
     padding: 14px 20px;
     border: 1px dashed var(--border-strong);
@@ -881,7 +855,7 @@ let index = 0;
     color: var(--muted);
   }
 
-  /* narrow screens: search under the title, and the pane rises from the
+  /* narrow screens: the find hint under the title, and the pane rises from the
      bottom of the screen instead of taking a column */
   @media (max-width: 960px) {
     .post-index {
