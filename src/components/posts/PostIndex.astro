@@ -60,7 +60,7 @@ let index = 0;
           </li>
         ))
       }
-      <li><i class="swatch kind-essay holds"></i>still holds up</li>
+      <li class="frame"><i class="swatch kind-essay holds"></i>still holds up</li>
     </ul>
   </header>
 
@@ -415,12 +415,12 @@ let index = 0;
     box-sizing: border-box;
   }
 
-  /* title and legend on the left; the find hint on the right */
+  /* title, the find hint as its subtitle, then the legend, all on the
+     squares' left edge */
   .top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 560px);
-    gap: 28px 48px;
-    align-items: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
   .heading {
     margin: 0;
@@ -443,26 +443,25 @@ let index = 0;
   }
 
   .hint {
-    margin: 0;
+    margin: 14px 0 0;
     font-family: var(--font-mono);
     font-size: 14px;
     color: var(--muted);
   }
   kbd {
-    padding: 1px 7px;
     font-family: var(--font-mono);
-    font-size: 12px;
-    border: 1px solid var(--border-strong);
+    color: var(--body);
   }
 
+  /* two rows of five columns. holds-up (a frame, not a kind) takes the last
+     column, under arguments, the other framed swatch */
   .legend {
-    grid-column: 1 / -1;
     list-style: none;
-    margin: 0;
+    margin: 28px 0 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 26px;
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    gap: 14px 40px;
     font-family: var(--font-mono);
     font-size: 15px;
     color: var(--body);
@@ -471,6 +470,9 @@ let index = 0;
     display: flex;
     align-items: center;
     gap: 10px;
+  }
+  .legend .frame {
+    grid-column: -2;
   }
   .swatch {
     --ink: var(--kind-notes);
@@ -855,18 +857,24 @@ let index = 0;
     color: var(--muted);
   }
 
-  /* narrow screens: the find hint under the title, and the pane rises from the
+  /* narrow screens: the pane rises from the
      bottom of the screen instead of taking a column */
   @media (max-width: 960px) {
     .post-index {
       padding: 32px 16px 56px;
     }
-    .top,
     .browse {
       grid-template-columns: minmax(0, 1fr);
     }
     .heading {
       font-size: 38px;
+    }
+    .legend {
+      grid-template-columns: repeat(2, max-content);
+      gap: 12px 28px;
+    }
+    .legend .frame {
+      grid-column: auto;
     }
     .era {
       --rail: 92px;
