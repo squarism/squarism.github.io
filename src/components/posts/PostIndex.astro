@@ -857,9 +857,10 @@ let index = 0;
     color: var(--muted);
   }
 
-  /* narrow screens: the pane rises from the
-     bottom of the screen instead of taking a column */
-  @media (max-width: 960px) {
+  /* below ~800px the rail, a handful of squares and the pane's 360px column
+     stop fitting side by side, so the pane rises from the bottom of the
+     screen instead. it stays short so the squares stay in view */
+  @media (max-width: 800px) {
     .post-index {
       padding: 32px 16px 56px;
     }
@@ -885,19 +886,12 @@ let index = 0;
     .year {
       grid-template-columns: calc(var(--rail) - 25px) minmax(0, 1fr);
     }
-    .sq {
-      width: 18px;
-      height: 18px;
-    }
-    .year-squares {
-      gap: 4px;
-    }
     .pane {
       position: fixed;
       inset: auto 0 0 0;
       z-index: var(--z-dropdown);
       top: auto;
-      max-height: 70vh;
+      max-height: 40vh;
       padding: 28px 20px 24px;
       border-width: 1px 0 0;
     }
