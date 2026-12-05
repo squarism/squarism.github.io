@@ -28,7 +28,6 @@ const posts = defineCollection({
       // preview and big tiles. see src/lib/home-map.ts for the decay rule
       kind: z.enum(["build", "essay", "argument", "notes", "fix"]).default("notes"),
       series: z.string().optional(),
-      holdsUp: z.boolean().default(false),
       question: z.string().optional(),
       pull: z.string().optional(),
       weight: z.number().positive().optional(),

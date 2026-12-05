@@ -24,7 +24,7 @@ const arts = features.map(s => artId(s.url));
 // everything the pane shows
 const pane = (s: Square) => ({
   kind: s.kind,
-  meta: `${KIND_LABEL[s.kind]} · ${s.year}${s.holdsUp ? " · still holds up" : ""}`,
+  meta: `${KIND_LABEL[s.kind]} · ${s.year}`,
   title: s.title,
   url: s.url,
   question: s.question,
@@ -60,7 +60,6 @@ let index = 0;
           </li>
         ))
       }
-      <li class="frame"><i class="swatch kind-essay holds"></i>still holds up</li>
     </ul>
   </header>
 
@@ -103,11 +102,7 @@ let index = 0;
                       {row.map(s => (
                         <a
                           href={s.url}
-                          class:list={[
-                            "sq",
-                            `kind-${s.kind}`,
-                            { holds: s.holdsUp },
-                          ]}
+                          class:list={["sq", `kind-${s.kind}`]}
                           data-i={index++}
                           aria-label={s.title}
                         >
@@ -453,14 +448,13 @@ let index = 0;
     color: var(--body);
   }
 
-  /* two rows of five columns. holds-up (a frame, not a kind) takes the last
-     column, under arguments, the other framed swatch */
+  /* the seven kinds as two rows, four then three, columns lined up */
   .legend {
     list-style: none;
     margin: 28px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, max-content);
+    grid-template-columns: repeat(4, max-content);
     gap: 14px 40px;
     font-family: var(--font-mono);
     font-size: 15px;
@@ -470,9 +464,6 @@ let index = 0;
     display: flex;
     align-items: center;
     gap: 10px;
-  }
-  .legend .frame {
-    grid-column: -2;
   }
   .swatch {
     --ink: var(--kind-notes);
@@ -484,10 +475,6 @@ let index = 0;
   .swatch.kind-argument {
     background: var(--kind-essay);
     border: 2px solid var(--kind-argument);
-    box-shadow: inset 0 0 0 2px var(--bg);
-  }
-  .swatch.holds {
-    border: 2px solid var(--fg);
     box-shadow: inset 0 0 0 2px var(--bg);
   }
 
@@ -659,19 +646,7 @@ let index = 0;
     border: 3px solid var(--kind-argument);
     box-shadow: inset 0 0 0 2px var(--bg);
   }
-  /* a frame in ink with a ring of page colour inside it, so it shows on
-     every fill, ink-coloured "building things" squares included */
-  .sq.holds {
-    border: 3px solid var(--fg);
-    box-shadow: inset 0 0 0 2px var(--bg);
-  }
-  /* an argument that holds up: the holds-up frame, then the coral one */
-  .sq.holds.kind-argument {
-    box-shadow:
-      inset 0 0 0 2px var(--bg),
-      inset 0 0 0 4px var(--kind-argument);
-  }
-  /* rings go on the outline so they never replace the holds-up frame */
+  /* rings go on the outline so they never replace the argument frame */
   .sq.on,
   .sq:focus-visible {
     outline: 3px solid var(--accent);
@@ -880,9 +855,6 @@ let index = 0;
     .legend {
       grid-template-columns: repeat(2, max-content);
       gap: 12px 28px;
-    }
-    .legend .frame {
-      grid-column: auto;
     }
     .era {
       --rail: 92px;

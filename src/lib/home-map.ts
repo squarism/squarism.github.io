@@ -5,8 +5,8 @@
 //   weight = base × DECAY^(entries newer than it)
 //
 // base comes from frontmatter `weight:` or the default for its kind. a pinned
-// entry keeps its base and never decays. one "still holds up" tile and one
-// archive tile are added at fixed weights.
+// entry keeps its base and never decays. one archive tile is added at a fixed
+// weight.
 
 export type TileKind =
   | "feature"
@@ -16,7 +16,6 @@ export type TileKind =
   | "argument"
   | "notes"
   | "fix"
-  | "hold"
   | "archive";
 
 export interface MapEntry {
@@ -60,7 +59,6 @@ export interface Tile extends WeighedEntry {
 
 export const DECAY = 0.85;
 export const DROP_BELOW = 1.3;
-export const HOLD_WEIGHT = 3.4;
 export const ARCHIVE_WEIGHT = 2.4;
 
 export const BASE_WEIGHT = { series: 10, feature: 9, post: 6 } as const;
@@ -82,14 +80,6 @@ export function decay(entries: MapEntry[]): {
     live: live.sort((a, b) => b.weight - a.weight),
     dropped: weighed.length - live.length,
   };
-}
-
-// rotate through the list, one step per day, so each build can surface a
-// different old post without anyone touching the config
-export function pickDaily<T>(items: T[], now = Date.now()): T | null {
-  if (items.length === 0) return null;
-  const day = Math.floor(now / 86_400_000);
-  return items[day % items.length];
 }
 
 interface Rect {

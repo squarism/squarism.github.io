@@ -11,11 +11,10 @@ export interface Props {
 
 const { tiles } = Astro.props;
 
-// the post kinds share their names with /posts; hold and archive are tiles
-// only the map has
+// the post kinds share their names with /posts; archive is a tile only the
+// map has
 const TILE_LABEL: Record<Tile["kind"], string> = {
   ...KIND_LABEL,
-  hold: "still holds up",
   archive: "archive",
 };
 
@@ -187,9 +186,6 @@ const view = (t: Tile) => {
   }
   .kind-fix {
     --ink: var(--kind-essay);
-  }
-  .kind-hold {
-    --ink: var(--fg);
   }
   .kind-archive {
     --ink: var(--muted);

@@ -1,16 +1,14 @@
 // what the home page shows, gathered from the collections at build time:
-// the decaying map, every post as squares with a preview, series, and the
-// posts that still hold up. the weighing itself lives in ./home-map.ts.
+// the decaying map, every post as squares with a preview, and series. the
+// weighing itself lives in ./home-map.ts.
 import type { Feature, Post } from "@/types/content";
 import { getPostUrl } from "./posts";
 import { getFeatureUrl } from "./features";
 import {
   ARCHIVE_WEIGHT,
   BASE_WEIGHT,
-  HOLD_WEIGHT,
   decay,
   layoutMap,
-  pickDaily,
   type MapEntry,
   type Tile,
   type WeighedEntry,
@@ -25,7 +23,6 @@ export interface Square {
   url: string;
   kind: SquareKind;
   year: number;
-  holdsUp: boolean;
   question: string;
   pull: string;
   summary: string;
@@ -71,10 +68,6 @@ export function getSeries(posts: Post[]): Series[] {
 }
 
 const latest = (series: Series): Date => series.parts.at(-1)!.data.date;
-
-export function getHoldsUp(posts: Post[]): Post[] {
-  return posts.filter(p => p.data.holdsUp);
-}
 
 function postEntry(post: Post): MapEntry {
   return {
@@ -136,7 +129,7 @@ export interface HomeMap {
   dropped: number;
 }
 
-export function buildMap(posts: Post[], features: Feature[], now = Date.now()): HomeMap {
+export function buildMap(posts: Post[], features: Feature[]): HomeMap {
   const series = getSeries(posts);
   const loose = posts.filter(p => !p.data.series);
   const { live, dropped } = decay([
@@ -145,18 +138,7 @@ export function buildMap(posts: Post[], features: Feature[], now = Date.now()): 
     ...loose.map(postEntry),
   ]);
 
-  const extras: WeighedEntry[] = [];
-  const hold = pickDaily(getHoldsUp(posts), now);
-  if (hold) {
-    extras.push({
-      ...postEntry(hold),
-      id: "hold",
-      kind: "hold",
-      weight: HOLD_WEIGHT,
-      meta: `still holds up · ${hold.data.date.getUTCFullYear()}`,
-    });
-  }
-  extras.push({
+  const archive: WeighedEntry = {
     id: "archive",
     title: `the ${posts.length} long archive →`,
     url: "/posts/",
@@ -166,9 +148,9 @@ export function buildMap(posts: Post[], features: Feature[], now = Date.now()): 
     pinned: true,
     weight: ARCHIVE_WEIGHT,
     meta: "posts decay off this map to",
-  });
+  };
 
-  const weighed = [...live, ...extras].sort((a, b) => b.weight - a.weight);
+  const weighed = [...live, archive].sort((a, b) => b.weight - a.weight);
   return { tiles: layoutMap(weighed), dropped };
 }
 
@@ -179,7 +161,6 @@ function postSquare(post: Post): Square {
     url: getPostUrl(post),
     kind: post.data.series ? "series" : post.data.kind,
     year: post.data.date.getUTCFullYear(),
-    holdsUp: post.data.holdsUp,
     question: post.data.question ?? "",
     pull: post.data.pull ?? "",
     summary: getHeroExcerpt(post) || firstParagraph(body),
@@ -195,7 +176,6 @@ function featureSquare(feature: Feature): Square {
     url: getFeatureUrl(feature),
     kind: "feature",
     year: feature.data.date.getUTCFullYear(),
-    holdsUp: false,
     question: feature.data.question ?? "",
     pull: feature.data.pull ?? "",
     summary: feature.data.description,
