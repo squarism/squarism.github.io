@@ -5,7 +5,6 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
-holdsUp: true
 ---
 
 ![pensieve from harry potter](/uploads/2017/pensieve.jpg)

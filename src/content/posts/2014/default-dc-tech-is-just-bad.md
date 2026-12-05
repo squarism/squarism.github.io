@@ -6,7 +6,6 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
-holdsUp: true
 ---
 
 <small>_The opinions of this blog, but especially this post are mine and not my employers'._</small>

@@ -6,7 +6,6 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
-holdsUp: true
 ---
 
 > What did you do this week?
