@@ -4,8 +4,10 @@ description: "I used to have an SVN repository up and running. Then my server cr
 date: 2010-02-08T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing a missing dav_svn Apache module error in aptitude."
 ---
 
 I used to have an SVN repository up and running.  Then my server crashed.  Nothing was really important so I never rebuilt it.  However my server backup files referenced the SVN modules in apache.  I suppose during the crazy rebuild time, I restored an old conf file that referenced dav_svn and I disabled the module by deleting the file.

@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "I tried giving zero advice for a quarter, failed five times, and learned why advice bit-rots."
 ---
 
 My new year's resolution was not to do advice for one fiscal quarter. That ends tomorrow. I thought I'd share what I've learned and what happened generally.

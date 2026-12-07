@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { getCollection } from "astro:content";
 import type { Post } from "@/types/content";
-import { getFirstImage, groupByYear, isPublished, sortPosts } from "@/lib/posts";
+import {
+  getArchivedPosts,
+  getFirstImage,
+  getPosts,
+  groupByYear,
+  isPublished,
+  sortPosts,
+} from "@/lib/posts";
 
 vi.mock("astro:content", () => ({ getCollection: vi.fn() }));
 
@@ -10,6 +18,7 @@ const post = (over: {
   date: string;
   updated?: string;
   draft?: boolean;
+  archived?: boolean;
 }): Post =>
   ({
     id: over.id ?? "2024/example",
@@ -19,6 +28,7 @@ const post = (over: {
       date: new Date(over.date),
       updated: over.updated ? new Date(over.updated) : undefined,
       draft: over.draft,
+      archived: over.archived ?? false,
       tags: [],
       author: "me",
     },
@@ -87,5 +97,21 @@ describe("getFirstImage", () => {
   it("returns null when there is no image or no body", () => {
     expect(getFirstImage("just words")).toBeNull();
     expect(getFirstImage(undefined)).toBeNull();
+  });
+});
+
+describe("getPosts and getArchivedPosts", () => {
+  afterEach(() => vi.clearAllMocks());
+
+  it("splits active and archived published posts, dropping drafts from both", async () => {
+    vi.mocked(getCollection).mockResolvedValue([
+      post({ id: "active-new", date: "2024-01-01" }),
+      post({ id: "archived-old", date: "2004-01-01", archived: true }),
+      post({ id: "archived-draft", date: "2005-01-01", archived: true, draft: true }),
+      post({ id: "active-old", date: "2020-01-01" }),
+    ] as never);
+
+    expect((await getPosts()).map(p => p.id)).toEqual(["active-new", "active-old"]);
+    expect((await getArchivedPosts()).map(p => p.id)).toEqual(["archived-old"]);
   });
 });

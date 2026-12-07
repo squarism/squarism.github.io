@@ -4,8 +4,10 @@ description: "I like to put a little date banner on files that are like a CHANGE
 date: 2012-09-24T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Tweaking TextMate's comment banner snippet to insert a date stamp."
 ---
 
 I like to put a little date banner on files that are like a CHANGELOG.  The Insert Comment Banner in Textmate is great for this.  You just hit Ctrl+Shift+B and this appears:

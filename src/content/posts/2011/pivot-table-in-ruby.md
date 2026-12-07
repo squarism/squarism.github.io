@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Transposing key-value rows into pretty-printed column tables in Ruby."
 ---
 
 Sometimes you need to transpose data from columns to rows or vice-versa.  In the SQL world, this is called a pivot table.  Usually this happens when you're coming from a key-value store and want to turn it into something more structured but it can also happen in poorly designed or legacy databases.  The idea is pretty simple, pivot the data from rows into columns.  For example, here's a listing of CDs:

@@ -5,6 +5,7 @@ date: 2016-01-06T00:00:00.000Z
 author: "SQUARISM"
 draft: true
 tags: ["blog"]
+excerpt: "A bash recipe for installing an old Homebrew formula commit when the tarball 404s."
 ---
 
 ```bash

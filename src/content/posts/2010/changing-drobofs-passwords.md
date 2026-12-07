@@ -4,8 +4,10 @@ description: "First off, this DroboFS is awesome. However some of the apps are a
 date: 2010-05-24T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Resetting SSH and admin passwords on a DroboFS so they survive reboots."
 ---
 
 First off, this DroboFS is awesome. However some of the apps are a little thin on the docs and there were a few things I had to figure out.

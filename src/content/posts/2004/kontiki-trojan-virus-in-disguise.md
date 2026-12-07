@@ -4,8 +4,10 @@ description: "At work a while back, we had hundreds of K of ICMP going to our ro
 date: 2004-03-31T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: notes
+excerpt: "Tracing weird ICMP traffic at work back to Kontiki's client."
 ---
 
 At work a while back, we had hundreds of K of ICMP going to our router and we couldn't figure out why.  We threw a sniiffer on our network and take a look at the enclosed and censored screenshot.  Notice the part in the yellow box and the 5 second intervals.  I left the "sim" of the source machine so that you can see it's all coming from the same place.

@@ -4,8 +4,10 @@ description: "Using macports version of ruby and irb, I noticed that the lovely 
 date: 2010-07-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing broken tab completion in MacPorts IRB with bond and wirble."
 ---
 
 Using macports version of ruby (and irb), I noticed that the lovely and wonderful tab autocompletion wasn't working:

@@ -4,8 +4,10 @@ description: "Blog post about a spork nil:nilclass fix"
 date: 2012-03-09T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing a Spork nil:NilClass crash by gating OS-specific gems in the Gemfile."
 ---
 
 ![](/uploads/2012/03/wtf_is_going_on.png "wtf_is_going_on")

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A one-line Ruby joke showing that bumping HAL with x.succ spells IBM."
 ---
 
 ![x.succ](/uploads/2006/03/x.succ_.png "x.succ")

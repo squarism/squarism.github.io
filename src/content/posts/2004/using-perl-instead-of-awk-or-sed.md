@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Two quick perl -e one-liners instead of awk or sed."
 ---
 
 You want to use Perl to process things on the command line but you don't want to write/save a file.  You want to replace sed with something more clunky.  :)

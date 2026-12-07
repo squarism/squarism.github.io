@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "A one-page cheat sheet of tools from Aman Gupta's RubyConf 2010 talk."
 ---
 
 ![](/uploads/2011/02/debugging_ruby_cheat_sheet.png "debugging_ruby_cheat_sheet")

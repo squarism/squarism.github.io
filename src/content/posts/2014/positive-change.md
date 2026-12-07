@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "My first week in Portland, moving the blog to Jekyll, and ditching DC cynicism."
 ---
 
 I've been in Portland for a week. So far, it's amazing. I really don't want to blather on about how great it is because, to be honest, I'm afraid of boyish optimism. This town, like college, will probably give back whatever I put into it. So I'm pacing myself. I think it will be good though.

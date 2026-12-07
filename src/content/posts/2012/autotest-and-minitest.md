@@ -4,8 +4,10 @@ description: "Blog post about replace guard with autotest if using minitest"
 date: 2012-09-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: build
+excerpt: "Switching from Guard to Autotest with spork-minitest."
 ---
 
 I love Guard.  I've posted about it and used it a lot.  But it's got some problems right now with all the downstream gems and addons that I like.

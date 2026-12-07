@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Why Ruby returns an Enumerator without a block and how to mix in Enumerable."
 ---
 
 

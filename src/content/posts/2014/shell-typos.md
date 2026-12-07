@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A Ruby script that parses .zsh_history to rank my most common shell typos."
 ---
 
 Let's create a list of our most common typos on the shell. First, let's

@@ -7,6 +7,7 @@ tags: ["blog", "ai"]
 kind: notes
 question: "Has this blog changed?"
 pull: "I have reservations about talking about AI here."
+excerpt: "AI writes the site tooling now, never the prose, and the archive gets era dividers."
 ---
 
 I have hesitated on starting an AI tag on this blog for multiple reasons.  I've been writing this since 2003 and it has gone through multiple personal eras, tools, hosts and many other changes.  It is a space for Team Nuance and complicated discussions.  Most chats I find meaningful have been two+ hours.  So, we're not going to be able to cover the topic in this post, or even many posts.

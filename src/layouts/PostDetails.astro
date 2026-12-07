@@ -70,16 +70,31 @@ const currentPostIndex = allPosts.findIndex(a => a.id === post.id);
 
 // posts are sorted newest first: previous = older = index + 1
 const prevPost =
-  currentPostIndex !== allPosts.length - 1 ? allPosts[currentPostIndex + 1] : null;
-const nextPost = currentPostIndex !== 0 ? allPosts[currentPostIndex - 1] : null;
+  currentPostIndex !== -1 && currentPostIndex !== allPosts.length - 1
+    ? allPosts[currentPostIndex + 1]
+    : null;
+const nextPost =
+  currentPostIndex > 0 ? allPosts[currentPostIndex - 1] : null;
 ---
 
 <Layout {...layoutProps}>
   <Header />
-  <main id="main-content" data-pagefind-body class="post-page">
+  <main
+    id="main-content"
+    data-pagefind-body={post.data.archived ? undefined : ""}
+    class="post-page"
+  >
     <article class="post">
       <div class="post-meta">
         <time datetime={shownDate.toISOString()}>{isoDate}</time>
+        {
+          post.data.archived && (
+            <>
+              <span class="sep" aria-hidden="true">/</span>
+              <a class="tag archived-link" href="/archive/">archived</a>
+            </>
+          )
+        }
         {
           tags.map(tag => (
             <>
@@ -155,6 +170,14 @@ const nextPost = currentPostIndex !== 0 ? allPosts[currentPostIndex - 1] : null;
   }
   .post-meta .tag {
     color: var(--muted);
+  }
+  .post-meta .archived-link {
+    border-bottom: 1px dotted var(--muted);
+    text-decoration: none;
+  }
+  .post-meta .archived-link:hover {
+    color: var(--accent-text);
+    border-bottom-color: var(--accent-text);
   }
 
   .post-title {

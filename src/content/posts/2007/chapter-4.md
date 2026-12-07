@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "A C++ book exercise printing a block E using arrays."
 ---
 
 Going through the Oreilly book _Practical C++ Programming_, which may be an arguable title, and I'm just trying to go through all of the examples and save them somewhere so I know where I left off the next time I'm feeling recklessly productive.

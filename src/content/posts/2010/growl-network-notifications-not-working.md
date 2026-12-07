@@ -4,8 +4,10 @@ description: "Growl's network notifications weren't working. Either sending or r
 date: 2010-02-27T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing broken Growl network notifications by wiping old prefs and reinstalling."
 ---
 
 Growl's network notifications weren't working. Either sending or receiving. I had two machines that had growl cleanly installed and my main machine that's had many versions installed over the years. It was my main box with a dirty growl history that was having problems.

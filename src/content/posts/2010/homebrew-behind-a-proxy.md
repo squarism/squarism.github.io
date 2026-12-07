@@ -4,8 +4,10 @@ description: "Git doesn't work behind a proxy with homebrew the macports new hot
 date: 2010-12-14T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Getting Homebrew working behind an office proxy."
 ---
 
 Git doesn't work behind a proxy with homebrew (the macports new hotness).  Because git:// is blocked at my office.  There's a patch [here](https://github.com/wright/homebrew/commit/c6ecd3bd1c4e04d8d49cf863e9b62a33a4205d44).  Unfortunately, the drop-in replacement didn't work for me (it's an old commit).

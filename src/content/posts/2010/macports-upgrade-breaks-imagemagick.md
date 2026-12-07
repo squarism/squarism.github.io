@@ -4,8 +4,10 @@ description: "A blind upgrade of all macports packages broke my ruby project bec
 date: 2010-12-16T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "A quick symlink hack after a MacPorts upgrade broke rmagick."
 ---
 
 A blind upgrade of all macports packages broke my ruby project because it uses imagemagick.

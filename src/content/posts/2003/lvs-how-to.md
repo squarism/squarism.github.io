@@ -4,8 +4,10 @@ description: "Building a Linux Virtual Server cluster in 2003 on RedHat 7.2: kic
 date: 2003-03-19T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: build
+excerpt: "Compressed notes from a 2003 Linux Virtual Server build on RedHat 7.2 using kickstart."
 ---
 
 **Update and Reflection.** The original version of this post was a 2,700 word step by step guide with every config file and command. Almost none of it applies to anything made after 2003, so it has been compressed to what I did and why. The specific versions were RedHat 7.2, kernel 2.2.19, ipvs 1.0.8, and ipchains.

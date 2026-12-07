@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Loading CSV exports into MongoDB with mongoimport."
 ---
 
 Following this tutorial over at [mongovue](http://www.mongovue.com/2010/11/03/yet-another-mongodb-map-reduce-tutorial/) about mapreduce in mongodb.  They have you export data from MySQL to MongoDB using their .NET tool.  I'm on a Mac so here's what I did instead.

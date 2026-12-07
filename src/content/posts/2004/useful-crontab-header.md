@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "A copy-paste comment header for the top of crontab files."
 ---
 
 ```bash

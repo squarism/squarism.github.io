@@ -3,7 +3,6 @@ import {
   DECAY,
   decay,
   layoutMap,
-  pickDaily,
   squarify,
   type MapEntry,
 } from "@/lib/home-map";
@@ -59,20 +58,6 @@ describe("decay", () => {
       entry("b", "2023-01-01", { base: 10 }),
     ]);
     expect(live.map(e => e.id)).toEqual(["b", "a"]);
-  });
-});
-
-describe("pickDaily", () => {
-  it("moves one item per day and wraps", () => {
-    const day = 86_400_000;
-    const items = ["a", "b", "c"];
-    expect(pickDaily(items, 0)).toBe("a");
-    expect(pickDaily(items, day)).toBe("b");
-    expect(pickDaily(items, 3 * day)).toBe("a");
-  });
-
-  it("returns null for nothing", () => {
-    expect(pickDaily([])).toBeNull();
   });
 });
 

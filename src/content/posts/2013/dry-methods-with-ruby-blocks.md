@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Refactoring repetitive Ruby filters into a block-taking method."
 ---
 
 Let's do something terrible by hand. First, here's our data. It comes from a database.

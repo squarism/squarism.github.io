@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "Keyboard shortcuts to re-pair a Bluetooth mouse on OS X without a pointer."
 ---
 
 So you've replaced the batteries, restarted your mouse or whatever.  You have a bluetooth mouse that you need to reconnect or re-pair but you don't have a mouse to get to the bluetooth icon in the notification area or status bar location.

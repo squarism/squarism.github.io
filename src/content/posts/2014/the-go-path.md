@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Practical rules for setting up GOPATH and putting your code next to real libraries."
 ---
 
 One of the most confusing parts of starting Go was learning the project

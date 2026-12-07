@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "A short 2004 Gentoo plug showing off emerge world."
 ---
 
 emerge world updates every package you have to the latest version that's available via source.  Read on for a screendump of tastiness.

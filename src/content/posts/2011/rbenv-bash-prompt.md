@@ -4,8 +4,10 @@ description: "Sam Stephenson has a pretty looking bash prompthttps://github.com/
 date: 2011-12-05T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Copying Sam Stephenson's rbenv terminal look with a git-aware bash prompt."
 ---
 
 Sam Stephenson [has a pretty looking bash prompt](https://github.com/sstephenson/rbenv) screenshotted in his rbenv project's README.  All you have to do is:

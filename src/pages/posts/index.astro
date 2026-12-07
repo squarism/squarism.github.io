@@ -5,18 +5,26 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import PostIndex from "@/components/posts/PostIndex.astro";
-import { getPosts } from "@/lib/posts";
+import { getArchivedPosts, getPosts } from "@/lib/posts";
 import { getFeatures } from "@/lib/features";
 import { getSquareYears } from "@/lib/home";
 import { groupEras } from "@/lib/eras";
 import { ERAS, SITE } from "@/config";
 
-const [posts, features] = await Promise.all([getPosts(), getFeatures()]);
+const [posts, archived, features] = await Promise.all([
+  getPosts(),
+  getArchivedPosts(),
+  getFeatures(),
+]);
 const eras = groupEras(getSquareYears(posts, features), ERAS);
+const archiveLink =
+  archived.length > 0
+    ? { href: "/archive/", label: `archive (${archived.length}) →` }
+    : undefined;
 ---
 
 <Layout title={`Posts | ${SITE.title}`}>
   <Header />
-  <PostIndex eras={eras} />
+  <PostIndex eras={eras} link={archiveLink} />
   <Footer />
 </Layout>

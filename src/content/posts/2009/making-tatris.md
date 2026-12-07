@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Spending a month off building a Tetris clone in Processing."
 ---
 
 ![tatris_03](/uploads/2009/04/tatris_03.png)

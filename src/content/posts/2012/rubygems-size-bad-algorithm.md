@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Measuring a 45GB RubyGems mirror and cutting a script from 64 hours to 8.5 seconds."
 ---
 
 I mirrored ruby gems just to see how big it would be.  I used the  rubygems-mirror gem.  It's pretty simple.  Just cd into a directory with a lot of space (ie: /opt/gems or something) and type `gem mirror`.

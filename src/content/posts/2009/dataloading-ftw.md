@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Checking on a forgotten Ruby RSS loader that piled up 1.4 million jobs."
 ---
 
 Man.  I need to finish this ruby project I started.  I've had this RSS loader running on a box since 7/10/2009 and:

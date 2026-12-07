@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Building a small CLI with Slop 4, including the weird dance for -h help flags."
 ---
 
 ## Slop 4

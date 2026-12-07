@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "Two old links for tunneling past a locked-down firewall."
 ---
 
 If you have a SSH account someplace outside of your locked down network, try [safe passage](http://www.vastrange.com/).

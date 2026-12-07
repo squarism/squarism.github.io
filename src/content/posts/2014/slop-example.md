@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A Slop 3 CLI snippet that prints help on parse errors."
 ---
 
 > This is all about Slop 3 (ruby 1.9 era). Slop 4 has changed the API.

@@ -4,8 +4,10 @@ description: "This is a very specific example. I found this tricky because regul
 date: 2004-10-22T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "A sed one-liner to pull Solaris c#t#d# disk names from format output."
 ---
 
 This is a very specific example.  I found this tricky because regular expressions in [sed ](http://www.student.northpark.edu/pemente/sed/sed1line.txt)isn't the same as in [Perl](http://perl.com/).

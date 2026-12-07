@@ -4,8 +4,10 @@ description: "Blog post about making rails development on windows not suck"
 date: 2012-09-22T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Striking out trying to get a decent Rails dev setup on Windows 7."
 ---
 
 One of these strategies will probably work for you.

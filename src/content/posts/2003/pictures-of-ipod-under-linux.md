@@ -4,8 +4,10 @@ description: "Got an iPod for Xmas. Santa deserves a Nobel Prize."
 date: 2003-12-28T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: notes
+excerpt: "Mounting a new iPod over USB in Fedora Core 1."
 ---
 
 Got an iPod for Xmas.  Santa deserves a Nobel Prize.

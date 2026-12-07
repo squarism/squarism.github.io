@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Quick reflections on Ruby DCamp 2012 and coding in the woods."
 ---
 
 ![rubydcamp_2012](/uploads/2012/10/rubydcamp_2012.jpg)

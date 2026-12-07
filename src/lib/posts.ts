@@ -26,10 +26,16 @@ export function sortPosts(posts: Post[]): Post[] {
   return [...posts].sort((a, b) => stamp(b) - stamp(a));
 }
 
-// every published post, newest first
+// every active published post (excluding archived), newest first
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection("posts");
-  return sortPosts(posts.filter(p => isPublished(p)));
+  return sortPosts(posts.filter(p => isPublished(p) && !p.data.archived));
+}
+
+// published posts moved off /posts into /archive, newest first
+export async function getArchivedPosts(): Promise<Post[]> {
+  const posts = await getCollection("posts");
+  return sortPosts(posts.filter(p => isPublished(p) && p.data.archived));
 }
 
 // first image in a body (markdown or html img), for list thumbnails

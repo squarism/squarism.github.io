@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Two weeks of algebra and C++ to plot parabolic paths for game objects."
 ---
 
 ![parabola sketch](/uploads/2007/04/parabola_sketch.jpg "parabola sketch")

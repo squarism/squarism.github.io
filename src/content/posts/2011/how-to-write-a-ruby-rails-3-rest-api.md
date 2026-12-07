@@ -4,8 +4,10 @@ description: "I've always wondered how I'd go about publishing a real REST API o
 date: 2011-04-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: build
+excerpt: "Building a Rails 3 XML CRUD API and a small Ruby client to talk to it."
 ---
 
 ### Background

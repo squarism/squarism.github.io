@@ -4,8 +4,10 @@ description: "Blog post about mountain lion and rails development"
 date: 2012-07-27T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Gotchas upgrading to OS X Mountain Lion for Rails development."
 ---
 
 ![](/uploads/2012/07/10.8.jpg "10.8")

@@ -4,8 +4,10 @@ description: "update: this binary build is long gone"
 date: 2007-04-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: notes
+excerpt: "An old Intel OS X build of Macbill (download long gone)."
 ---
 
 **update: this binary build is long gone**

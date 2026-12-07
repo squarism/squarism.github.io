@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Ruby encoding notes from a pdxruby lightning talk on bytes and mangled backups."
 ---
 
 I gave a lightning talk at pdxruby recently.

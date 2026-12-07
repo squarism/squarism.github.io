@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Polishing an old parallax clouds demo with an Ableton tune (project lost)."
 ---
 
 ![paraclouds](/uploads/2009/05/paraclouds.png "paraclouds")

@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Tech opinions and rollback plans look different once you remember time keeps moving."
 ---
 
 Take any decision, question, concept, idea, team, project or plan and sprinkle the concept of time on it.

@@ -4,8 +4,10 @@ description: "An improvement to the post I did about the doom faces for growl st
 date: 2010-12-28T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Upgrading the Watchr and Growl Doomguy test alerts for non-Rails projects."
 ---
 
 An improvement to [the post I did](/posts/watchr-unit-tests-growl-doomguy/) about the doom faces for growl status and watchr config with ruby testing.  This improvement will give you a pass screen that is a bit easier to read because it will have a slight green or red tint to it.

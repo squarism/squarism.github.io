@@ -4,8 +4,10 @@ description: "Blog post about hbase shell color"
 date: 2011-12-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Adding colorized output to the HBase shell with Wirble."
 ---
 
 ![](/uploads/2011/11/hbase_color.png "hbase_color")

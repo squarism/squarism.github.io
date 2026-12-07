@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Loading Wikipedia XML straight into MongoDB without upfront ETL mappers."
 ---
 
 ![](/uploads/2011/11/schemaless.png "schemaless")

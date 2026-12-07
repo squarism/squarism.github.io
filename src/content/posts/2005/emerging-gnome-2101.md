@@ -4,8 +4,10 @@ description: "I've updated Gnome 2.8 to 2.10 on two other boxes. The third box w
 date: 2005-06-22T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: notes
+excerpt: "Working around a build failure during a Gentoo Gnome 2.10 upgrade."
 ---
 
 I've updated Gnome 2.8 to 2.10 on two other boxes.  The third box (which may have had lots of unstable packages on it) is complaining.  When I `emerge gnome`, gnome-games fails with:

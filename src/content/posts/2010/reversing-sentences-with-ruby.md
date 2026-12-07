@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Solving a word-by-word sentence reversal quiz in Ruby with TDD."
 ---
 
 A question came up today about how to reverse a sentence.  Word by word, preserving periods etc.  I've done stuff like this before but I really saw an opportunity to solve this _contrived_ quiz type question with [TDD](http://en.wikipedia.org/wiki/Test-driven_development).  It's perfect really.  Tedious string checking?  Screw it.  Let my test tell me when I'm done.

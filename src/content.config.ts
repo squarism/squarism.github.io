@@ -17,6 +17,8 @@ const posts = defineCollection({
       tags: z.array(z.string()).default(["others"]),
       excerpt: z.string().optional(),
       draft: z.boolean().optional(),
+      // older posts moved off /posts into /archive; their /posts/<slug>/ url stays live
+      archived: z.boolean().default(false),
       author: z.string().default(SITE.author),
       ogImage: image().or(z.string()).optional(),
       description: z.string().optional(),

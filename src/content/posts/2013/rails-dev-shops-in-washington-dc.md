@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "A 2013 list of Washington DC companies and shops using Rails."
 ---
 
 <style type="text/css">

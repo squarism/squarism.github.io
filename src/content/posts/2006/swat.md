@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Admiring silverorange's Swat PHP UI toolkit."
 ---
 
 ![pagination](/uploads/2006/03/pagination.png "pagination")

@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Notes on Sidekiq Enterprise's rate limiter and when a plain queue is simpler."
 ---
 
 ![birds_on_a_wire](/uploads/2016/birds.png)

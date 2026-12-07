@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Taking a month off between jobs to study new stacks and tinker."
 ---
 
 Recently, I've resigned from my position to pursue a more flexible and collegiate atmosphere at another company.  I'm recklessly optimistic almost always but I feel like this is a good change for me.  Not that there weren't smart people at Oracle, it was just a little crazy at times and I needed free time cycles to move into more bleeding edge areas instead of picking up more and more enterprise software skills.  Ok, enough about that.  The important part is that I negotiated a month off at the new place for studying and ramping up on new technologies.  Very awesome of them.

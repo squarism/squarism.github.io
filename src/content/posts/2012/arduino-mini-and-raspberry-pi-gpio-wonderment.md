@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Flashing an Arduino Mini over FTDI and poking at Raspberry Pi GPIO."
 ---
 
 A group of us were wondering about this new Arduino Mini I got. How is it powered? This turned into a question about the Raspberry Pi and how it compares. The Pi runs Linux but you have the GPIO pins. Are they /dev devices? Is it something else? How do you write serial to /dev/pin/1? We left the questions on the table.

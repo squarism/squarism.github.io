@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "I built an Arduino robot arm with MongoDB and Rails to turn on the faucet for my cat."
 ---
 
 I built a robot arm for my cat during a month-long geekcation.  :) Here are some shots of the web interface.  The graph shows the percentage of the day that she drinks.

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "An Arduino status lamp driven by Processing to show when Facebook friends are online."
 ---
 
 #### Overview

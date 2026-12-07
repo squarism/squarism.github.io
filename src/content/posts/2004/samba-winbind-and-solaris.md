@@ -4,8 +4,10 @@ description: "A repost of Naag Mummaneni's winbind-on-Solaris HOWTO from the sam
 date: 2004-10-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "A reposted 2002 HOWTO on Samba winbind and PAM on Solaris."
 ---
 
 _This is a repost for formatting._

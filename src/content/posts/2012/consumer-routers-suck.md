@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "A decade of freezing consumer routers pushed me to pfSense."
 ---
 
 __Update__: _(2015) The Pfsense Official Hardware firewall/router has been fantastic.

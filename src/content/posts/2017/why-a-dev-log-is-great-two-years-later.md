@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Two years and 10,435 lines into a plain-text dev log, and why I keep it unstructured."
 ---
 
 ![pensieve from harry potter](/uploads/2017/pensieve.jpg)

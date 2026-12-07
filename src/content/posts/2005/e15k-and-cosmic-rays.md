@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "A Sun E15k manual snippet on guarding UltraSPARC SRAM from cosmic rays."
 ---
 
 No joke. Here's a snippet out of an E15k manual.

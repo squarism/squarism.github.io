@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Structuring a Go project with gb outside GOPATH."
 ---
 
 ![machinery](/uploads/2017/machinery.jpg)

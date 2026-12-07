@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Quick notes from the first iPhoneDevCampDC."
 ---
 
 ![iphonedevdc](/uploads/2009/08/iphonedevdc.jpg "iphonedevdc")

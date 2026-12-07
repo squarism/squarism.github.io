@@ -4,8 +4,10 @@ description: "If you follow the instructions off of gentoo's website they are ve
 date: 2004-06-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Compiling a Java program to a native binary with gcj on Gentoo."
 ---
 
 If you follow the instructions off of gentoo's website (they are very good instructions) for x86 on 2004.1 then you end up with a system that doesn't have gcj.  Here's what I did to get it working.

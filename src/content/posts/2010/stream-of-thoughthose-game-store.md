@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A voice-memo plan for tests and auth on my baseline Rails cart app."
 ---
 
 ![](/uploads/2010/08/game_store_2.png "game_store_2")

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "Troubleshooting failing Cucumber tests with cucumber.log and launchy."
 ---
 
 ![](/uploads/2010/12/cucumber_green.png "cucumber_green")

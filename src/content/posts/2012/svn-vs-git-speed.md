@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Benchmarking SVN vs Git on the Linux 3.6.1 source: 1-2 minutes vs 15-17."
 ---
 
 This is a bit of shooting fish in a barrel but I really wanted to see if for myself.  After using SVN for many years, I knew Git was fast.  Funny enough, I didn't know SVN was slow until I saw Git was fast.  Hah.

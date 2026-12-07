@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Splitting and reversing sentences in Ruby while keeping punctuation."
 ---
 
 

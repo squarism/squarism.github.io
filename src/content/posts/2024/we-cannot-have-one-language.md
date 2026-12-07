@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: true
 kind: notes
 tags: ["blog"]
+excerpt: "Why no single language can be both machine-happy and human-happy."
 ---
 
 Why don't we just invent a programming language to do everything?  Why are there so many?  Have we ever had a language that does everything?  Could we have one language that does mostly everything?

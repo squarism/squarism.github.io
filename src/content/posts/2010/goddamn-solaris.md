@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: argument
+excerpt: "ZFS and DTrace are great, but Solaris's missing GNU defaults drive me nuts."
 ---
 
 ![sun_expensive](/uploads/2010/03/sun_expensive.png "sun_expensive")

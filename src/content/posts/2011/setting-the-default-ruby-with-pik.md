@@ -4,8 +4,10 @@ description: "Pikhttps://github.com/vertiginous/pik/ is a nice alternative to RV
 date: 2011-01-18T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Managing Ruby versions on Windows with Pik."
 ---
 
 [Pik](https://github.com/vertiginous/pik/) is a nice alternative to RVM if you're on Windows.  RVM has a few more features than pik but all in all, pik does exactly what I want with very similar commands as RVM so it was a really nice transition.  I'm extremely impressed that they could get the whole thing to work actually.

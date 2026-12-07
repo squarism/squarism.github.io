@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Append ; 1 in IRB so Ruby stops dumping huge arrays to the console."
 ---
 
 Irb, like ruby and many other languages, returns things to the left.  When you say:

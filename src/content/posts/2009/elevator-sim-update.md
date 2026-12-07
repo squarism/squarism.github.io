@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Progress on the elevator simulator: cars and doors work, passengers don't yet."
 ---
 
 ![elevator_sim_2](/uploads/2009/06/elevator_sim_2.png "elevator_sim_2")

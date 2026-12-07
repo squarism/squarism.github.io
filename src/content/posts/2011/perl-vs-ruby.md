@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "A side-by-side comparison of Perl and Ruby, and when I reach for each."
 ---
 
 This isn't like Perl vs Ruby: FIGHT!  This is more like walking vs running: COMPARE!.  They will both get you there, just in different times and sweat amounts.  :)

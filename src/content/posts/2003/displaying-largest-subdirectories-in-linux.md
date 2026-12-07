@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "A short shell script to find the top 20 largest subdirectories."
 ---
 
 A quick script that can be triggered to email administrators (ie: using nagios) the largest subdirectories from a parent directory.  Can also simply print the results to STDOUT.

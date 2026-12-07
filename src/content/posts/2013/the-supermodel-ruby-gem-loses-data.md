@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Why Supermodel silently drops records from object_id collisions, and a quick fix."
 ---
 
 Actually no.

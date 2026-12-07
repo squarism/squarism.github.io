@@ -4,8 +4,10 @@ description: "I love my Drobo disk pack. It was revolutionary at the time and it
 date: 2012-02-14T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Losing data and wiping my DroboFS five times."
 ---
 
 I love my Drobo (disk pack). It was revolutionary at the time and it's been working great for years. I took that love and bought a DroboFS a few years ago and fell in love again. It was a huge step up from my D-Link 323 which lasted about a year before I threw it out in anger.

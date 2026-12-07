@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Timing a 1GB LAN copy between Ubuntu and OS X: rsync wins, SMB is dead last."
 ---
 
 **Update:** as many have commented, my testing with /dev/zero might be skewing the results.  I'll be adding a random DVD iso test soon.  I have a newborn so give me a sec.  I'll even add the NFS test.  :)

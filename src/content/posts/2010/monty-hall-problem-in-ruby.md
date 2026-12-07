@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "Simulating 1,000 Monty Hall games in Ruby to prove switching really wins."
 ---
 
 I was reading a thread on stackoverflow about randomness and cryptography security and there was a comment that started me down a series of articles talking about [the Monty Hall problem](http://en.wikipedia.org/wiki/Monty_Hall_problem):

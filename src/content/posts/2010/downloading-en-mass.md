@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Scraping Railscasts videos with shell one-liners just for the practice."
 ---
 
 ![](/uploads/2010/05/txt.png "txt")

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "Solaris one-liners using iostat and awk to spot busy disks."
 ---
 
 So you want to find busy disks in solaris?  Maybe you want a quick iostat summary?  Need an easier way to find slow disks?  Getting percent busy info from iostat is easy with awk.  Usually any disk with %busy greater than 0 (some people prefer >= 2) is a sign of a slow disk.

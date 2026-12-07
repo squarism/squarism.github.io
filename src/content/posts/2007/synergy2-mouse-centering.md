@@ -4,8 +4,10 @@ description: "Synergy is a great tool for sharing multiple screens reverse KVM b
 date: 2007-10-04T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "A workaround for an annoying Synergy mouse-recentering bug."
 ---
 
 Synergy is a great tool for sharing multiple screens (reverse KVM) but for some reason lately I've noticed that if I'm physically on the center screen, then the mouse recenters occasionally. It's pretty annoying.

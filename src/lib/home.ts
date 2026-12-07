@@ -67,6 +67,22 @@ export function getSeries(posts: Post[]): Series[] {
     .sort((a, b) => latest(b).getTime() - latest(a).getTime());
 }
 
+// home page features: pinned first, then getFeatures() order (order asc, newest first)
+export function getHomeFeatures(features: Feature[], limit = 3): Feature[] {
+  const pinned = features.filter(f => f.data.pinned);
+  const rest = features.filter(f => !f.data.pinned);
+  return [...pinned, ...rest].slice(0, limit);
+}
+
+// home page writing: loose active posts only (series live in their own band),
+// pinned first, then newest first
+export function getHomePosts(posts: Post[], limit = 6): Post[] {
+  const loose = posts.filter(p => !p.data.series);
+  const pinned = loose.filter(p => p.data.pinned);
+  const rest = loose.filter(p => !p.data.pinned);
+  return [...pinned, ...rest].slice(0, limit);
+}
+
 const latest = (series: Series): Date => series.parts.at(-1)!.data.date;
 
 function postEntry(post: Post): MapEntry {

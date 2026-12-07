@@ -4,8 +4,10 @@ description: "Blog post about fit-pc2 and ubuntu 10.04"
 date: 2010-07-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Ubuntu 10.04 broke graphics on my Fit-PC2, so I wiped it back to 9.10."
 ---
 
 ![](/uploads/2010/07/fitpc2.jpg "fitpc2")

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "A quick bookmark for a data structures book recommended on Slashdot."
 ---
 
 On a slashdot thread I was discussing whether I should roll my own data structure or try to use one of the many, many Sun data structures.

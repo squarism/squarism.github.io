@@ -4,8 +4,10 @@ description: "Blog post about datamapper mongo adapter problems"
 date: 2011-02-10T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing DataMapper's mongo_adapter load error, only to hit a Mongo 1.6 bug."
 ---
 
 ![](/uploads/2011/02/PoweredMongoDBbeige50.png "PoweredMongoDBbeige50")

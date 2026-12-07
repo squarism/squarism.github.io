@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Using Ruby 1.9's built-in Singleton and Observable mixins."
 ---
 
 *This post isn't specific to Ruby 1.9, I just want to differentiate this a little bit from other examples out there.*

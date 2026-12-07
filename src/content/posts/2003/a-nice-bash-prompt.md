@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "A colorized PS1 snippet for /etc/bashrc that changes color."
 ---
 
 Throw this into your /etc/bashrc for all users to pick up this more interesting bash prompt.  If you just want to test it out on a single user's profile, add to ~/.bashrc (at the end is good).

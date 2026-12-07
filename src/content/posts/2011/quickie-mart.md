@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "A 20-minute Rails store demo from my \"What is Ruby on Rails?\" talk."
 ---
 
 ![](/uploads/2011/12/quickie_mart.png "quickie_mart")

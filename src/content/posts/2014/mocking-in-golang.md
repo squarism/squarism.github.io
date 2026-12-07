@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "My first stab at mocking in Go using interfaces and testify/mock."
 ---
 
 This was originally a stackoverflow but it got down voted and suggested it be a blog post.  Ok!  Here's my toy program. I had it separated into package files but I figured that would be harder for you guys to run it yourself. Please bear with me while I step through this.

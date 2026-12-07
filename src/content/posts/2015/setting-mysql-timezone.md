@@ -4,8 +4,10 @@ description: "I couldn't find this information anywhere so I'm writing it. If yo
 date: 2015-11-01T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Setting Homebrew MySQL to UTC in my.cnf (the plus sign in +00:00 matters)."
 ---
 
 I couldn't find this information anywhere so I'm writing it. If you installed mysql (and I mean MariaDB) through homebrew

@@ -15,7 +15,6 @@
   --accent: #b8923f;          /* accent: pixel squares, link underlines, hover */
   --accent-text: #e2bf6c;     /* accent when used as text colour */
   --code-bg: #1a1a1a;        /* for code and pre */
-  --era: #a48ad8;            /* era names on /posts */
 
   /* what a post is, on the home map and squares. brightest = the kinds that
      age best; fixes + how-tos sit nearest the page so they recede */
@@ -109,7 +108,6 @@
   --kind-argument: #e07a5f;
   --kind-notes: #a6a6a6;
   --kind-fix: #d2d2d2;
-  --era: #6a4fb0;
 }
 
 :root[data-theme="dark"] {

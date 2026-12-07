@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A grid-based collision detection prototype after building my Tetris clone."
 ---
 
 ![deadgrid](/uploads/2009/07/deadgrid.png "deadgrid")

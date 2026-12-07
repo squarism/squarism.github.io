@@ -4,8 +4,10 @@ description: "Blog post about ethernet2 arduino library fix on 0017"
 date: 2010-02-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing Ethernet2 compile errors on Arduino 0017."
 ---
 
 ![arduino_0017](/uploads/2010/02/arduino_0017.png "arduino_0017")

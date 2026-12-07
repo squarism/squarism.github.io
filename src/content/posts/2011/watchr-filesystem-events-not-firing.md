@@ -4,8 +4,10 @@ description: "I wanted to use a ruby environment inside a Ubuntu VM but still be
 date: 2011-03-15T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "VMware shared folders break Ruby file watchers; switching to netatalk fixes it."
 ---
 
 I wanted to use a ruby environment inside a Ubuntu VM but still be able to edit text files in Textmate.  So I shared out my project folder and fired up[ a watchr script I made](https://gist.github.com/821247).  Unfortunately, it didn't work at all.

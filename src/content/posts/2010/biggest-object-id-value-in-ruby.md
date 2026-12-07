@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Finding the exact Fixnum overflow point for Ruby's object_id."
 ---
 
 0 = 1, 1 = 3, 2 = 5, 100 = 201.  What is going on?  Ruby has object_ids on objects but they are shorter on small integers.  Fire up irb and follow along:

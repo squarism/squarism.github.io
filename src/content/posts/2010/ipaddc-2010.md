@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Conference notes from iPadDC 2010."
 ---
 
 ![](/uploads/2010/04/iPadDC.jpg "iPadDC")

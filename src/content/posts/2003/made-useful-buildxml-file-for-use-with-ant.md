@@ -4,8 +4,10 @@ description: "The following build.xml file has a few targets that make compiling
 date: 2003-04-21T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: build
+excerpt: "A reusable Ant build.xml for Java projects."
 ---
 
 The following build.xml file has a few targets that make compiling a project much simplier.  Read on for more details.

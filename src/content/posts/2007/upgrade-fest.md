@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Notes from an overdue Gentoo GCC upgrade that broke Apache's PHP module."
 ---
 
 Following an [upgrade guide](http://www.gentoo.org/doc/en/gcc-upgrading.xml) on gentoo's lovely doc site. GCC was majorly out of date (3.3 to 4.1.1) and hopefully you can still read this after all is said and done.

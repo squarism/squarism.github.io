@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Fixing hangs in an Arduino IRC LED bot (update: use CmdMessenger)."
 ---
 
 **UPDATE:** Use [CmdMessenger](http://arduino.cc/playground/Code/CmdMessenger) instead of Messenger.

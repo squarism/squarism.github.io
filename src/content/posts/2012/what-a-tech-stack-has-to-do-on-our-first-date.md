@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "My checklist for picking up a new stack, tested on Scala."
 ---
 
 ![monolingual](/uploads/2012/11/monolingual.png)

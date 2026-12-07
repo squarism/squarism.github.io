@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "First impressions of a brand-new 2010 iPad and its early apps."
 ---
 
 The Wiff was using the yahoo tv guide (free app) and wants one. It's got potential as a living room multitasker thingy. I got the 32gb. The 64gb is useless because you still have to pick your media you want to sync. Maybe the 16gb would have been better but I wanted to cram a bunch of stuff on it. If they had a 1TB one (lol) then you could sync your whole iTunes library and movies etc etc. I wish it had an SD slot and some other expansion stuff on it. Like it just mounting up as a disk.

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Porting my 2D grid collision sketch to ruby-processing."
 ---
 
 ![](/uploads/2011/04/ruby-processing-deadgrid.png "ruby-processing-deadgrid")

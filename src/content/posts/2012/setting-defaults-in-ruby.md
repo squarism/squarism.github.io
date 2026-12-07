@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "Progressing from default method args to options hashes and YAML preferences in Ruby."
 ---
 
 ![](/uploads/2012/02/ruby_defaults.png "ruby_defaults")

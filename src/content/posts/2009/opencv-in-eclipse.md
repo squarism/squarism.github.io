@@ -4,8 +4,10 @@ description: "I was getting a weird runtime error about native library something
 date: 2009-04-05T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing an OpenCV native library error in Eclipse."
 ---
 
 I was getting a weird runtime error about native library something in Eclipse while messing around with OpenCV (using Processing.org).

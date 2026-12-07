@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Cloud problems come down to control and connectivity."
 ---
 
 I've been thinking about the problems with The Cloud outside it being a raging buzzword. It really comes down to _Control and Connectivity_. That's the problem but allow me to elaborate.

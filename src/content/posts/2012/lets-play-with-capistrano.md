@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A blind screencast learning Capistrano by deploying a Rails 3 app."
 ---
 
 In which I try to learn capistrano for the first time. Pushed a simple Rails 3 app to a mac dev box running rbenv, zsh, nginx and passenger. It's **LONG** and edited only for length. So strap in and observe a completely blind learning session.

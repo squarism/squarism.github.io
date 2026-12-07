@@ -4,8 +4,10 @@ description: "An example of mirroring the root disks with DiskSuite on Solaris 9
 date: 2003-09-24T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Mirroring two Solaris 9 root disks with DiskSuite and md.tab."
 ---
 
 An example of mirroring the root disks with DiskSuite on Solaris 9.  Step by step instructions on how to mirror 2 internal root disks with the bundled version of DS.

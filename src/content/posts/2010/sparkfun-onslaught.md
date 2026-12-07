@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Learning to solder on a SparkFun Simon kit, then frying an LCD backpack."
 ---
 
 ![simon_sparkfun](/uploads/2010/01/simon_sparkfun.jpg "simon_sparkfun")

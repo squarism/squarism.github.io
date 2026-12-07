@@ -6,6 +6,7 @@ draft: false
 tags: ["blog"]
 aliases: ["testing-is-a-spectrum"]
 kind: essay
+excerpt: "There is no such thing as no testing, only manual testing, and TDD is just one end."
 ---
 
 I'm reading the n-th article where someone mentions TDD (test-driven

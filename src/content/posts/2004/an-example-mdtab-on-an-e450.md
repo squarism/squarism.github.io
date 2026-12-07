@@ -4,8 +4,10 @@ description: "The E450 has a potential of 20 internal disks, none of them labele
 date: 2004-03-31T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "A sample DiskSuite md.tab for a Sun E450."
 ---
 
 The E450 has a potential of 20 internal disks, none of them labeled in any particular order (ctd numbers) and it was a pain to configure most of them as a big stripe.

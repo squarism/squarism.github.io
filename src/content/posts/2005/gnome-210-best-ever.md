@@ -4,8 +4,10 @@ description: ""
 date: 2005-06-21T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: notes
+excerpt: "Quick notes on what I liked in Gnome 2.10."
 ---
 
 - they rearranged some of the main menu bar items,more logical now

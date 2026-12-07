@@ -15,4 +15,4 @@ Sometimes, I do creative coding, procedural sketch toys, sound production or pro
 
 I don't work with recruiters or placement agencies. I'm probably not looking for "a job". If I am looking for a job, I'm probably looking for something pretty unique.
 
-See my page of boundaries to see specifics on my experience border. This page might have changed or gone missing. See my github page to see some projects I have published. I used to have a list of spikes in "the lab" but they quickly became out of date. Like lots of devs, there are many things to do and only some things are done.
+See my [page of boundaries](/boundaries/) to see specifics on my experience border. This page might have changed or gone missing. See my github page to see some projects I have published. I used to have a list of spikes in "the lab" but they quickly became out of date. Like lots of devs, there are many things to do and only some things are done.

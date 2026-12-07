@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Why I moved from RVM to rbenv and dropped gemsets for Bundler."
 ---
 
 I used to use RVM with gemsets and loved it.  Wayne's work is amazing and way beyond any shell-fu I know.  I was super impressed as I started and used it for at least a year on my main dev box.

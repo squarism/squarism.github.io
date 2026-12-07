@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Blinking an LED with a 555 timer after losing a day to split breadboard rails."
 ---
 
 I put together the arduino protoshield from sparkfun. Excellent instructions at [atomicsalad](http://www.atomicsalad.com/archive/2010/02/02/tutorial_sparkfun_protoshield_for_arduino_assembly_updated.php). Even though it's a standard through-hole kit, atomicsalad's instructions were nice to follow along.

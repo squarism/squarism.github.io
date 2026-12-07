@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Fixing the Bundler conflict when your gem uses Slop 4 and Pry pulls in Slop 3."
 ---
 
 If you are working on a gem that uses slop itself (your gem uses slop) then

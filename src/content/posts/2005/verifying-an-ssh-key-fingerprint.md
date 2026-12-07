@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "The ssh-keygen one-liner for checking a server's public key fingerprint."
 ---
 
 I'm sure you have seen something like this when you have connected to a ssh host.

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: "Hitting a Ruby crash with sort_by! and uniq!, filing a bug, and verifying the fix on trunk."
 ---
 
 I found a ruby bug, reported it and it got fixed.  I'm posting this because I thought the whole process was pretty cool.  I very rarely find bugs but it's always fun feeling like you're giving back to the community you've lurked in for a long time.

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: fix
+excerpt: Quick Linux shell tips covering different tools.
 ---
 
 A friggin run through 10 really friggin useful friggin Linux tips.

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "The Ruby collect gotcha where an if without an else injects nil."
 ---
 
 Ruby's if statement returns the return value when matched. If it falls through, it returns nil.

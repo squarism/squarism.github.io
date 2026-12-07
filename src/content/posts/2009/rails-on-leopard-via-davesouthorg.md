@@ -4,8 +4,10 @@ description: "Started a side project on rails, many guides on how to upgrade a M
 date: 2009-07-18T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "A bookmark to Dave South's MacPorts guide for Rails on OS X Leopard."
 ---
 
 Started a side project on rails, many guides on how to upgrade a Mac. Every OS has it's weirdness. Ubuntu wants to control ruby and the gems. OSX has an older version included. Macports sometimes doesn't add the PATH. It was all really muddy.

@@ -4,8 +4,10 @@ description: "Blog post about upgrading rbenv"
 date: 2012-02-27T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "How to update both rbenv and ruby-build to see new Ruby releases."
 ---
 
 I've recently switched from rvm to rbenv on most of my dev boxes.  I loved RVM to death, no offense to all the hard work that Wayne did.  He's a great guy and I listen to him talk on podcasts.  I just think RVM is a bit heavy handed in some things and dealing with readline failures (despite doing the same steps as I've done many times before) and other things was getting tiresome.  I'm not sure how complete all my testing is (such as Textmate or Sublime Text 2 support) so a bit of this is not "I've converted!" it's more of a "I'm currently converting".

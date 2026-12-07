@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Why I'm leaving Washington DC for Portland after 14 years of Beltway tech."
 ---
 
 <small>_The opinions of this blog, but especially this post are mine and not my employers'._</small>

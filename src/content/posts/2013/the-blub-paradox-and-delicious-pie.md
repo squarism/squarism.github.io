@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Why developers get stuck at good enough until they actually try better tools."
 ---
 
 Anything worth doing is worth doing well. "That's Good Enough" isn't good enough. There are some cases where you are writing a one-off script but those tasks are few and far between. Most people don't get paid to write throw-away code. Most developers aren't sysadmins writing procedural code on the level and complexity of Bash. Even if you are, is this the only style you know? Do you shy away from more complex tasks? Can you not break down an any size problem into smaller pieces?

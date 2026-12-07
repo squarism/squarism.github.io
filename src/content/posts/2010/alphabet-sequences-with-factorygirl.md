@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Generating FactoryGirl test records named Product A, Product B, and beyond."
 ---
 
 ![](/uploads/2010/09/factory_alphabet.png "factory_alphabet")

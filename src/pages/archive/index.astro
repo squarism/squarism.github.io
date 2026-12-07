@@ -1,0 +1,25 @@
+---
+// /archive: older posts marked `archived: true`, rendered as squares by year
+// without eras. their original /posts/<slug>/ urls stay live.
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import PostIndex from "@/components/posts/PostIndex.astro";
+import { getArchivedPosts } from "@/lib/posts";
+import { getSquareYears } from "@/lib/home";
+import { SITE } from "@/config";
+
+const posts = await getArchivedPosts();
+const years = getSquareYears(posts, []);
+---
+
+<Layout title={`Archive | ${SITE.title}`}>
+  <Header />
+  <PostIndex
+    years={years}
+    heading="Archive"
+    note="Older posts, mostly dated fixes and notes. Kept at their original URLs."
+    link={{ href: "/posts/", label: "← posts" }}
+  />
+  <Footer />
+</Layout>

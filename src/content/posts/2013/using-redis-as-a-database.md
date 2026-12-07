@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Spiking on redis-objects without Rails and benchmarking bulk loads against MySQL."
 ---
 
 ## The Spike

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "An outdated 2012 roundup of Ruby learning links."
 ---
 
 __outdated__ : _Some of these resources have shut down.  I suggest signing up for the rubyrogues parlay mailing list for up-to-date discussion_.

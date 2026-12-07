@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Starting a new Rails gig in Portland and why CS fundamentals outlast hipsterware."
 ---
 
 Started a new gig about three weeks ago. Sad to leave the old team and

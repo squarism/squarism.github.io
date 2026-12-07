@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Some ideas hit immovable physics; tight feedback loops help you find out fast."
 ---
 
 You can imagine an end result without knowing about fundamental problems. If those fundamentals are core to your business or idea and they are immovable then you probably can't pivot without fudging what pivot means.

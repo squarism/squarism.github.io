@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Using Google Maps 3D view to hunt down a mysterious tree visible from I-5."
 ---
 
 When I moved to Portland, I saw this tree on I-5 outside the city. It

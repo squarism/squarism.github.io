@@ -4,8 +4,10 @@ description: "Following a hello world tutorial, I got stuck on this error:"
 date: 2004-01-17T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing an swt-carbon link error on OS X."
 ---
 
 Following a hello world tutorial, I got stuck on this error:

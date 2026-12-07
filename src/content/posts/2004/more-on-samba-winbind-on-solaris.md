@@ -4,8 +4,10 @@ description: "Here's how you can get the samba home directories to be created on
 date: 2004-10-06T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Auto-creating Samba home directories on Solaris with pam_mkhomedir."
 ---
 
 Here's how you can get the samba home directories to be created on the fly:

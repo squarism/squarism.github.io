@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "DokuWiki's 2010 April Fools gag put a Duck Hunt duck on their docs page."
 ---
 
 ![](/uploads/2010/04/dokuwiki_april_fools_2010.png "dokuwiki_april_fools_2010")

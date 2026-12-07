@@ -4,8 +4,10 @@ description: "Blog post about gentoo 2006.0 installer screenshots"
 date: 2006-03-03T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: notes
+excerpt: "Screenshots stepping through Gentoo 2006.0's new GUI installer."
 ---
 
 **Here we go!**

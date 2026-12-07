@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Porting a Ruby CLI to Crystal and shipping a binary via Homebrew."
 ---
 
 So let's say I have some CLI I want to exist ...

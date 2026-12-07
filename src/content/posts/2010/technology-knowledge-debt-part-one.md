@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Common tech knowledge gaps: troubleshooting, VNC, X11, version control, and cron."
 ---
 
 As a follow-up to my [previous post](/posts/dearth-patterns/) where I psuedo-whined about common knowledge gaps in technology projects, I thought I'd try to contribute a solution to the problem.  I'll list out each of the areas that I previously posted about; the areas I think people are behind on.  It's knowledge debt.  When you don't spend the time to catch up, you're in knowledge debt.

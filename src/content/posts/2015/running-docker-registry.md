@@ -4,8 +4,10 @@ description: "The docker registry is a daemon/service that you can run privately
 date: 2015-04-19T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: build
+excerpt: "Running a private Docker Registry 2.0 with Boot2Docker."
 ---
 
 The docker registry is a daemon/service that you can run privately to push and pull images locally.  This is fantastic for sharing images within a team, caching images locally and hacking on docker without polluting the world.  There's been a python version of the docker registry for some time but recently there has been work to rewrite it in golang.  I've been waiting for the golang port because go projects are usually very easy to install and provide binaries.

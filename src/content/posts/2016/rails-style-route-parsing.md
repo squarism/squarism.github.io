@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Using ActionDispatch::Journey to parse route strings outside Rails."
 ---
 
 At one point a while back, I had a config file outside a rails app

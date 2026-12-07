@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A traffic voice-memo brainstorm on riders and debug controls in ElevatorSim."
 ---
 
 Another herecation. I have a lot I want to get done. On the way back from a training class, I got stuck in traffic and decided to brainstorm and transcribe my stream of consciousness to the iPhones voice recorder. I was hoping to find a speech to text package for cheap (sub $50?) but looks like [Scribe](http://www.macspeech.com/pages.php?pID=181) is the only one and it's $150. I really don't need it beyond the 12 minutes of "drink from the thought hose" recordings, so I can't buy it right now. Maybe if I keep [talking to myself](http://www.joynk.com/cdg/), I'll buy it. It's exactly what I need in this situation actually, just don't know how often this situation will occur.

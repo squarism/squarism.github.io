@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Building a cheesy movie-style hacker login screen in Processing."
 ---
 
 ![](/uploads/2010/12/sshot_1.png "HollywoodSecurity")

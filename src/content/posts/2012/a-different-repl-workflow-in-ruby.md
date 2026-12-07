@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Using watchr, inline RSpec, and binding.pry for a fast Ruby REPL loop."
 ---
 
 Normally what I do is open an editor and start coding.  In Textmate, I'll hit Cmd+R to just run it as a big procedural file for something simple.  If it gets too complicated, I'll put it in a class.  If something is confusing, I'll break out to irb.  The problem with this workflow is that you have to copy and paste a lot of code back and forth to get to "the breakpoint".

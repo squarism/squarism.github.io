@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Notes from Dave Thomas's Rails talk at NovaJUG and my first try running Rails."
 ---
 
 _(image lost)_

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Why an array of hashes beats a hash of hashes in Ruby, using the Planeteers."
 ---
 
 ![](/uploads/2011/11/Don-Cheadle-Captain-Planet.jpg "Don-Cheadle-Captain-Planet")

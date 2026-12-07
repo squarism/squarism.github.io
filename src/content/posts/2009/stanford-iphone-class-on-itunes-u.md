@@ -4,8 +4,10 @@ description: "Blog post about stanford iphone class on itunes u"
 date: 2009-05-02T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: notes
+excerpt: "Following along with Stanford's iPhone course on iTunes U."
 ---
 
 ![cs193p](/uploads/2009/05/cs193p.png "cs193p")

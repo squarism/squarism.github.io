@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "Neither wikis nor static revisions are inherently right; correctness is observer metadata."
 ---
 
 A wiki is constantly edited. Unlike a document which can have revisions and snapshots in time, a wiki may or may not ever be correct. But hold on. What is so magical about a revision stamped out? A book isn't naturally correct. Information has nothing to do with correctness.

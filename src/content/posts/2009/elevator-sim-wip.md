@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Early screenshots of a 3D elevator simulator project."
 ---
 
 Car idle:

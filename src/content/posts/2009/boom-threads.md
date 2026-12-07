@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Trying to give every animated box its own thread (spoiler: it wasn't really threaded)."
 ---
 
 ![boomthreads_sshot](/uploads/2009/03/boomthreads_sshot.png "boomthreads_sshot")

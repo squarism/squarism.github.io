@@ -1,26 +1,40 @@
 ---
-// home. design ref: claude design canvas "squarism site refresh", board
-// Bake A1. the decaying map, then the log, series, and the old posts that
-// still hold up. no sidebar; the about line sits at the bottom. every post
-// as squares lives on /posts.
+// home: four calm bands by type, capped to fixed slots so newer work rotates
+// older work off to /features and /posts without broadcasting dates.
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import HomeMap from "@/components/home/HomeMap.astro";
+import FeatureArt from "@/components/home/FeatureArt.astro";
 import type { FeedKind } from "@/types/content";
 import { getFeed } from "@/lib/feed";
 import { getPosts, getPostUrl } from "@/lib/posts";
-import { getFeatures } from "@/lib/features";
-import { buildMap, getSeries } from "@/lib/home";
+import { getFeatures, getFeatureUrl } from "@/lib/features";
+import {
+  getHomeFeatures,
+  getHomePosts,
+  getSeries,
+  KIND_LABEL,
+} from "@/lib/home";
+import { getHeroExcerpt } from "@/utils/excerpt";
 
+const FEATURE_LIMIT = 3;
+const WRITING_LIMIT = 6;
 const LOG_LIMIT = 6;
+const SERIES_LIMIT = 4;
 const LOG_KINDS: FeedKind[] = ["til", "devlog", "link"];
 
-const [posts, features, feed] = await Promise.all([getPosts(), getFeatures(), getFeed()]);
+const [posts, features, feed] = await Promise.all([
+  getPosts(),
+  getFeatures(),
+  getFeed(),
+]);
 
-const map = buildMap(posts, features);
-const series = getSeries(posts);
-const log = feed.filter(item => LOG_KINDS.includes(item.kind)).slice(0, LOG_LIMIT);
+const homeFeatures = getHomeFeatures(features, FEATURE_LIMIT);
+const homePosts = getHomePosts(posts, WRITING_LIMIT);
+const series = getSeries(posts).slice(0, SERIES_LIMIT);
+const log = feed
+  .filter(item => LOG_KINDS.includes(item.kind))
+  .slice(0, LOG_LIMIT);
 
 const fmtDay = (d: Date) => d.toISOString().slice(0, 10);
 const isExternal = (url: string) => /^https?:/.test(url);
@@ -30,9 +44,73 @@ const isExternal = (url: string) => /^https?:/.test(url);
   <Header />
 
   <main id="main-content" class="home">
-    <section class="board">
-      <HomeMap tiles={map.tiles} />
-    </section>
+    {
+      homeFeatures.length > 0 && (
+        <section class="features-band">
+          <div class="sec-head">
+            <span class="sec-title">
+              <h2>Features</h2>
+              <span class="sec-sub">interactive labs</span>
+            </span>
+            <a class="sec-link" href="/features/">
+              all features →
+            </a>
+          </div>
+          <div class="features-grid">
+            {homeFeatures.map(feature => (
+              <a class="feature-card" href={getFeatureUrl(feature)}>
+                <span class="feature-meta">
+                  {feature.data.pinned ? "pinned · feature" : "feature"}
+                </span>
+                <h3 class="feature-title">{feature.data.title}</h3>
+                <p class="feature-desc">
+                  {feature.data.question ?? feature.data.description}
+                </p>
+                <span class="feature-art">
+                  <FeatureArt id={feature.id} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      homePosts.length > 0 && (
+        <section class="writing-band">
+          <div class="sec-head">
+            <span class="sec-title">
+              <h2>Writing</h2>
+            </span>
+            <a class="sec-link" href="/posts/">
+              all {posts.length} posts →
+            </a>
+          </div>
+          <div class="writing-grid">
+            {homePosts.map(post => {
+              const excerpt = getHeroExcerpt(post) || post.data.question || "";
+              return (
+                <a class="writing-card" href={getPostUrl(post)}>
+                  <span class="writing-meta">
+                    <i
+                      class:list={["kind-dot", `kind-${post.data.kind}`]}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {post.data.pinned ? "pinned · " : ""}
+                      {KIND_LABEL[post.data.kind]}
+                    </span>
+                  </span>
+                  <h3 class="writing-title">{post.data.title}</h3>
+                  {excerpt && <p class="writing-excerpt">{excerpt}</p>}
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
 
     <div class="lower">
       <section class="log">
@@ -40,7 +118,8 @@ const isExternal = (url: string) => /^https?:/.test(url);
           <span class="sec-title">
             <h2>Log</h2>
             <span class="sec-sub">
-              <a href="/devlog/">devlog</a>, <a href="/til/">til</a>, <a href="/links/">links</a>
+              <a href="/devlog/">devlog</a>, <a href="/til/">til</a>,{" "}
+              <a href="/links/">links</a>
             </span>
           </span>
         </div>
@@ -57,7 +136,9 @@ const isExternal = (url: string) => /^https?:/.test(url);
                 >
                   <span class="log-meta">
                     <span class="log-kind">{item.kind}</span>
-                    <time datetime={item.date.toISOString()}>{fmtDay(item.date)}</time>
+                    <time datetime={item.date.toISOString()}>
+                      {fmtDay(item.date)}
+                    </time>
                   </span>
                   <span class="log-text">{item.title}</span>
                 </a>
@@ -95,12 +176,16 @@ const isExternal = (url: string) => /^https?:/.test(url);
 
     <section class="about">
       <p>
-        Chris Dillon. I build small simulations and tools to see how systems actually
-        behave. <a href="/about/">More about me</a>
+        Chris Dillon. From the valley of the heavy heads.<br />
+        <a href="/about/">More about me</a>
       </p>
       <span class="about-links">
-        <a href="https://github.com/squarism" rel="noopener noreferrer">github</a>
-        <a href="https://hachyderm.io/@squarism" rel="me noopener noreferrer">mastodon</a>
+        <a href="https://github.com/squarism" rel="noopener noreferrer"
+          >github</a
+        >
+        <a href="https://hachyderm.io/@squarism" rel="me noopener noreferrer"
+          >mastodon</a
+        >
         <a href="/rss.xml">rss</a>
       </span>
     </section>
@@ -113,7 +198,7 @@ const isExternal = (url: string) => /^https?:/.test(url);
   .home {
     width: 100%;
     box-sizing: border-box;
-    padding: 24px var(--header-pad-x) 64px;
+    padding: 36px var(--header-pad-x) 64px;
   }
 
   /* the global section rule centres and shrinks sections */
@@ -131,7 +216,7 @@ const isExternal = (url: string) => /^https?:/.test(url);
     justify-content: space-between;
     align-items: baseline;
     gap: 10px;
-    padding-bottom: 10px;
+    padding-bottom: 14px;
   }
   .sec-title {
     display: flex;
@@ -172,12 +257,136 @@ const isExternal = (url: string) => /^https?:/.test(url);
     color: var(--muted);
   }
 
+  /* ----- features ----- */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px 18px;
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--kind-feature);
+    background: var(--surface);
+    color: var(--fg);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .feature-card:hover {
+    border-color: var(--kind-feature);
+    color: var(--fg);
+  }
+  .feature-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--kind-feature);
+  }
+  .feature-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .feature-card:hover .feature-title {
+    color: var(--accent-text);
+  }
+  .feature-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+  .feature-art {
+    margin-top: auto;
+    padding-top: 12px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ----- writing ----- */
+  .home .writing-band {
+    margin-top: 56px;
+  }
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px;
+  }
+  .writing-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .writing-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .kind-dot {
+    --ink: var(--kind-notes);
+    width: 8px;
+    height: 8px;
+    flex: none;
+    background: var(--ink);
+  }
+  .kind-dot.kind-build {
+    --ink: var(--kind-build);
+  }
+  .kind-dot.kind-essay {
+    --ink: var(--kind-essay);
+  }
+  .kind-dot.kind-argument {
+    background: transparent;
+    border: 2px solid var(--kind-argument);
+    box-sizing: border-box;
+  }
+  .kind-dot.kind-notes {
+    --ink: var(--kind-notes);
+  }
+  .kind-dot.kind-fix {
+    --ink: var(--kind-fix);
+  }
+  .writing-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    text-wrap: pretty;
+  }
+  .writing-card:hover .writing-title {
+    color: var(--accent-text);
+  }
+  .writing-excerpt {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
   /* ----- log + series ----- */
   .lower {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 32px 56px;
-    margin-top: 64px;
+    margin-top: 56px;
   }
   .log-grid {
     display: grid;
@@ -247,7 +456,7 @@ const isExternal = (url: string) => /^https?:/.test(url);
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 64px;
+    margin-top: 56px;
     padding-top: 24px;
     border-top: 1px solid var(--border);
   }
@@ -275,6 +484,14 @@ const isExternal = (url: string) => /^https?:/.test(url);
     color: var(--accent-text);
   }
 
+  @media (max-width: 960px) {
+    .features-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feature-art {
+      justify-content: flex-start;
+    }
+  }
   @media (max-width: 900px) {
     .lower {
       grid-template-columns: minmax(0, 1fr);
@@ -282,7 +499,10 @@ const isExternal = (url: string) => /^https?:/.test(url);
   }
   @media (max-width: 720px) {
     .home {
-      padding: 16px 16px 48px;
+      padding: 24px 16px 48px;
+    }
+    .writing-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

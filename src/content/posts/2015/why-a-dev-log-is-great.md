@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Keeping a daily dev log in Vim via an iTerm hotkey so you stop blanking at standups."
 ---
 
 > What did you do this week?

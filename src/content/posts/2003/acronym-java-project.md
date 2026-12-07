@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Eight 2003 dev logs compressed into one: building a J2EE web app without Struts, only to reinvent Struts."
 ---
 
 **Update.** This post is a summary of eight posts written between February and November 2003. The originals were a running dev log with a lot of code pasted in, most of it not worth reading now. They have been compressed into this one and unpublished.

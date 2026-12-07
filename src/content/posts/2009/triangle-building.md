@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Re-learning line slopes to draw right triangles for an OpenCV test."
 ---
 
 ![triangle_building_1](/uploads/2009/04/triangle_building_1.jpg "triangle_building_1")

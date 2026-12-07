@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "Use ActiveSupport::Cache instead of rolling your own cache hash, even outside Rails."
 ---
 
 Caching in Rails is really simple (straight from the docs):

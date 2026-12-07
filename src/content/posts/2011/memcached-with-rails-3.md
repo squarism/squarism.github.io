@@ -4,8 +4,10 @@ description: "I never had a reason to play with memcached and it was on my list 
 date: 2011-08-30T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: build
+excerpt: "Wiring Rails.cache to a local memcached server with dalli."
 ---
 
 I never had a reason to play with memcached and it was on my list of things to learn.  Below I will demonstrate an example app very quickly and simply.  I'm not doing anything more complicated than simple primitive storing.  If you are going to store any objects in memcached, dalli gem will take care of this for you (ymmv).

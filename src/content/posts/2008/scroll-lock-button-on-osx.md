@@ -4,6 +4,7 @@ description: "Here's an esoteric fix for something I wanted to do. In a certain 
 date: 2008-03-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
 excerpt: "How to lock a game window on a remote synergy window on OSX."

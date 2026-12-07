@@ -4,8 +4,10 @@ description: "_Logging what I'm doing._"
 date: 2004-01-25T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Quick install notes for BeOS 5 in Virtual PC 2004 on a PowerBook."
 ---
 
 _Logging what I'm doing._

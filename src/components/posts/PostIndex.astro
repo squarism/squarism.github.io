@@ -1,21 +1,37 @@
 ---
-// /posts: one square per post and feature, a row per year, grouped into eras.
-// hovering or focusing a square previews it in the pane; clicking pins the
-// preview, and a second click opens the post. every title is also hidden text
-// inside its square, so the browser's own find (⌘F) is the search.
+// /posts and /archive: one square per post (and feature), a row per year,
+// optionally grouped into eras. hovering or focusing a square previews it in
+// the pane; clicking pins the preview, and a second click opens the post. every
+// title is also hidden text inside its square, so browser find (⌘F) is search.
 import type { Era } from "@/lib/eras";
 import { eraRange, noteParts } from "@/lib/eras";
-import { KIND_LABEL, type Square } from "@/lib/home";
+import { KIND_LABEL, type Square, type SquareKind, type SquareYear } from "@/lib/home";
 import FeatureArt from "@/components/home/FeatureArt.astro";
 
-export interface Props {
-  eras: Era[];
+export interface IndexLink {
+  href: string;
+  label: string;
 }
 
-const { eras } = Astro.props;
-const squares = eras.flatMap(e => e.years.flatMap(y => y.squares));
+export interface Props {
+  eras?: Era[];
+  years?: SquareYear[];
+  heading?: string;
+  note?: string;
+  link?: IndexLink;
+}
+
+const { eras, years = [], heading = "Posts", note = "", link } = Astro.props;
+const squares = eras
+  ? eras.flatMap(e => e.years.flatMap(y => y.squares))
+  : years.flatMap(y => y.squares);
 const features = squares.filter(s => s.kind === "feature");
-const total = `${squares.length - features.length} posts · ${features.length} features`;
+const presentKinds = new Set<SquareKind>(squares.map(s => s.kind));
+const legendEntries = eras
+  ? Object.entries(KIND_LABEL)
+  : Object.entries(KIND_LABEL).filter(([kind]) =>
+      presentKinds.has(kind as SquareKind)
+    );
 
 // the folder name in /features/<id>/ is the art id
 const artId = (url: string) => url.split("/").filter(Boolean).at(-1) ?? "";
@@ -44,16 +60,23 @@ let index = 0;
 
 <main id="main-content" class="post-index">
   <header class="top">
-    <h1 class="heading">
-      Posts
-      <!-- <span class="count" data-count data-total={total}>{total}</span> -->
-    </h1>
+    <div class="heading-row">
+      <h1 class="heading">{heading}</h1>
+      {
+        link && (
+          <a class="index-link" href={link.href}>
+            {link.label}
+          </a>
+        )
+      }
+    </div>
+    {note && <p class="note">{note}</p>}
     <p class="hint">
       press <kbd>⌘F</kbd> / <kbd>Ctrl F</kbd>: every title is on this page
     </p>
     <ul class="legend" aria-label="Kinds of post">
       {
-        Object.entries(KIND_LABEL).map(([kind, label]) => (
+        legendEntries.map(([kind, label]) => (
           <li>
             <i class:list={["swatch", `kind-${kind}`]} />
             {label}
@@ -64,62 +87,92 @@ let index = 0;
   </header>
 
   <div class="browse">
-    <div class="eras">
-      {
-        eras.map((era, e) => (
-          <section class="era">
-            <div class="era-head">
-              <button
-                type="button"
-                class="era-toggle"
-                aria-expanded="true"
-                aria-controls={`era-${e}`}
-                aria-label={`Show or hide ${era.name}`}
-              />
-              <span class="era-title">
+    {
+      eras ? (
+        <div class="eras">
+          {eras.map((era, e) => (
+            <section class="era">
+              <div class="era-head">
                 <button
                   type="button"
-                  class="era-name"
-                  aria-expanded="false"
-                  aria-controls={`era-note-${e}`}
-                >
-                  {era.name}
-                </button>
-                <span class="era-range">{eraRange(era)}</span>
-                <p class="era-note" id={`era-note-${e}`} hidden>
-                  {noteParts(era.note).map(part =>
-                    part.href ? <a href={part.href}>{part.text}</a> : part.text
-                  )}
-                </p>
-              </span>
+                  class="era-toggle"
+                  aria-expanded="true"
+                  aria-controls={`era-${e}`}
+                  aria-label={`Show or hide ${era.name}`}
+                />
+                <span class="era-title">
+                  <button
+                    type="button"
+                    class="era-name"
+                    aria-expanded="false"
+                    aria-controls={`era-note-${e}`}
+                  >
+                    {era.name}
+                  </button>
+                  <span class="era-range">{eraRange(era)}</span>
+                  <p class="era-note" id={`era-note-${e}`} hidden>
+                    {noteParts(era.note).map(part =>
+                      part.href ? (
+                        <a href={part.href}>{part.text}</a>
+                      ) : (
+                        part.text
+                      )
+                    )}
+                  </p>
+                </span>
+              </div>
+              <div class="era-years" id={`era-${e}`}>
+                {era.years.map(({ year, squares: row }) => (
+                  <div class:list={["year", { empty: row.length === 0 }]}>
+                    <span class="year-label">{year}</span>
+                    {row.length ? (
+                      <span class="year-squares">
+                        {row.map(s => (
+                          <a
+                            href={s.url}
+                            class:list={["sq", `kind-${s.kind}`]}
+                            data-i={index++}
+                            aria-label={s.title}
+                          >
+                            <span class="sq-title">{s.title}</span>
+                          </a>
+                        ))}
+                      </span>
+                    ) : (
+                      <span class="year-none">no posts</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <div class="years">
+          {years.map(({ year, squares: row }) => (
+            <div class:list={["year", { empty: row.length === 0 }]}>
+              <span class="year-label">{year}</span>
+              {row.length ? (
+                <span class="year-squares">
+                  {row.map(s => (
+                    <a
+                      href={s.url}
+                      class:list={["sq", `kind-${s.kind}`]}
+                      data-i={index++}
+                      aria-label={s.title}
+                    >
+                      <span class="sq-title">{s.title}</span>
+                    </a>
+                  ))}
+                </span>
+              ) : (
+                <span class="year-none">no posts</span>
+              )}
             </div>
-            <div class="era-years" id={`era-${e}`}>
-              {era.years.map(({ year, squares: row }) => (
-                <div class:list={["year", { empty: row.length === 0 }]}>
-                  <span class="year-label">{year}</span>
-                  {row.length ? (
-                    <span class="year-squares">
-                      {row.map(s => (
-                        <a
-                          href={s.url}
-                          class:list={["sq", `kind-${s.kind}`]}
-                          data-i={index++}
-                          aria-label={s.title}
-                        >
-                          <span class="sq-title">{s.title}</span>
-                        </a>
-                      ))}
-                    </span>
-                  ) : (
-                    <span class="year-none">no posts</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-        ))
-      }
-    </div>
+          ))}
+        </div>
+      )
+    }
 
     <aside
       class="pane"
@@ -417,24 +470,37 @@ let index = 0;
     flex-direction: column;
     align-items: flex-start;
   }
-  .heading {
-    margin: 0;
+  .heading-row {
     display: flex;
     align-items: baseline;
     gap: 20px;
     flex-wrap: wrap;
+  }
+  .heading {
+    margin: 0;
     font-size: 48px;
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.03em;
     color: var(--fg);
   }
-  .count {
+  .index-link {
     font-family: var(--font-mono);
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: 0;
+    font-size: 15px;
     color: var(--muted);
+    border-bottom: 1px dotted var(--muted);
+    text-decoration: none;
+  }
+  .index-link:hover {
+    color: var(--accent-text);
+    border-bottom-color: var(--accent-text);
+  }
+  .note {
+    margin: 14px 0 0;
+    max-width: 60ch;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--body);
   }
 
   .hint {
@@ -483,8 +549,8 @@ let index = 0;
   .browse {
     margin-top: 48px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 38%);
-    gap: 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 46%);
+    gap: 40px;
     align-items: start;
   }
 
@@ -493,6 +559,15 @@ let index = 0;
     flex-direction: column;
     gap: 48px;
     min-width: 0;
+  }
+  .years {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .years .year {
+    grid-template-columns: 72px minmax(0, 1fr);
   }
 
   /* the dash sits over a line running down the era's years; year labels hang
@@ -517,11 +592,14 @@ let index = 0;
     padding: 0;
     background: none;
     border: 0;
-    color: var(--era);
+    color: var(--muted);
     cursor: pointer;
     font-family: var(--font-mono);
     font-size: 18px;
     line-height: 1;
+  }
+  .era-toggle:hover {
+    color: var(--fg);
   }
   .era-toggle::before {
     content: "—";
@@ -539,11 +617,15 @@ let index = 0;
     padding: 0;
     background: none;
     border: 0;
-    border-bottom: 1px dotted var(--era);
+    border-bottom: 1px dotted var(--muted);
     font-family: var(--font-mono);
     font-size: 17px;
-    color: var(--era);
+    color: var(--fg);
     cursor: pointer;
+  }
+  .era-name:hover {
+    color: var(--accent-text);
+    border-bottom-color: var(--accent-text);
   }
   .era-toggle:focus-visible,
   .era-name:focus-visible {
@@ -566,7 +648,7 @@ let index = 0;
     box-sizing: border-box;
     background: var(--surface);
     border: 1px solid var(--border-strong);
-    border-top: 3px solid var(--era);
+    border-top: 2px solid var(--accent);
     font-size: 18px;
     line-height: 1.5;
     color: var(--fg);
@@ -585,7 +667,7 @@ let index = 0;
   .era-years {
     margin-left: 10px;
     padding-left: 30px;
-    border-left: 1px solid var(--era);
+    border-left: 1px solid var(--border-strong);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -684,8 +766,8 @@ let index = 0;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 40px 44px;
+    gap: 16px;
+    padding: 32px 36px;
     background: var(--surface);
     border: 1px solid var(--border);
   }
@@ -735,16 +817,16 @@ let index = 0;
   .pane-title {
     margin: 0;
     padding-right: 48px;
-    font-size: 38px;
+    font-size: 26px;
     font-weight: 600;
-    line-height: 1.12;
+    line-height: 1.2;
     letter-spacing: -0.02em;
     color: var(--fg);
     text-wrap: pretty;
   }
   .pane-question {
     margin: 0;
-    font-size: 22px;
+    font-size: 18px;
     line-height: 1.4;
     color: var(--fg);
   }
@@ -758,7 +840,7 @@ let index = 0;
     margin: 0;
     font-family: var(--font-quote);
     font-style: italic;
-    font-size: 26px;
+    font-size: 20px;
     line-height: 1.35;
     color: var(--fg);
   }
@@ -766,8 +848,8 @@ let index = 0;
      <!-- more -->, which can run for paragraphs; four lines is a preview */
   .pane-excerpt {
     margin: 0;
-    font-size: 19px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.55;
     color: var(--body);
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -800,13 +882,14 @@ let index = 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .pane-inside :global(li) {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: baseline;
-    font-size: 19px;
+    font-size: 15px;
+    line-height: 1.4;
     color: var(--body);
   }
   .pane-inside :global(li)::before {
@@ -824,10 +907,10 @@ let index = 0;
     margin-top: 4px;
   }
   .pane-cta {
-    padding: 14px 24px;
+    padding: 10px 18px;
     border: 1px solid var(--accent);
     font-family: var(--font-mono);
-    font-size: 17px;
+    font-size: 15px;
     color: var(--fg);
   }
   .pane-cta:hover {
@@ -865,6 +948,9 @@ let index = 0;
     .year {
       grid-template-columns: calc(var(--rail) - 25px) minmax(0, 1fr);
     }
+    .years .year {
+      grid-template-columns: 60px minmax(0, 1fr);
+    }
     .pane {
       position: fixed;
       inset: auto 0 0 0;
@@ -878,7 +964,7 @@ let index = 0;
       display: none;
     }
     .pane-title {
-      font-size: 28px;
+      font-size: 22px;
     }
     .pane-close {
       top: 16px;

@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A lunchtime trig sketch trying to trace the perimeter of a square."
 ---
 
 ![square_trace](/uploads/2009/03/square_trace.png "square_trace")

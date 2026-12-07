@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: notes
+excerpt: "Quick notes on four tools catching my eye in 2012: Zeus, Fish, YADR, and Prezto."
 ---
 
 Wow, how can anyone keep up?

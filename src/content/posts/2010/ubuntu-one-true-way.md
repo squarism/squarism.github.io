@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "An outdated Ubuntu 10.04 dev box setup list."
 ---
 
 **Outdated post. I have a One True Way Guide here**

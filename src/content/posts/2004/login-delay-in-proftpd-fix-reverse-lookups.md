@@ -4,8 +4,10 @@ description: "So you've tried everything to get rid of the login delay to ProFTP
 date: 2004-01-16T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Fixing ProFTPd login delays by turning off reverse DNS and ident lookups."
 ---
 
 So you've tried everything to get rid of the login delay to ProFTPd.  You've configured ProFTPd over and over again but it still doesn't work?!  You're not running ProFTPd in standalone mode and you've come to the end of your rope right!?!?  "What is causing the login delay?!" you ask in vain, brandishing your cold and bitter fist to the storm clouds ...

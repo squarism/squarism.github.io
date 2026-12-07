@@ -3,8 +3,10 @@ title: "Fink on OSX"
 date: 2007-05-12T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Switching from DarwinPorts to Fink on OS X to install Lua."
 ---
 
 I wanted lua installed on my Mac for some gamedev tests ... darwinports didn't give me a warm fuzzy.  In uninstalled DarwinPorts with:

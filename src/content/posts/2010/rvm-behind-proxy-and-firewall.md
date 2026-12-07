@@ -4,8 +4,10 @@ description: "Firefox worked, gem install worked, elinks worked and even curl wo
 date: 2010-11-05T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Installing RVM behind a firewall that blocks git:// URLs."
 ---
 
 Firefox worked, gem install worked, elinks worked and even curl worked.  So why isn't [RVM](http://rvm.beginrescueend.com/) able to update?

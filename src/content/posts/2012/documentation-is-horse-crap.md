@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "An old rant on why forced documentation gets you a document, not guarantees."
 ---
 
 _this post is old and a rant ..._

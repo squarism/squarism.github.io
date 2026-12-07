@@ -5,6 +5,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: essay
+excerpt: "A metaphor for hobbies and communities whose fun is impossible to explain to outsiders."
 ---
 
 ![trench outside](/uploads/2016/trench_outside.png)

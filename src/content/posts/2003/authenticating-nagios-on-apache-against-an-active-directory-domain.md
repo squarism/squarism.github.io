@@ -4,8 +4,10 @@ description: "In a world of multiple systems, a person wants to avoid unnecessar
 date: 2003-03-04T00:00:00.000Z
 author: "SQUARISM"
 draft: false
+archived: true
 tags: ["blog"]
 kind: fix
+excerpt: "Putting Nagios behind Apache 1.3 LDAP auth against Active Directory."
 ---
 
 In a world of multiple systems, a person wants to avoid unnecessary logins.  I ran into the problem of setting up a web application where I didn't want to create an new set of usernames and passwords for people.  A single sign on (SSO) environment was not available, so I investigated authenticating Apache against an Active Directory domain.

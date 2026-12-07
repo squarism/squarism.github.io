@@ -6,6 +6,7 @@ author: "SQUARISM"
 draft: false
 tags: ["blog"]
 kind: build
+excerpt: "A quick Processing tween test before starting my elevator sim (demo lost)."
 ---
 
 ![tweentest](/uploads/2009/04/tweentest.png "tweentest")
