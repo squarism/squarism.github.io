@@ -6,7 +6,7 @@ draft: false
 tags: ["blog", "ai"]
 kind: notes
 pull: "I have reservations about talking about AI here."
-excerpt: "It's not an era of only AI posts but I have stuff to say.  There's a person still here."
+excerpt: "It's not an era of only AI posts but I have stuff to say.  There's still a person here."
 featured: true
 ---
 
@@ -22,7 +22,7 @@ But before I do, I need to say:
 
 > My written voice on here will never be an AI voice.
 
-The tooling already is AI written.  I've always been writing inside the `<textarea>` or later markdown.  The blog has always been writing inside that box.  I didn't read Jekyll's source code and I didn't write Wordpress or Movable type.  Those things were generators.  So, for a blog, it's the same kind of thing to me because I'm generating the generator.  There is more active and complex components in here but it's different than an app or a project to me.
+The tooling already is AI written.  I've always been writing inside the `<textarea>` or later markdown.  The blog has always been writing inside that box.  I didn't read Jekyll's source code and I didn't write Wordpress or Movable Type.  Those things were generators.  So, for a blog, it's the same kind of thing to me because I'm generating the generator.  There is more active and complex components in here but it's different than an app or a project to me.
 
 So, there are two parts: writing and the tooling.
 
@@ -38,4 +38,4 @@ So now the [posts page](/posts) has dividers and not just years.
 
 <img alt="Blog Eras" style="width: 100%; margin: auto;" src="/uploads/2026/ai_era.jpg" />
 
-It's not an era of only AI posts.  It's more like: _I don't know what else to do to fight Dead Internet Theory than bake my successes and thoughts into a long form place_.  It's what I did before.  There's a person still here.
+It's not an era of only AI posts.  It's more like: _I don't know what else to do to fight Dead Internet Theory than bake my successes and thoughts into a long form place_.  It's what I did before.  There's still a person here.
