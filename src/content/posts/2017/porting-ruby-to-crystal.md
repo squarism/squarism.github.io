@@ -57,7 +57,7 @@ I'll show otherwise later.
 
 So if I make a hello world CLI in Ruby called `utility`, how do I share it?
 
-```
+```text wide
 +----------------------------------------------+   +----------------------------------------------+
 |      Ruby Program I Want To Share            |   |      Binary Program I Want To Share          |
 +----------------------------------------------+   +----------------------------------------------+

@@ -95,7 +95,7 @@ question to me anymore (time) and the tech landscape has changed (time). I
 have blog posts with the date of the post and no other information for this
 reason.
 
-```text
+```text wide
      │   ┌───────────────────────────────┐
      │   │┌──────────────────────────────┴─┐    uses  ┌───────────────────────────┐
      │   └┤ Git History You Think You Have │─────────▶│libssl version: vulnerable │

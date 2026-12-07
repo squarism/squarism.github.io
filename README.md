@@ -167,6 +167,48 @@ draft: false
 ---
 ```
 
+## Writing Helpers & Custom Syntax
+
+Helpers, fence modifiers, and markup patterns available when writing posts (plain `.md` unless noted):
+
+### Wide code blocks / ASCII diagrams
+
+Normal code blocks stay inside the 720px post column and scroll horizontally when a line overflows. Add `wide` to the fence info string to let a block (like an ASCII diagram) expand centered past the column up to 980px (`src/utils/transformers/wideCode.ts`, `pre.wide-code` in `src/styles/typography.css`):
+
+````markdown
+```text wide
++-------------+     +-------------+
+| wide box    | --> | wide box    |
++-------------+     +-------------+
+```
+````
+
+### Code block filenames
+
+Add `file="..."` to a code fence to render a filename badge above the block (`src/utils/transformers/fileName.ts`):
+
+````markdown
+```ts file="src/config.ts"
+export const SITE = { title: "SQUARISM" };
+```
+````
+
+### Code diffs & line highlights
+
+Shiki notation transformers are enabled in `astro.config.ts`:
+
+- `// [!code ++]` / `// [!code --]` — diff add/remove line
+- `// [!code highlight]` — highlight a line
+- `// [!code word:foo]` — highlight a word
+
+### Right-floated diagram
+
+Wrap a small ASCII diagram or code block in `<div class="float-right-diagram">` so prose wraps around it on desktop (collapses to full width below 700px).
+
+### Dark-mode image inversion
+
+Add `class="invert-dark"` to an `<img>` (e.g. black-on-transparent diagrams) to invert it in dark mode.
+
 ## Configuration
 
 Key settings in `src/config.ts`:

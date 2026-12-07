@@ -152,7 +152,7 @@ or experience lead you that way.
 
 #### Exercise 1: Copy all the data you have as if writes don't happen that much
 
-```text
+```text wide
    ┌────────┐  ┌─────────┐    ┌─────────────────────┐      ┌─────────────┐
    │  9pm   │  │   db    │───▶│   export / import   │─────▶│new DB       │
    └────────┘  └─────────┘    └─────────────────────┘      └─────────────┘
@@ -173,7 +173,7 @@ It lets someone add a new todo item. This could happen with curl or a client you
 Now that you have a client that can add todo items, have your writing client loop and create dummy todo items.
 While your client is periodically and continuously adding random todo items, think about how you can change databases live. The new database could be a different database name in mysql or a different daemon entirely. This is pretty tricky to think about so I made a diagram.
 
-```text
+```text wide
                                                             ┌───────┐      ┌───────┐
                                                             │  Old  │      │  New  │
                                                             └───────┘      └───────┘

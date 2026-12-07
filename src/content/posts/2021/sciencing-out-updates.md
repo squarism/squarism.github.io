@@ -8,7 +8,9 @@ excerpt: "Treat big upgrades as an experiment."
 kind: essay
 ---
 
-During a project's life, the minimum amount of change you will encounter is from security updates sources. There are many sources of change. If you are going to switch versions, bump a package, try a new framework version or port to a new language version that is a big lift; the least you could do for yourself is make it less stressful. I'm going to describe a nice workflow for the simpler versions of this situation.
+<em>Updated: Originally written for Poetry and asdf; updated for uv and mise.</em>
+
+During a project's life, the minimum amount of change you will encounter is from security updates. There are many sources of change. If you are going to switch versions, bump a package, try a new framework version or port to a new language version that is a big lift; the least you could do for yourself is make it less stressful. I'm going to describe a nice workflow for the simpler versions of this situation.
 
 <!-- more -->
 
@@ -19,26 +21,26 @@ I'm using python as an example just to highlight some tooling but this is not py
 There's a workflow around updates that I wish I could write on the moon. Given ~90% code coverage and lots of confidence in the test suite, here's how I would update a project in a major way (say moving from like python2 to python3 or updating Django by a major version).
 
 ```bash
-git checkout -b python3_update
-asdf local python 3.9.6 # asdf is an "every language" version manager
-poetry run task test # invoke pytest
+git checkout -b python_update
+# mise is an "every language" version manager
+mise use python@3.13
+uv run pytest
 # note errors
 # let's say requests throws an error
-poetry update requests
-poetry run task test # invoke pytest again
+uv lock --upgrade-package requests
+uv run pytest
 # keep iterating, you have a list of stacktraces at this point
 # work the list
 
 # on test suite pass, commit the change for python
-# remove .tool-versions if `asdf local` created one
-# edit pyproject.toml (upcoming PEP that poetry already uses) to require 3.9.6
-# commit everything (this should be package changes in your deps and lock file and the pyproject python version)
+# edit pyproject.toml to set requires-python = ">=3.13"
+# commit everything (mise.toml, pyproject.toml, and uv.lock)
 ```
 
 Now the effect of this is:
 
-- You can open an MR with all the code and all the change that represents moving from python2 -> python3
-- The person reviewing can replicate by doing `poetry install` and will receive an error message saying "you need 3.9.6" etc
+- You can open an MR with all the code and all the change that represents moving to a new Python version
+- The person reviewing can replicate by doing `uv sync` (and `uv` / `mise` handles the pinned Python version automatically)
 - The reviewer has a better time, new hires / project members have a better time
 - The best part of this is ... it's a branch for a major change. Minimal worry and then less stress. It's an experiment and a commit. CI reuses it.
 - This same workflow can work to update django or flask or something huge and _you have a list to work on_
@@ -59,7 +61,7 @@ When we measure our code for defects in the environment that includes updated pa
 ### Dependencies
 
 Our project's dependencies are managed by a human-editable project file and a machine usable lock file.
-The dependency file is `pyproject.toml` and the lock file is `poetry.lock`. There are other tools but they follow this pattern.
+The dependency file is `pyproject.toml` and the lock file is `uv.lock`. There are other tools but they follow this pattern.
 
 1. You edit the dependency file with what you want
 2. You run an explicit update and the dependency tree is resolved (hopefully, this is not guaranteed)
@@ -69,23 +71,23 @@ The dependency file is `pyproject.toml` and the lock file is `poetry.lock`. Ther
 ### Language Runtime
 
 Dynamic languages need a runtime or [really a development environment](/posts/porting-ruby-to-crystal/) (unfortunately).
-Poetry has a section for this:
+`pyproject.toml` has a standard section for this that [uv](https://docs.astral.sh/uv/) reads directly:
 
 ```toml
-[tool.poetry.dependencies]
-python = "^3.9.6"
+[project]
+requires-python = ">=3.13"
 ```
 
-Using requirements.txt won't get you this. There's also sort of a different take on this with `.tool-versions` and [asdf](https://github.com/asdf-vm/asdf) which will switch versions for you automatically. You can drop a file in your project declaring what you want. Your shell or language manager might pick up on this file so you aren't activating and deactivating.
+Using requirements.txt won't get you this. There's also sort of a different take on this with `mise.toml` (or `.python-version`) and [mise](https://mise.jdx.dev/) which will switch versions for you automatically. You can drop a file in your project declaring what you want. Your shell or language manager picks up on this file so you aren't activating and deactivating.
 
-The downsize of not setting your runtime or your packages in a more permanent way is that all commands you would run are prefixed with `poetry run`.
+The downside of not setting your runtime or your packages in a more permanent way is that all commands you would run are prefixed with `uv run`.
 Some people find this really annoying. They might find this so annoying that they bail on the entire idea. I have a few workarounds:
 
-1. Make an alias. In fish, when I type `pr` it autoexpands to `poetry run`.
+1. Make an alias. In fish, when I type `ur` it autoexpands to `uv run`.
 2. Use long running commands like test watches or http servers.
 3. Get used to it? 😐 Many other languages have prefixes: `yarn run foo` and `cargo foo` and `bundle exec foo` and others
 4. If you have an app, make a bin dir full of helper scripts. You probably want these anyway instead of README blocks.
-5. If you embrace prefixes, you can use [taskipy](https://github.com/illBeRoy/taskipy) and get `poetry run task foo`, stay in python and avoid Makefiles.
+5. If you embrace prefixes, you can define tasks in `mise.toml` and get `mise run foo`, or use [taskipy](https://github.com/illBeRoy/taskipy) with `uv run`, and avoid Makefiles.
 
 ### Git Branches
 
