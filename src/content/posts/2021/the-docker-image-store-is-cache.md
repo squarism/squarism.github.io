@@ -6,7 +6,6 @@ draft: false
 tags: ["blog"]
 excerpt: "Dealing with cache invalidation is hard, thinking of Docker this way helps frame why there are few answers."
 kind: essay
-question: "When is it safe to delete a Docker image?"
 pull: "docker images are a cache like any other cache."
 ---
 

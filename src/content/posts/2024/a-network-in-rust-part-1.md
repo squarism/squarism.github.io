@@ -8,7 +8,6 @@ excerpt: "Taking the magic out of networking by modeling it in Rust, starting wi
 kind: build
 series: "A Network in Rust"
 seriesOrder: 1
-question: "What actually happens when box1 pings box2?"
 pull: "These are the networking layers stacked, like envelopes containing envelopes."
 ---
 

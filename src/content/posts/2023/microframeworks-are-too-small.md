@@ -6,7 +6,6 @@ draft: false
 tags: ["blog"]
 excerpt: "A small README hides when a microframework falls apart."
 kind: essay
-question: "Why do microframeworks get tedious once you add a database?"
 pull: "It’s not A database, it’s THE database."
 ---
 

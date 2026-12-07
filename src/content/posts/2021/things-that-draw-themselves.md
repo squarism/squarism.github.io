@@ -6,7 +6,6 @@ draft: false
 tags: ["blog"]
 excerpt: "Give objects a draw method, even in a CLI and good things happen."
 kind: build
-question: "How do you keep CLI output from tangling with logic?"
 pull: "Things that draw themselves end up being very clean objects."
 ---
 

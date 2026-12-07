@@ -6,7 +6,6 @@ draft: false
 tags: ["blog"]
 excerpt: "Ruby already went through what Python is going through, we might as well learn from it."
 kind: essay
-question: "What can Python’s move to Poetry learn from Ruby?"
 pull: "The Poetry transition is the Bundler transition, we already went through this."
 ---
 

@@ -7,10 +7,10 @@ const square = (title: string): Square => ({
   url: `/posts/${title}/`,
   kind: "notes",
   year: 0,
-  question: "",
   pull: "",
   summary: "",
   excerpt: "",
+  description: "",
   inside: [],
   minutes: 1,
 });

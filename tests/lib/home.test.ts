@@ -1,13 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Feature, Post } from "@/types/content";
-import { getHomeFeatures, getHomePosts, getSeriesParts } from "@/lib/home";
+import {
+  getFeaturedCards,
+  getHomeFeatures,
+  getHomePosts,
+  getSeriesParts,
+} from "@/lib/home";
 
 vi.mock("astro:content", () => ({ getCollection: vi.fn() }));
 
 const post = (over: {
   id: string;
   date?: string;
-  pinned?: boolean;
+  featured?: boolean;
   series?: string;
   seriesOrder?: number;
 }): Post =>
@@ -20,52 +25,87 @@ const post = (over: {
       tags: [],
       author: "me",
       kind: "essay",
-      pinned: over.pinned ?? false,
+      featured: over.featured ?? false,
       series: over.series,
       seriesOrder: over.seriesOrder,
     },
   }) as unknown as Post;
 
-const feature = (over: { id: string; pinned?: boolean }): Feature =>
+const feature = (over: {
+  id: string;
+  date?: string;
+  featured?: boolean;
+}): Feature =>
   ({
     id: over.id,
     collection: "features",
     data: {
       title: over.id,
       description: over.id,
-      date: new Date("2024-01-01"),
+      date: new Date(over.date ?? "2024-01-01"),
       tags: [],
       author: "me",
-      pinned: over.pinned ?? false,
+      featured: over.featured ?? false,
     },
   }) as unknown as Feature;
 
-describe("getHomeFeatures", () => {
-  it("puts pinned features first and caps at the limit", () => {
+describe("getFeaturedCards", () => {
+  it("shows only explicitly featured posts and features newest first", () => {
     const features = [
-      feature({ id: "a" }),
-      feature({ id: "b", pinned: true }),
-      feature({ id: "c" }),
-      feature({ id: "d" }),
+      feature({ id: "sim-a", date: "2026-09-01", featured: true }),
+      feature({ id: "sim-b", date: "2026-08-01" }),
+      feature({ id: "sim-c", date: "2026-07-01" }),
     ];
-    expect(getHomeFeatures(features, 3).map(f => f.id)).toEqual(["b", "a", "c"]);
+    const posts = [
+      post({ id: "post-featured", date: "2026-10-01", featured: true }),
+      post({ id: "post-plain", date: "2026-11-01" }),
+    ];
+    const cards = getFeaturedCards(posts, features, 3);
+    expect(cards.map(c => c.id)).toEqual(["post-featured", "sim-a"]);
+    expect(cards.map(c => c.source)).toEqual(["post", "feature"]);
+  });
+
+  it("falls back to newest features when nothing is explicitly featured", () => {
+    const features = [
+      feature({ id: "sim-a" }),
+      feature({ id: "sim-b" }),
+      feature({ id: "sim-c" }),
+      feature({ id: "sim-d" }),
+    ];
+    expect(getFeaturedCards([], features, 3).map(c => c.id)).toEqual([
+      "sim-a",
+      "sim-b",
+      "sim-c",
+    ]);
   });
 });
 
-describe("getHomePosts", () => {
-  it("excludes series posts, puts pinned first, and caps at the limit", () => {
+describe("getHomePosts and getHomeFeatures", () => {
+  it("excludes series posts and already-featured posts from Writing", () => {
     const posts = [
       post({ id: "series-part", series: "A Network in Rust" }),
+      post({ id: "featured-post", featured: true }),
       post({ id: "newest" }),
       post({ id: "second" }),
-      post({ id: "older-pinned", pinned: true }),
       post({ id: "third" }),
+      post({ id: "fourth" }),
     ];
-    expect(getHomePosts(posts, 3).map(p => p.id)).toEqual([
-      "older-pinned",
+    expect(getHomePosts(posts, new Set(["featured-post"]), 3).map(p => p.id)).toEqual([
       "newest",
       "second",
+      "third",
     ]);
+  });
+
+  it("excludes already-featured features from the bottom Features band", () => {
+    const features = [
+      feature({ id: "downtime", featured: true }),
+      feature({ id: "database-migration" }),
+      feature({ id: "raid" }),
+    ];
+    expect(
+      getHomeFeatures(features, new Set(["downtime"]), 3).map(f => f.id)
+    ).toEqual(["database-migration", "raid"]);
   });
 });
 

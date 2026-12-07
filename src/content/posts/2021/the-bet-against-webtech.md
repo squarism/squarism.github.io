@@ -6,7 +6,6 @@ draft: false
 tags: ["blog"]
 excerpt: "Betting against web tech has lost every time."
 kind: essay
-question: "Is betting against the web a good bet?"
 pull: "The web platform is the largest there is."
 ---
 

@@ -5,9 +5,9 @@ author: "SQUARISM"
 draft: false
 tags: ["blog", "ai"]
 kind: notes
-question: "Has this blog changed?"
 pull: "I have reservations about talking about AI here."
-excerpt: "AI writes the site tooling now, never the prose, and the archive gets era dividers."
+excerpt: "It's not an era of only AI posts but I have stuff to say.  There's a person still here."
+featured: true
 ---
 
 I have hesitated on starting an AI tag on this blog for multiple reasons.  I've been writing this since 2003

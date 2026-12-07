@@ -8,7 +8,6 @@ tags: ["blog"]
 kind: build
 series: "A Network in Rust"
 seriesOrder: 3
-question: "What actually happens when box1 pings box2?"
 pull: "These are the networking layers stacked, like envelopes containing envelopes."
 ---
 

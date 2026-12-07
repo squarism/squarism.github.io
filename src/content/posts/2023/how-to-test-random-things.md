@@ -6,7 +6,6 @@ draft: false
 tags: ["blog"]
 excerpt: "Most developers don't test random number generators."
 kind: build
-question: "How do you test code that is supposed to be random?"
 pull: "I barely understand evaluations and certainly have not designed one."
 ---
 

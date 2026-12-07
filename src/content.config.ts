@@ -26,16 +26,15 @@ const posts = defineCollection({
       timezone: z.string().optional(),
       // old urls for this post, see src/lib/redirects.ts
       aliases: z.array(z.string()).default([]),
-      // home page map. kind colours the square; question and pull fill the
-      // preview and big tiles. see src/lib/home-map.ts for the decay rule
+      // /posts square colour and preview text; featured promotes a post into
+      // the top Featured band on the home page
       kind: z.enum(["build", "essay", "argument", "notes", "fix"]).default("notes"),
       series: z.string().optional(),
       // optional explicit order within a series; falls back to date ascending
       seriesOrder: z.number().int().optional(),
-      question: z.string().optional(),
+      // optional pulled quote for Featured cards and /posts preview
       pull: z.string().optional(),
-      weight: z.number().positive().optional(),
-      pinned: z.boolean().default(false),
+      featured: z.boolean().default(false),
     }),
 });
 
@@ -117,8 +116,9 @@ const features = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      // one or two sentences. the standfirst under the headline, the card text
-      // on /features and the home page, and the page description
+      // one-line hook for home cards and /posts preview
+      excerpt: z.string().optional(),
+      // fuller standfirst under the headline on /features and below the art in /posts
       description: z.string(),
       date: z.date(),
       updated: z.date().optional().nullable(),
@@ -129,11 +129,8 @@ const features = defineCollection({
       // lower numbers list first; features without one follow, newest first
       order: z.number().int().optional(),
       draft: z.boolean().optional(),
-      // home page map, same meaning as on posts
-      question: z.string().optional(),
-      pull: z.string().optional(),
-      weight: z.number().positive().optional(),
-      pinned: z.boolean().default(false),
+      // home page Featured band
+      featured: z.boolean().default(false),
     }),
 });
 

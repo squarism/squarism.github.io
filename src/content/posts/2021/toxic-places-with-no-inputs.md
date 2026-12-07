@@ -6,7 +6,6 @@ draft: false
 tags: ["blog"]
 excerpt: "A post about dying communities."
 kind: essay
-question: "What happens to a community that stops getting new input?"
 pull: "Without input, things stew and ferment."
 ---
 

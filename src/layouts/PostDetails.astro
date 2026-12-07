@@ -26,6 +26,7 @@ const {
   title,
   author,
   description,
+  excerpt,
   ogImage: initOgImage,
   canonicalURL,
   date,
@@ -52,7 +53,7 @@ const ogImage = ogImageUrl
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
   author,
-  description,
+  description: description ?? excerpt,
   date,
   modDatetime: updated ?? null,
   canonicalURL,

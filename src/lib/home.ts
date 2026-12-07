@@ -1,18 +1,8 @@
-// what the home page shows, gathered from the collections at build time:
-// the decaying map, every post as squares with a preview, and series. the
-// weighing itself lives in ./home-map.ts.
+// what the home page and /posts show, gathered from the collections at build
+// time: featured cards, writing, series, and every post/feature as squares.
 import type { Feature, Post } from "@/types/content";
 import { getPostUrl } from "./posts";
 import { getFeatureUrl } from "./features";
-import {
-  ARCHIVE_WEIGHT,
-  BASE_WEIGHT,
-  decay,
-  layoutMap,
-  type MapEntry,
-  type Tile,
-  type WeighedEntry,
-} from "./home-map";
 import { getHeroExcerpt } from "@/utils/excerpt";
 import { firstParagraph, h2Outline, readingMinutes } from "@/utils/postText";
 
@@ -23,16 +13,17 @@ export interface Square {
   url: string;
   kind: SquareKind;
   year: number;
-  question: string;
   pull: string;
   summary: string;
-  // hand-written only (frontmatter or above <!-- more -->), never scraped
+  // one-line hook/summary shown right under the title
   excerpt: string;
+  // optional fuller standfirst shown below feature art
+  description: string;
   inside: string[];
   minutes: number;
 }
 
-// each kind's name, on the /posts legend and preview and on the home map
+// each kind's name, on the /posts legend and preview and on the home page
 export const KIND_LABEL: Record<SquareKind, string> = {
   feature: "features",
   series: "series",
@@ -51,6 +42,19 @@ export interface SquareYear {
 export interface Series {
   name: string;
   parts: Post[];
+}
+
+export interface FeaturedCard {
+  id: string;
+  source: "feature" | "post";
+  kind: SquareKind;
+  label: string;
+  title: string;
+  url: string;
+  summary: string;
+  pull: string;
+  art: string;
+  date: Date;
 }
 
 const bySeriesOrder = (a: Post, b: Post) => {
@@ -77,107 +81,75 @@ export function getSeries(posts: Post[]): Series[] {
     .sort((a, b) => latest(b).getTime() - latest(a).getTime());
 }
 
-// home page features: pinned first, then getFeatures() order (order asc, newest first)
-export function getHomeFeatures(features: Feature[], limit = 3): Feature[] {
-  const pinned = features.filter(f => f.data.pinned);
-  const rest = features.filter(f => !f.data.pinned);
-  return [...pinned, ...rest].slice(0, limit);
-}
-
-// home page writing: loose active posts only (series live in their own band),
-// pinned first, then newest first
-export function getHomePosts(posts: Post[], limit = 6): Post[] {
-  const loose = posts.filter(p => !p.data.series);
-  const pinned = loose.filter(p => p.data.pinned);
-  const rest = loose.filter(p => !p.data.pinned);
-  return [...pinned, ...rest].slice(0, limit);
-}
-
 const latest = (series: Series): Date => series.parts.at(-1)!.data.date;
 
-function postEntry(post: Post): MapEntry {
+function featureCard(feature: Feature): FeaturedCard {
   return {
-    id: post.id,
-    title: post.data.title,
-    url: getPostUrl(post),
-    kind: post.data.kind,
-    date: post.data.date,
-    base: post.data.weight ?? BASE_WEIGHT.post,
-    pinned: post.data.pinned,
-    question: post.data.question,
-    pull: post.data.pull,
-  };
-}
-
-// one tile for the whole series, dated by its newest part and speaking with
-// the newest part's words
-function seriesEntry(series: Series): MapEntry {
-  const newest = series.parts.at(-1)!;
-  const weights = series.parts.map(p => p.data.weight ?? BASE_WEIGHT.series);
-  return {
-    id: `series:${series.name}`,
-    title: series.name,
-    url: getPostUrl(newest),
-    kind: "series",
-    date: newest.data.date,
-    base: Math.max(...weights),
-    pinned: series.parts.some(p => p.data.pinned),
-    question: newest.data.question,
-    pull: [...series.parts].reverse().find(p => p.data.pull)?.data.pull,
-    meta: "series",
-    parts: series.parts.map(p => ({
-      title: p.data.title,
-      url: getPostUrl(p),
-      question: p.data.question ?? "",
-      pull: p.data.pull ?? "",
-      summary: getHeroExcerpt(p) || firstParagraph(p.body ?? ""),
-    })),
-  };
-}
-
-function featureEntry(feature: Feature): MapEntry {
-  return {
-    id: `feature:${feature.id}`,
+    id: feature.id,
+    source: "feature",
+    kind: "feature",
+    label: "interactive lab",
     title: feature.data.title,
     url: getFeatureUrl(feature),
-    kind: "feature",
-    date: feature.data.date,
-    base: feature.data.weight ?? BASE_WEIGHT.feature,
-    pinned: feature.data.pinned,
-    question: feature.data.question,
-    pull: feature.data.pull,
+    summary: feature.data.excerpt ?? feature.data.description,
+    pull: "",
     art: feature.id,
+    date: feature.data.updated ?? feature.data.date,
   };
 }
 
-export interface HomeMap {
-  tiles: Tile[];
-  dropped: number;
+function postCard(post: Post): FeaturedCard {
+  const kind: SquareKind = post.data.series ? "series" : post.data.kind;
+  return {
+    id: post.id,
+    source: "post",
+    kind,
+    label: KIND_LABEL[kind],
+    title: post.data.title,
+    url: getPostUrl(post),
+    summary: getHeroExcerpt(post),
+    pull: post.data.pull ?? "",
+    art: "",
+    date: post.data.updated ?? post.data.date,
+  };
 }
 
-export function buildMap(posts: Post[], features: Feature[]): HomeMap {
-  const series = getSeries(posts);
-  const loose = posts.filter(p => !p.data.series);
-  const { live, dropped } = decay([
-    ...features.map(featureEntry),
-    ...series.map(seriesEntry),
-    ...loose.map(postEntry),
-  ]);
+// top Featured band: items explicitly marked `featured: true` across features
+// and posts (newest first, up to limit). if nothing is marked, falls back to
+// the newest features so the top band is never empty.
+export function getFeaturedCards(
+  posts: Post[],
+  features: Feature[],
+  limit = 3
+): FeaturedCard[] {
+  const chosen = [
+    ...features.filter(f => f.data.featured).map(featureCard),
+    ...posts.filter(p => p.data.featured).map(postCard),
+  ].sort((a, b) => b.date.getTime() - a.date.getTime());
 
-  const archive: WeighedEntry = {
-    id: "archive",
-    title: `the ${posts.length} long archive →`,
-    url: "/posts/",
-    kind: "archive",
-    date: new Date(0),
-    base: ARCHIVE_WEIGHT,
-    pinned: true,
-    weight: ARCHIVE_WEIGHT,
-    meta: "posts decay off this map to",
-  };
+  if (chosen.length > 0) return chosen.slice(0, limit);
+  return features.slice(0, limit).map(featureCard);
+}
 
-  const weighed = [...live, archive].sort((a, b) => b.weight - a.weight);
-  return { tiles: layoutMap(weighed), dropped };
+// home page writing: loose active posts only (series live beside it, featured
+// posts live in the top band), newest first
+export function getHomePosts(
+  posts: Post[],
+  excludeIds: ReadonlySet<string> = new Set(),
+  limit = 6
+): Post[] {
+  return posts
+    .filter(p => !p.data.series && !excludeIds.has(p.id))
+    .slice(0, limit);
+}
+
+// bottom Features band: up to limit features not already shown in Featured
+export function getHomeFeatures(
+  features: Feature[],
+  excludeIds: ReadonlySet<string> = new Set(),
+  limit = 3
+): Feature[] {
+  return features.filter(f => !excludeIds.has(f.id)).slice(0, limit);
 }
 
 function postSquare(post: Post): Square {
@@ -187,25 +159,26 @@ function postSquare(post: Post): Square {
     url: getPostUrl(post),
     kind: post.data.series ? "series" : post.data.kind,
     year: post.data.date.getUTCFullYear(),
-    question: post.data.question ?? "",
     pull: post.data.pull ?? "",
     summary: getHeroExcerpt(post) || firstParagraph(body),
     excerpt: getHeroExcerpt(post),
+    description: "",
     inside: h2Outline(body),
     minutes: readingMinutes(body),
   };
 }
 
 function featureSquare(feature: Feature): Square {
+  const excerpt = feature.data.excerpt ?? feature.data.description;
   return {
     title: feature.data.title,
     url: getFeatureUrl(feature),
     kind: "feature",
     year: feature.data.date.getUTCFullYear(),
-    question: feature.data.question ?? "",
-    pull: feature.data.pull ?? "",
-    summary: feature.data.description,
-    excerpt: feature.data.description,
+    pull: "",
+    summary: excerpt,
+    excerpt,
+    description: feature.data.excerpt ? feature.data.description : "",
     inside: h2Outline(feature.body ?? ""),
     minutes: 0,
   };

@@ -8,7 +8,6 @@ excerpt: "Modeling IP addresses, subnet math, ARP and Ethernet frames on the way
 kind: build
 series: "A Network in Rust"
 seriesOrder: 2
-question: "What actually happens when box1 pings box2?"
 pull: "These are the networking layers stacked, like envelopes containing envelopes."
 ---
 
