@@ -1,0 +1,74 @@
+---
+// two code blocks (or snippets) side-by-side via `left` and `right` named slots.
+// expands to 940px by default so side-by-side code stays readable; stacks on narrow screens.
+export interface Props {
+  leftTitle?: string;
+  rightTitle?: string;
+  wide?: boolean;
+}
+
+const { leftTitle, rightTitle, wide = true } = Astro.props;
+---
+
+<div class:list={["prose-codepair", { wide }]}>
+  <div class="col">
+    {leftTitle && <span class="col-label">{leftTitle}</span>}
+    <div class="col-body">
+      <slot name="left" />
+    </div>
+  </div>
+  <div class="col">
+    {rightTitle && <span class="col-label">{rightTitle}</span>}
+    <div class="col-body">
+      <slot name="right" />
+    </div>
+  </div>
+</div>
+
+<style>
+  .prose-codepair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 2rem 0;
+    clear: both;
+  }
+  .prose-codepair.wide {
+    width: min(940px, calc(100vw - 48px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .col-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .col-body {
+    min-width: 0;
+  }
+  .col-body :global(pre) {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    left: auto;
+    transform: none;
+  }
+  @media (max-width: 760px) {
+    .prose-codepair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .prose-codepair.wide {
+      width: 100%;
+      left: auto;
+      transform: none;
+    }
+  }
+</style>

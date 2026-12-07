@@ -7,14 +7,10 @@ tags: ["blog"]
 excerpt: "Modeling IP addresses, subnet math, ARP and Ethernet frames on the way to a working interface."
 kind: build
 series: "A Network in Rust"
+seriesOrder: 2
 question: "What actually happens when box1 pings box2?"
 pull: "These are the networking layers stacked, like envelopes containing envelopes."
 ---
-
-This post is part 2 of a series.  We are learning networking by building it.
-
-* [Part 1](/posts/a-network-in-rust-part-1/) - covered networking basics and implemented MAC addressing
-* [Part 3](/posts/a-network-in-rust-part-3/) - finishes the abstractions and shows the whole thing working
 
 ## More Primitives
 

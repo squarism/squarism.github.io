@@ -1,0 +1,81 @@
+---
+// single image with optional caption. supports left/right floats (prose wraps
+// on desktop, collapses full-width below 700px), optional `wide` breakout, and
+// `invert` for black-on-transparent diagrams in dark mode.
+export interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  align?: "center" | "left" | "right";
+  wide?: boolean;
+  invert?: boolean;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  align = "center",
+  wide = false,
+  invert = false,
+} = Astro.props;
+---
+
+<figure class:list={["prose-figure", `align-${align}`, { wide }]}>
+  <div class="frame">
+    <img src={src} alt={alt} loading="lazy" class:list={[{ "invert-dark": invert }]} />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .prose-figure {
+    margin: 1.75rem 0;
+  }
+  .prose-figure.align-left {
+    float: left;
+    width: 46%;
+    margin: 0.35rem 1.75rem 1.25rem 0;
+  }
+  .prose-figure.align-right {
+    float: right;
+    width: 46%;
+    margin: 0.35rem 0 1.25rem 1.75rem;
+  }
+  .prose-figure.wide {
+    width: min(940px, calc(100vw - 48px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .frame {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 8px;
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    opacity: 1;
+  }
+  @media (max-width: 700px) {
+    .prose-figure.align-left,
+    .prose-figure.align-right {
+      float: none;
+      width: 100%;
+      margin: 1.5rem 0;
+    }
+  }
+</style>

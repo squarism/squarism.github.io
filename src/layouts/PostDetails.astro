@@ -7,6 +7,7 @@ import timezone from "dayjs/plugin/timezone";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import SeriesNav from "@/components/prose/SeriesNav.astro";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import { SITE } from "@/config";
@@ -111,6 +112,15 @@ const nextPost =
         id="article"
         class="app-prose post-body"
       >
+        {
+          post.data.series && (
+            <SeriesNav
+              series={post.data.series}
+              currentId={post.id}
+              posts={posts}
+            />
+          )
+        }
         <Content />
       </div>
     </article>

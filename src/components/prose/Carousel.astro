@@ -1,0 +1,357 @@
+---
+// quiet image carousel with inline prev/next controls and a click-to-open
+// native <dialog> lightbox supporting arrow keys and Escape. minimal motion.
+export interface CarouselImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  invert?: boolean;
+}
+
+export interface Props {
+  images: CarouselImage[];
+  wide?: boolean;
+}
+
+const { images, wide = false } = Astro.props;
+const total = images.length;
+const first = images[0];
+---
+
+{
+  total > 0 && (
+    <figure class:list={["prose-carousel", { wide }]} data-carousel>
+      <div class="stage">
+        <button
+          type="button"
+          class="stage-trigger"
+          data-open-lightbox
+          aria-label="Open full-size image viewer"
+        >
+          <img
+            src={first.src}
+            alt={first.alt}
+            data-stage-img
+            class:list={[{ "invert-dark": first.invert }]}
+          />
+        </button>
+      </div>
+
+      <div class="bar">
+        <figcaption data-stage-caption>{first.caption ?? ""}</figcaption>
+        {total > 1 && (
+          <div class="controls">
+            <button type="button" data-prev aria-label="Previous image">
+              ←
+            </button>
+            <span class="counter" data-counter>
+              1 / {total}
+            </span>
+            <button type="button" data-next aria-label="Next image">
+              →
+            </button>
+          </div>
+        )}
+      </div>
+
+      <dialog class="lightbox" data-lightbox aria-label="Image viewer">
+        <div class="lb-head">
+          <span class="counter" data-lb-counter>
+            1 / {total}
+          </span>
+          <div class="lb-actions">
+            {total > 1 && (
+              <>
+                <button type="button" data-lb-prev aria-label="Previous image">
+                  ←
+                </button>
+                <button type="button" data-lb-next aria-label="Next image">
+                  →
+                </button>
+              </>
+            )}
+            <button type="button" data-lb-close aria-label="Close viewer">
+              esc ×
+            </button>
+          </div>
+        </div>
+        <div class="lb-body">
+          <img
+            src={first.src}
+            alt={first.alt}
+            data-lb-img
+            class:list={[{ "invert-dark": first.invert }]}
+          />
+        </div>
+        <p class="lb-caption" data-lb-caption>
+          {first.caption ?? ""}
+        </p>
+      </dialog>
+
+      <script
+        is:inline
+        type="application/json"
+        data-carousel-slides
+        set:html={JSON.stringify(images)}
+      />
+    </figure>
+  )
+}
+
+<script>
+  interface Slide {
+    src: string;
+    alt: string;
+    caption?: string;
+    invert?: boolean;
+  }
+
+  let teardown: AbortController | null = null;
+
+  function initCarousels() {
+    teardown?.abort();
+    teardown = new AbortController();
+    const { signal } = teardown;
+
+    document.querySelectorAll<HTMLElement>("[data-carousel]").forEach(root => {
+      const dataEl = root.querySelector<HTMLScriptElement>(
+        "[data-carousel-slides]"
+      );
+      if (!dataEl) return;
+      const slides: Slide[] = JSON.parse(dataEl.textContent ?? "[]");
+      if (slides.length === 0) return;
+
+      let index = 0;
+      const stageImg = root.querySelector<HTMLImageElement>("[data-stage-img]");
+      const stageCap = root.querySelector<HTMLElement>("[data-stage-caption]");
+      const counter = root.querySelector<HTMLElement>("[data-counter]");
+      const dialog = root.querySelector<HTMLDialogElement>("[data-lightbox]");
+      const lbImg = root.querySelector<HTMLImageElement>("[data-lb-img]");
+      const lbCap = root.querySelector<HTMLElement>("[data-lb-caption]");
+      const lbCounter = root.querySelector<HTMLElement>("[data-lb-counter]");
+
+      const render = (next: number) => {
+        index = (next + slides.length) % slides.length;
+        const slide = slides[index];
+        const count = `${index + 1} / ${slides.length}`;
+        if (stageImg) {
+          stageImg.src = slide.src;
+          stageImg.alt = slide.alt;
+          stageImg.classList.toggle("invert-dark", Boolean(slide.invert));
+        }
+        if (stageCap) stageCap.textContent = slide.caption ?? "";
+        if (counter) counter.textContent = count;
+        if (lbImg) {
+          lbImg.src = slide.src;
+          lbImg.alt = slide.alt;
+          lbImg.classList.toggle("invert-dark", Boolean(slide.invert));
+        }
+        if (lbCap) lbCap.textContent = slide.caption ?? "";
+        if (lbCounter) lbCounter.textContent = count;
+      };
+
+      const step = (delta: number) => render(index + delta);
+
+      root
+        .querySelector("[data-prev]")
+        ?.addEventListener("click", () => step(-1), { signal });
+      root
+        .querySelector("[data-next]")
+        ?.addEventListener("click", () => step(1), { signal });
+      root
+        .querySelector("[data-open-lightbox]")
+        ?.addEventListener("click", () => dialog?.showModal(), { signal });
+
+      if (dialog) {
+        dialog
+          .querySelector("[data-lb-prev]")
+          ?.addEventListener("click", () => step(-1), { signal });
+        dialog
+          .querySelector("[data-lb-next]")
+          ?.addEventListener("click", () => step(1), { signal });
+        dialog
+          .querySelector("[data-lb-close]")
+          ?.addEventListener("click", () => dialog.close(), { signal });
+        dialog.addEventListener(
+          "click",
+          e => {
+            if (e.target === dialog) dialog.close();
+          },
+          { signal }
+        );
+        dialog.addEventListener(
+          "keydown",
+          e => {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              step(-1);
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              step(1);
+            }
+          },
+          { signal }
+        );
+      }
+
+      root.addEventListener(
+        "keydown",
+        e => {
+          if (dialog?.open) return;
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            step(-1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            step(1);
+          }
+        },
+        { signal }
+      );
+    });
+  }
+
+  document.addEventListener("astro:page-load", initCarousels);
+</script>
+
+<style>
+  .prose-carousel {
+    margin: 2rem 0;
+    clear: both;
+  }
+  .prose-carousel.wide {
+    width: min(940px, calc(100vw - 48px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .stage {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 10px;
+  }
+  .stage-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .stage-trigger img {
+    display: block;
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 10px;
+  }
+  figcaption {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    opacity: 1;
+  }
+  .controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .controls button,
+  .lb-actions button {
+    padding: 3px 9px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .controls button:hover,
+  .lb-actions button:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .counter {
+    min-width: 4ch;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* lightbox dialog */
+  .lightbox {
+    width: min(1080px, 94vw);
+    max-width: 94vw;
+    max-height: 92vh;
+    margin: auto;
+    padding: 20px 24px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+  }
+  .lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .lb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .lb-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .lb-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lb-body img {
+    display: block;
+    max-width: 100%;
+    max-height: 74vh;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .lb-caption {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .lb-caption:empty {
+    display: none;
+  }
+</style>

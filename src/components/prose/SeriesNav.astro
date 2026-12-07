@@ -1,0 +1,154 @@
+---
+// table of contents for a multi-part series, driven by `series:` (and optional
+// `seriesOrder:`) frontmatter. rendered automatically in PostDetails.astro for
+// any post with `series:`, and also usable directly in .mdx.
+import type { Post } from "@/types/content";
+import { getPosts, getPostUrl } from "@/lib/posts";
+import { getSeriesParts } from "@/lib/home";
+import { getPostExcerpt } from "@/utils/excerpt";
+
+export interface Props {
+  series: string;
+  currentId?: string;
+  posts?: Post[];
+}
+
+const { series, currentId, posts } = Astro.props;
+const allPosts = posts ?? (await getPosts());
+const parts = getSeriesParts(allPosts, series);
+const currentIndex = currentId
+  ? parts.findIndex(p => p.id === currentId)
+  : -1;
+---
+
+{
+  parts.length > 0 && (
+    <nav class="prose-series" aria-label={`Series: ${series}`}>
+      <div class="series-head">
+        <span class="series-label">series</span>
+        <span class="series-name">{series}</span>
+        {currentIndex !== -1 && (
+          <span class="series-pos">
+            part {currentIndex + 1} of {parts.length}
+          </span>
+        )}
+      </div>
+      <ol class="series-list">
+        {parts.map((part, i) => {
+          const isCurrent = part.id === currentId;
+          const excerpt = getPostExcerpt(part);
+          return (
+            <li class:list={[{ current: isCurrent }]}>
+              <span class="part-num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="part-text">
+                {isCurrent ? (
+                  <span class="part-title" aria-current="page">
+                    {part.data.title}
+                  </span>
+                ) : (
+                  <a class="part-title" href={getPostUrl(part)}>
+                    {part.data.title}
+                  </a>
+                )}
+                {excerpt && <span class="part-excerpt">{excerpt}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .prose-series {
+    margin: 0 0 2.25rem;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--kind-series);
+    background: var(--card);
+    clear: both;
+  }
+  .series-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .series-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--kind-series);
+  }
+  .series-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .series-pos {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .series-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .series-list li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    margin: 0;
+  }
+  .part-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .series-list li.current .part-num {
+    color: var(--kind-series);
+    font-weight: 600;
+  }
+  .part-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .part-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--fg);
+    align-self: flex-start;
+  }
+  a.part-title {
+    border-bottom: 1px dotted var(--muted);
+  }
+  a.part-title:hover {
+    color: var(--accent-text);
+    border-bottom-color: var(--accent-text);
+  }
+  .series-list li.current .part-title {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  .part-excerpt {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+</style>

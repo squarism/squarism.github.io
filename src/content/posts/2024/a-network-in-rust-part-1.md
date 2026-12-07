@@ -7,6 +7,7 @@ tags: ["blog"]
 excerpt: "Taking the magic out of networking by modeling it in Rust, starting with the layers and a MAC address."
 kind: build
 series: "A Network in Rust"
+seriesOrder: 1
 question: "What actually happens when box1 pings box2?"
 pull: "These are the networking layers stacked, like envelopes containing envelopes."
 ---
@@ -20,11 +21,6 @@ First things first, let's establish some ground rules:
 1. Our model won't operate within an event loop.  While scripting or CLI tools are fantastic, they're inherently limited by their sequential nature.  Real-world networking operates asynchronously, akin to a bustling city where events occur in parallel.  To replicate this, we would need to veer into text-mode game territory, and I don't want to do this.  We can learn about networking without making a long-running program but some things will need to be faked.
 
 Now that we've set some boundaries, let's name some exciting topics ahead.  We will explore bit-math, frames, packets, understand different abstraction layers, make a binary file that can *actually*  be read by [Wireshark](https://www.wireshark.org/) and create a working local area network (LAN) using real specifications.
-
-This is a series of posts exploring networking by building things:
-
-* [Part 2](/posts/a-network-in-rust-part-2/) - implements primitives like IP, ARP and an Interface
-* [Part 3](/posts/a-network-in-rust-part-3/) - finishes the abstractions and shows the whole thing working
 
 For more in-depth background, here is [a nice video series](https://www.youtube.com/playlist?list=PLDQaRcbiSnqF5U8ffMgZzS7fq1rHUI3Q8) but I encourage you to replicate my work and build a network yourself in Rust or some other language.  You'll [learn more by doing](https://jvns.ca/blog/2023/05/12/introducing-implement-dns-in-a-weekend/).
 

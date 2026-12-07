@@ -1,0 +1,169 @@
+---
+// privacy-friendly click-to-load YouTube facade. renders a clean hairline box
+// with thumbnail + play trigger and only injects the youtube-nocookie iframe
+// when clicked.
+export interface Props {
+  id: string;
+  title: string;
+  caption?: string;
+  start?: number;
+}
+
+const { id, title, caption, start } = Astro.props;
+const watchUrl = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ""}`;
+const thumbUrl = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+---
+
+<figure class="prose-youtube" data-yt={id} data-yt-title={title} data-yt-start={start ?? ""}>
+  <div class="yt-frame" data-yt-frame>
+    <button
+      type="button"
+      class="yt-trigger"
+      data-yt-play
+      aria-label={`Play video: ${title}`}
+    >
+      <img src={thumbUrl} alt="" loading="lazy" />
+      <span class="yt-scrim" aria-hidden="true"></span>
+      <span class="yt-play">
+        <span class="yt-tri" aria-hidden="true">▶</span>
+        <span>play video</span>
+      </span>
+    </button>
+  </div>
+  <figcaption class="yt-bar">
+    <span>{caption ?? title}</span>
+    <a href={watchUrl} rel="noopener noreferrer">youtube →</a>
+  </figcaption>
+</figure>
+
+<script>
+  let teardown: AbortController | null = null;
+
+  function initYouTube() {
+    teardown?.abort();
+    teardown = new AbortController();
+    const { signal } = teardown;
+
+    document.querySelectorAll<HTMLElement>("[data-yt]").forEach(root => {
+      const id = root.dataset.yt;
+      const title = root.dataset.ytTitle ?? "YouTube video";
+      const start = root.dataset.ytStart;
+      const frame = root.querySelector<HTMLElement>("[data-yt-frame]");
+      const play = root.querySelector<HTMLButtonElement>("[data-yt-play]");
+      if (!id || !frame || !play) return;
+
+      play.addEventListener(
+        "click",
+        () => {
+          const params = new URLSearchParams({ autoplay: "1", rel: "0" });
+          if (start) params.set("start", start);
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params}`;
+          iframe.title = title;
+          iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.allowFullscreen = true;
+          iframe.className = "yt-iframe";
+          frame.replaceChildren(iframe);
+        },
+        { once: true, signal }
+      );
+    });
+  }
+
+  document.addEventListener("astro:page-load", initYouTube);
+</script>
+
+<style>
+  .prose-youtube {
+    margin: 2rem 0;
+    clear: both;
+  }
+  .yt-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border);
+    background: var(--card);
+    overflow: hidden;
+  }
+  .yt-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--card);
+    cursor: pointer;
+  }
+  .yt-trigger img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    opacity: 0.72;
+    transition: opacity 0.15s ease;
+  }
+  .yt-trigger:hover img {
+    opacity: 0.9;
+  }
+  .yt-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+  }
+  .yt-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    background: rgba(15, 15, 15, 0.88);
+    color: #e7e7e7;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .yt-tri {
+    color: var(--accent-text);
+    font-size: 11px;
+  }
+  .yt-trigger:hover .yt-play {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+  }
+  .yt-frame :global(.yt-iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .yt-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    opacity: 1;
+  }
+  .yt-bar a {
+    flex: none;
+    color: var(--muted);
+    border-bottom: 1px dotted var(--muted);
+  }
+  .yt-bar a:hover {
+    color: var(--accent-text);
+    border-bottom-color: var(--accent-text);
+  }
+</style>

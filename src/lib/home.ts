@@ -53,7 +53,17 @@ export interface Series {
   parts: Post[];
 }
 
-const byDateAsc = (a: Post, b: Post) => a.data.date.getTime() - b.data.date.getTime();
+const bySeriesOrder = (a: Post, b: Post) => {
+  const ao = a.data.seriesOrder ?? Infinity;
+  const bo = b.data.seriesOrder ?? Infinity;
+  if (ao !== bo) return ao - bo;
+  return a.data.date.getTime() - b.data.date.getTime();
+};
+
+// posts belonging to one series, ordered by seriesOrder asc then date asc
+export function getSeriesParts(posts: Post[], seriesName: string): Post[] {
+  return posts.filter(p => p.data.series === seriesName).sort(bySeriesOrder);
+}
 
 // posts sharing a `series:` name, parts oldest first, newest series first
 export function getSeries(posts: Post[]): Series[] {
@@ -63,7 +73,7 @@ export function getSeries(posts: Post[]): Series[] {
     if (name) groups.set(name, [...(groups.get(name) ?? []), post]);
   }
   return [...groups.entries()]
-    .map(([name, parts]) => ({ name, parts: [...parts].sort(byDateAsc) }))
+    .map(([name, parts]) => ({ name, parts: [...parts].sort(bySeriesOrder) }))
     .sort((a, b) => latest(b).getTime() - latest(a).getTime());
 }
 

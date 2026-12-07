@@ -8,7 +8,7 @@ export const DEVLOG_PATH = "src/content/devlog";
 export const LINKS_PATH = "src/content/links";
 
 const posts = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/posts" }),
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/posts" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -30,6 +30,8 @@ const posts = defineCollection({
       // preview and big tiles. see src/lib/home-map.ts for the decay rule
       kind: z.enum(["build", "essay", "argument", "notes", "fix"]).default("notes"),
       series: z.string().optional(),
+      // optional explicit order within a series; falls back to date ascending
+      seriesOrder: z.number().int().optional(),
       question: z.string().optional(),
       pull: z.string().optional(),
       weight: z.number().positive().optional(),

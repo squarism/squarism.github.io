@@ -1,0 +1,88 @@
+---
+// pull quote with two subtle variants:
+// - without `author`: your own thesis pulled out (serif italic, gold rule, no box)
+// - with `author`: quoting someone else (subtle bordered card + mono attribution)
+export interface Props {
+  author?: string;
+  source?: string;
+  href?: string;
+}
+
+const { author, source, href } = Astro.props;
+const attributed = Boolean(author || source);
+---
+
+<figure class:list={["prose-pullquote", attributed ? "is-attributed" : "is-thesis"]}>
+  <blockquote class="pq-body">
+    <slot />
+  </blockquote>
+  {
+    attributed && (
+      <figcaption class="pq-cite">
+        — {author}{author && source ? ", " : ""}{source && (href ? <a href={href}>{source}</a> : <span>{source}</span>)}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .prose-pullquote {
+    margin: 2rem 0;
+    clear: both;
+  }
+
+  /* unattributed: author's own pull quote */
+  .is-thesis .pq-body {
+    margin: 0;
+    padding: 4px 0 4px 18px;
+    border: 0;
+    border-left: 2px solid var(--accent);
+    background: transparent;
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+
+  /* attributed: someone else's words */
+  .is-attributed {
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--border-strong);
+    background: var(--card);
+  }
+  .is-attributed .pq-body {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--fg);
+  }
+  .pq-body :global(p) {
+    margin: 0 0 0.75rem;
+    color: inherit;
+  }
+  .pq-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .pq-cite {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    opacity: 1;
+  }
+  .pq-cite a {
+    color: var(--body);
+    border-bottom: 1px dotted var(--muted);
+  }
+  .pq-cite a:hover {
+    color: var(--accent-text);
+    border-bottom-color: var(--accent-text);
+  }
+</style>

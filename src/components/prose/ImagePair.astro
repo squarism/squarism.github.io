@@ -1,0 +1,94 @@
+---
+// two (or three) images side-by-side in equal columns, stacking on mobile.
+// supports per-image captions, one shared caption, or both.
+export interface PairImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  invert?: boolean;
+}
+
+export interface Props {
+  images: PairImage[];
+  caption?: string;
+  wide?: boolean;
+}
+
+const { images, caption, wide = false } = Astro.props;
+const cols = Math.min(Math.max(images.length, 2), 3);
+---
+
+<figure class:list={["prose-pair", { wide }]} style={`--cols: ${cols}`}>
+  <div class="pair-grid">
+    {
+      images.map(img => (
+        <div class="pair-cell">
+          <div class="frame">
+            <img
+              src={img.src}
+              alt={img.alt}
+              loading="lazy"
+              class:list={[{ "invert-dark": img.invert }]}
+            />
+          </div>
+          {img.caption && <span class="cell-caption">{img.caption}</span>}
+        </div>
+      ))
+    }
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .prose-pair {
+    margin: 2rem 0;
+    clear: both;
+  }
+  .prose-pair.wide {
+    width: min(940px, calc(100vw - 48px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .pair-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .frame {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 8px;
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .cell-caption,
+  figcaption {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    opacity: 1;
+  }
+  figcaption {
+    margin-top: 10px;
+  }
+  @media (max-width: 640px) {
+    .pair-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

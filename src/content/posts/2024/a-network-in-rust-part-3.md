@@ -7,16 +7,12 @@ draft: false
 tags: ["blog"]
 kind: build
 series: "A Network in Rust"
+seriesOrder: 3
 question: "What actually happens when box1 pings box2?"
 pull: "These are the networking layers stacked, like envelopes containing envelopes."
 ---
 
 We are in the home-stretch now.  Let's show a few more details and then we'll run the whole thing and show that it works.
-
-This post is part 3 of a series.  We are learning networking by building a network.
-
-* [Part 1](/posts/a-network-in-rust-part-1/) - covered networking basics and implemented MAC addressing
-* [Part 2](/posts/a-network-in-rust-part-2/) - implemented primitives like IP, ARP and an Interface
 
 ## More Abstractions
 

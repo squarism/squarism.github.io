@@ -15,6 +15,10 @@
       color: var(--body);
     }
 
+    h2 {
+      clear: both;
+    }
+
     h2,
     h3,
     h4 {

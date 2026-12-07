@@ -169,9 +169,163 @@ draft: false
 
 ## Writing Helpers & Custom Syntax
 
-Helpers, fence modifiers, and markup patterns available when writing posts (plain `.md` unless noted):
+Components live in `src/components/prose/`. Plain `.md` posts continue to work as-is; rename a post to `.mdx` when you want to import components.
 
-### Wide code blocks / ASCII diagrams
+### Prose Components (`.mdx`)
+
+```mdx
+import Figure from "@/components/prose/Figure.astro";
+import ImagePair from "@/components/prose/ImagePair.astro";
+import Carousel from "@/components/prose/Carousel.astro";
+import PullQuote from "@/components/prose/PullQuote.astro";
+import Note from "@/components/prose/Note.astro";
+import Tip from "@/components/prose/Tip.astro";
+import Define from "@/components/prose/Define.astro";
+import Update from "@/components/prose/Update.astro";
+import SeriesNav from "@/components/prose/SeriesNav.astro";
+import Details from "@/components/prose/Details.astro";
+import CodePair from "@/components/prose/CodePair.astro";
+import YouTube from "@/components/prose/YouTube.astro";
+import LinkCard from "@/components/prose/LinkCard.astro";
+```
+
+#### `Figure` — single image with caption (centered, floated, or wide)
+
+`align`: `"center"` (default), `"left"`, or `"right"` (floats ~46% width on desktop, full width below 700px). Optional `wide` (breaks out to 940px) and `invert` (inverts in dark mode).
+
+```mdx
+<Figure
+  src="/uploads/2024/osi.png"
+  alt="OSI layers"
+  caption="Layers 1 through 3."
+  align="right"
+/>
+```
+
+#### `ImagePair` — 2 (or 3) images side-by-side
+
+Supports per-image captions, one shared caption, or both. Stacks on mobile.
+
+```mdx
+<ImagePair
+  images={[
+    { src: "/uploads/2024/ethernet.jpg", alt: "Ethernet", caption: "Frame layout" },
+    { src: "/uploads/2024/wireshark_ping.png", alt: "Wireshark", caption: "Captured ping" },
+  ]}
+  caption="Before and after parsing."
+/>
+```
+
+#### `Carousel` — inline stepper + click-to-zoom lightbox
+
+Inline prev/next buttons and `1 / N` counter. Clicking the image opens a full-size `<dialog>` lightbox with `←`/`→` keyboard navigation and `Esc` to close.
+
+```mdx
+<Carousel
+  images={[
+    { src: "/uploads/2024/osi.png", alt: "OSI model", caption: "Step 1: OSI layers" },
+    { src: "/uploads/2024/layer_three_layers.png", alt: "Packet flow", caption: "Step 2: Packet flow" },
+  ]}
+/>
+```
+
+#### `PullQuote` — thesis pull quote or attributed quote
+
+- Without `author`: serif italic thesis pull quote with a thin gold left rule.
+- With `author` (and optional `source`, `href`): bordered card with monospace attribution.
+
+```mdx
+<PullQuote>
+  These are the networking layers stacked, like envelopes containing envelopes.
+</PullQuote>
+
+<PullQuote author="Sandi Metz" source="POODR">
+  Duplication is far cheaper than the wrong abstraction.
+</PullQuote>
+```
+
+#### `Note` & `Tip` — subtle sidebar accents
+
+```mdx
+<Note>
+  This assumes a single-node setup; cluster failovers behave differently.
+</Note>
+
+<Tip>
+  Run `uv run pytest -x` to stop on the first failing test while upgrading.
+</Tip>
+```
+
+#### `Define` — dictionary-style definition
+
+```mdx
+<Define term="idempotent" kind="adj · systems">
+  Safe to run twice without changing the result beyond the first run.
+</Define>
+```
+
+#### `Update` — quiet revision notice for older posts
+
+```mdx
+<Update date="2026-12">
+  Originally written for Poetry and asdf; updated for uv and mise.
+</Update>
+```
+
+#### `SeriesNav` — automatic series table of contents
+
+Powered by frontmatter — add `series: "Series Name"` (and optional `seriesOrder: 1`) to each part and `PostDetails.astro` renders `SeriesNav` automatically at the top of the post using each part's `title` and `excerpt`. You can also place `<SeriesNav series="A Network in Rust" />` manually anywhere in an `.mdx` post.
+
+#### `Details` — collapsible code or note block
+
+```mdx
+<Details title="Full config output">
+  Optional prose and code blocks inside.
+</Details>
+```
+
+#### `CodePair` — two code blocks side-by-side
+
+Expands to 940px by default (`wide={false}` to stay 720px); stacks below 760px.
+
+````mdx
+<CodePair leftTitle="Before" rightTitle="After">
+  <Fragment slot="left">
+```ruby
+old_code()
+```
+  </Fragment>
+  <Fragment slot="right">
+```ruby
+new_code()
+```
+  </Fragment>
+</CodePair>
+````
+
+#### `YouTube` — click-to-load privacy facade
+
+Shows thumbnail + play trigger; only loads `youtube-nocookie.com` iframe on click. Optional `caption` and `start` (seconds).
+
+```mdx
+<YouTube id="ZkSER2NQNZU" title="Upgrading GitHub from Rails 3.2 to 5.2" />
+```
+
+#### `LinkCard` — quiet companion repo or link callout
+
+Auto-formats `github · owner/repo` or hostname from `href` when `label` is omitted.
+
+```mdx
+<LinkCard
+  href="https://github.com/squarism/rust_network"
+  title="rust_network"
+  description="Companion code for the A Network in Rust series."
+/>
+```
+
+### Markdown & Fence Helpers (`.md` and `.mdx`)
+
+#### Wide code blocks / ASCII diagrams
 
 Normal code blocks stay inside the 720px post column and scroll horizontally when a line overflows. Add `wide` to the fence info string to let a block (like an ASCII diagram) expand centered past the column up to 980px (`src/utils/transformers/wideCode.ts`, `pre.wide-code` in `src/styles/typography.css`):
 
@@ -183,7 +337,7 @@ Normal code blocks stay inside the 720px post column and scroll horizontally whe
 ```
 ````
 
-### Code block filenames
+#### Code block filenames
 
 Add `file="..."` to a code fence to render a filename badge above the block (`src/utils/transformers/fileName.ts`):
 
@@ -193,7 +347,7 @@ export const SITE = { title: "SQUARISM" };
 ```
 ````
 
-### Code diffs & line highlights
+#### Code diffs & line highlights
 
 Shiki notation transformers are enabled in `astro.config.ts`:
 
@@ -201,11 +355,11 @@ Shiki notation transformers are enabled in `astro.config.ts`:
 - `// [!code highlight]` — highlight a line
 - `// [!code word:foo]` — highlight a word
 
-### Right-floated diagram
+#### Right-floated diagram
 
 Wrap a small ASCII diagram or code block in `<div class="float-right-diagram">` so prose wraps around it on desktop (collapses to full width below 700px).
 
-### Dark-mode image inversion
+#### Dark-mode image inversion
 
 Add `class="invert-dark"` to an `<img>` (e.g. black-on-transparent diagrams) to invert it in dark mode.
 

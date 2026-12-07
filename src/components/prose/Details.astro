@@ -1,0 +1,74 @@
+---
+// subtle collapsible block for long code dumps, configs, or optional walkthroughs.
+// zero js; uses native <details> with a + / — toggle matching /posts eras.
+export interface Props {
+  title: string;
+  open?: boolean;
+}
+
+const { title, open = false } = Astro.props;
+---
+
+<details class="prose-details" open={open}>
+  <summary class="details-head">
+    <span class="toggle" aria-hidden="true"></span>
+    <span class="title">{title}</span>
+  </summary>
+  <div class="details-body">
+    <slot />
+  </div>
+</details>
+
+<style>
+  /* override typography.css's remark-collapse `details` rule (inline-block +
+     hidden p) so prose inside <Details> renders and selects normally */
+  .prose-details {
+    display: block;
+    margin: 1.75rem 0;
+    border: 1px solid var(--border);
+    background: var(--card);
+    user-select: text;
+    clear: both;
+  }
+  .details-head {
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--fg);
+  }
+  .details-head::-webkit-details-marker {
+    display: none;
+  }
+  .details-head:hover {
+    color: var(--accent-text);
+  }
+  .toggle {
+    width: 14px;
+    flex: none;
+    color: var(--muted);
+  }
+  .toggle::before {
+    content: "+";
+  }
+  .prose-details[open] > .details-head .toggle::before {
+    content: "—";
+  }
+  .details-body {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .details-body :global(p) {
+    display: block;
+    margin: 0 0 1rem;
+  }
+  .details-body :global(*:last-child) {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Feature, Post } from "@/types/content";
-import { getHomeFeatures, getHomePosts } from "@/lib/home";
+import { getHomeFeatures, getHomePosts, getSeriesParts } from "@/lib/home";
 
 vi.mock("astro:content", () => ({ getCollection: vi.fn() }));
 
@@ -9,6 +9,7 @@ const post = (over: {
   date?: string;
   pinned?: boolean;
   series?: string;
+  seriesOrder?: number;
 }): Post =>
   ({
     id: over.id,
@@ -21,6 +22,7 @@ const post = (over: {
       kind: "essay",
       pinned: over.pinned ?? false,
       series: over.series,
+      seriesOrder: over.seriesOrder,
     },
   }) as unknown as Post;
 
@@ -63,6 +65,22 @@ describe("getHomePosts", () => {
       "older-pinned",
       "newest",
       "second",
+    ]);
+  });
+});
+
+describe("getSeriesParts", () => {
+  it("orders by seriesOrder ascending then date ascending", () => {
+    const posts = [
+      post({ id: "p3", date: "2024-06-01", series: "Rust Net" }),
+      post({ id: "other", date: "2024-05-01", series: "Other" }),
+      post({ id: "p1", date: "2024-05-10", series: "Rust Net", seriesOrder: 1 }),
+      post({ id: "p2", date: "2024-05-01", series: "Rust Net", seriesOrder: 2 }),
+    ];
+    expect(getSeriesParts(posts, "Rust Net").map(p => p.id)).toEqual([
+      "p1",
+      "p2",
+      "p3",
     ]);
   });
 });
