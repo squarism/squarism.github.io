@@ -1,0 +1,58 @@
+---
+title: "Human in the Loop"
+date: 2026-11-30T00:00:00.000Z
+author: "SQUARISM"
+draft: false
+tags: ["ai"]
+kind: essay
+pull: "You have to think about your use case not having 100% accuracy."
+excerpt: "We've been pushing the goalpost of what supervision means but human in the loop continues to be the strategy to use.  Let's use language translation as an example and talk about Google Translate."
+---
+
+import PullQuote from "@/components/prose/PullQuote.astro";
+
+[Human in the Loop](https://en.wikipedia.org/wiki/Human-in-the-loop) means a human is involved in the workflow where AI is used.  For example, if you are tagging images, a human will spot-check or completely check the tagging work.  What the work is, is arbitrary.
+
+I won't cover the full history, but I wanted to highlight three particular moments when humans were supposed to be removed from the loop:
+
+- [Georgetown-IBM](https://en.wikipedia.org/wiki/Georgetown%E2%80%93IBM_experiment) (1954) The authors claimed that within three or five years, machine translation could well be a solved problem.
+- [Google Translate Launched](https://translate.google.com) (2006) Statistical machine translation.  2016, Google changes to neural machine translation.  Quality improves, errors still happen.
+- [ChatGPT (GPT-3.5) vs Google Translate+](https://arxiv.org/abs/2301.08745v1) (2023) ChatGPT was competitive but did not do well on specialized domains.  Other LLMs continue to improve from here, even [Google Translate](https://www.engadget.com/ai/google-translate-now-offers-gemini-assisted-translations-151008774.html) and I won't list them all.
+
+Each moment was an improvement but not 100% accuracy.
+
+Yes, quality is improving.  Yes, we can move the goalposts and be more ambitious.  But the fundamental problem of accuracy and correctness is unchanged.  When we are doing machine translation, it doesn't get rid of the domain problem which is language.  You still need a human.
+
+So, many times the goal is to completely get rid of human labor to save money or time. But if you do this naïvely, you'll find out that it doesn't work. You'll find out painfully that it doesn't work.
+
+### The Validation Problem 
+
+Here's a random question, how do you say the following in Japanese?
+
+> "I am a red eyed devil."
+
+If you use machine translation like Google Translate, what do you get?  You'll probably get some kanji (characters of Chinese origin) in there.  Are those correct?  What would you call them?  Can you type them?  Did you copy and paste them?  Did I?  _(I mostly did)_
+
+Here's what I would do as an unskilled novice.
+
+
+> わたしは &nbsp; あかい &nbsp; め &nbsp; の &nbsp; あくま &nbsp; です。
+
+
+But this is a horrible way to write Japanese.  There are too many spaces.  I'm writing Japanese like English.  Copying the Kanji from Google Translate might be too difficult for a child (my level) to read.  And even if I told you what it said, you wouldn't know if it's correct and why.  Why it's correct or incorrect.
+
+In other words, using Google Translate didn't get you the human-less result you wanted.  It may have given you a some "thing" but you can't tell if it is partially or completely correct.  It might be mostly correct but you still don't have a calm feeling because you can't assume anything.  You might be wondering how much is right.  Unfortunately, the subject of _how much is right_ is a test.  A test in AI/ML is called an evaluation and they are non-trivial.
+
+So, you couldn't do the thing without a domain expert (a Japanese speaker) to check on it.  If your plan is to do bulk machine translation, you're putting a lot of pressure on a native speaker to sift through a lot of machine generated content.  The humans can't keep up.  So what you want to do, is give them tools and sort of work in [a hybrid way](https://pluralistic.net/2025/09/11/vulgar-thatcherism/).
+
+<img alt="Machine Translation" style="width: 100%; margin: auto;" src="/uploads/2026/machine_translation.jpg" />
+
+<PullQuote author="Someone Experiencing a System">
+  Someone get me a sign that says "Diesel Fuel in Arbic".
+</PullQuote>
+
+So Google Translate did not kill off translators and it did not kill off language learning.  Duolingo launched years after Google Translate launched and still had massive enrollment.  And so it goes with other things that are "solved" like chess, Go and StarCraft.  The humans are still there.
+
+So, _Human in the Loop_ is sort of a definition of how a system is arranged but it's also sort of a goal to me.  I want to help the humans in the loop because I think the humans are never going away.  I just bet on 100% accuracy never happening.  I can't think of any AI system in history that is meaningfully 100% accurate.  So you need a human in there for _at least_ this reason (remember we are only talking about validation here).
+
+And so, I would ask anyone building something to consider their use case if it's going to make mistakes.  What happens if it's 90%, 99%, 99.9999% accurate?  You know it's not going to be 100%, right?  You know you're going to wonder what the errors are, right?
